@@ -4,6 +4,35 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { rebuildPrices } from "./tc-validate.js";
+import { collectRecords } from "./util.js";
+
+export function runCostStats(root) {
+  const records = collectRecords(root, null);
+  const snapModel = new Map();
+  for (const { table, rec } of records) {
+    if (table === "model_snapshot" && rec.snapshot_id) snapModel.set(rec.snapshot_id, rec.model || rec.snapshot_id);
+  }
+  const agg = new Map();
+  for (const { table, rec } of records) {
+    if (table !== "generation_run") continue;
+    const model = snapModel.get(rec.model_snapshot_id) || rec.model_snapshot_id || "unknown";
+    if (!agg.has(model)) agg.set(model, { runs: 0, keep: 0, reject: 0, totalUsd: 0, wastedUsd: 0 });
+    const a = agg.get(model);
+    const usd = rec.cost && typeof rec.cost.usd === "number" ? rec.cost.usd : (typeof rec.cost_usd === "number" ? rec.cost_usd : 0);
+    a.runs++;
+    a.totalUsd += usd;
+    if (rec.verdict === "keep") a.keep++;
+    if (rec.verdict === "reject") { a.reject++; a.wastedUsd += usd; }
+  }
+  console.log("| Model | Tổng runs | Keep | Reject | Yield (%) | Tổng USD | Lãng phí USD |");
+  console.log("|---|---|---|---|---|---|---|");
+  for (const [model, a] of agg.entries()) {
+    const yieldPct = a.runs > 0 ? ((a.keep / a.runs) * 100).toFixed(1) : "0.0";
+    console.log("| " + model + " | " + a.runs + " | " + a.keep + " | " + a.reject
+      + " | " + yieldPct + "% | " + a.totalUsd.toFixed(4) + " | " + a.wastedUsd.toFixed(4) + " |");
+  }
+  return 0;
+}
 
 export function runCost(root, opts) {
   const model = opts.model;

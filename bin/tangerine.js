@@ -4,7 +4,7 @@
 //       status | index rebuild | assets verify
 import { runValidate } from "../src/tc-validate.js";
 import { runPrice } from "../src/tc-price.js";
-import { runCost } from "../src/tc-cost.js";
+import { runCost, runCostStats } from "../src/tc-cost.js";
 import { runIndex } from "../src/tc-index.js";
 import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
@@ -31,11 +31,11 @@ try {
       break;
     }
     case "price":
-      if (sub === "current" || sub === "history" || sub === "refresh") {
+      if (sub === "current" || sub === "history" || sub === "refresh" || sub === "compare") {
         process.exitCode = runPrice(root, sub, pos[0]);
       } else if (sub === "add") {
         process.exitCode = runPrice(root, "add", pos[0]);
-      } else fail("dùng: tangerine price current [--json] | history <provider> | add <file.yaml> | refresh");
+      } else fail("dùng: tangerine price current [--json] | compare [nhóm] | history <provider> | add <file.yaml> | refresh");
       break;
     case "status":
       process.exitCode = runStatus(root, pos[0]);
@@ -45,9 +45,11 @@ try {
         const model = pos[0];
         const qty = Number(pos[1] || "0");
         process.exitCode = runCost(root, { model, qty });
+      } else if (sub === "stats") {
+        process.exitCode = runCostStats(root);
       } else if (sub === "variance") {
         fail("tangerine cost variance: M4 — so hiến chương với GenerationRun");
-      } else fail("dùng: tangerine cost guard <model> <qty> | variance");
+      } else fail("dùng: tangerine cost guard <model> <qty> | stats | variance");
       break;
     case "index":
       if (sub !== "rebuild") fail("dùng: tangerine index rebuild");

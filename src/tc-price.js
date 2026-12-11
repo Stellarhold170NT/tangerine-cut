@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { rebuildPrices, snapshotsDir, snapshotsRel, viewsDir } from "./tc-validate.js";
+import { collectAllSnapshots, rebuildPrices, snapshotsDir, snapshotsRel, viewsDir } from "./tc-validate.js";
 
 const AGE = { green: 7, yellow: 14 };
 
@@ -63,6 +63,52 @@ export function runPrice(root, sub, arg) {
     fs.writeFileSync(path.join(viewDir, "prices.md"), lines.join("\n") + "\n");
     if (process.argv.includes("--json")) console.log(JSON.stringify(rebuilt, null, 2));
     else console.log("✓ prices.json + prices.md dựng lại từ " + rebuilt.models.length + " model → " + path.relative(root, viewDir));
+    return 0;
+  }
+  if (sub === "compare") {
+    const all = collectAllSnapshots(root);
+    const meta = new Map();
+    const modelsPath = path.join(root, "catalog", "models.yaml");
+    if (fs.existsSync(modelsPath)) {
+      const mdoc = YAML.parse(fs.readFileSync(modelsPath, "utf8").replace(/^#[^\n]*\n/gm, ""));
+      for (const m of (mdoc && Array.isArray(mdoc.models) ? mdoc.models : [])) meta.set(m.id, m);
+    }
+    const byModel = new Map();
+    for (const row of all) {
+      if (!byModel.has(row.model)) byModel.set(row.model, []);
+      byModel.get(row.model).push(row);
+    }
+    const rows = [];
+    for (const [model, list] of byModel.entries()) {
+      list.sort(function (a, b) { return a.captured_dir.localeCompare(b.captured_dir); });
+      const latest = list[list.length - 1];
+      const prev = list.length >= 2 ? list[list.length - 2] : null;
+      const cat = (meta.get(model) && meta.get(model).category) || "-";
+      if (arg && cat !== arg) continue;
+      const norm = typeof latest.normalized_usd === "number" ? latest.normalized_usd : Number(latest.price);
+      const prevNorm = prev ? (typeof prev.normalized_usd === "number" ? prev.normalized_usd : Number(prev.price)) : null;
+      const delta = prevNorm && prevNorm > 0 ? (((norm - prevNorm) / prevNorm) * 100).toFixed(1) + "%" : "—";
+      const age = ageDays(latest.captured_dir);
+      const flag = age <= AGE.green ? "🟢" : age <= AGE.yellow ? "🟡" : "🔴";
+      rows.push({
+        flag,
+        model,
+        category: cat,
+        provider: latest.provider || "-",
+        norm,
+        unit: latest.normalized_unit || latest.unit || "?",
+        delta,
+        captured: latest.captured_dir,
+        age,
+      });
+    }
+    rows.sort(function (a, b) { return a.unit.localeCompare(b.unit) || a.norm - b.norm; });
+    console.log("| Cờ | Model | Nhóm | Nhà cung cấp | Giá quy đổi | Đơn vị | Biến động | Ngày thu |");
+    console.log("|---|---|---|---|---|---|---|---|");
+    for (const r of rows) {
+      console.log("| " + r.flag + " | " + r.model + " | " + r.category + " | " + r.provider
+        + " | " + r.norm + " | " + r.unit + " | " + r.delta + " | " + r.captured + " (" + r.age + "d) |");
+    }
     return 0;
   }
   if (sub === "history") {

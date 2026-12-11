@@ -24,24 +24,40 @@ export function viewsDir(root) {
   return path.resolve(root, viewsRel());
 }
 
-// dựng lại giá hiện hành từ thư mục snapshot — deterministic (nguyên tắc 13)
-export function rebuildPrices(root) {
+// đọc toàn bộ lịch sử snapshot (không ghi đè) phục vụ index.db + phân tích biến động giá
+export function collectAllSnapshots(root) {
   const snapRoot = snapshotsDir(root);
   const rel = snapshotsRel();
-  const best = new Map(); // model -> record gần nhất (thư mục YYYYMMDD sort tăng dần)
-  if (!fs.existsSync(snapRoot)) return { generated_from: rel + "/**", models: [] };
-  const dirs = fs.readdirSync(snapRoot).sort();
-  for (const d of dirs) {
+  const rows = [];
+  if (!fs.existsSync(snapRoot)) return rows;
+  for (const d of fs.readdirSync(snapRoot).sort()) {
     const pdir = path.join(snapRoot, d);
+    if (!fs.statSync(pdir).isDirectory()) continue;
     for (const f of fs.readdirSync(pdir).sort()) {
       if (!f.endsWith(".yaml")) continue;
       const raw = fs.readFileSync(path.join(pdir, f), "utf8");
       const doc = YAML.parse(raw.replace(/^#[^\n]*\n/gm, ""));
       if (!doc || !Array.isArray(doc.models)) continue;
       for (const m of doc.models) {
-        best.set(m.model, { ...m, captured_dir: d, source_path: rel + "/" + d + "/" + f });
+        rows.push({
+          ...m,
+          provider: m.provider || doc.provider || f.replace(/\.yaml$/, ""),
+          source_url: m.source_url || doc.source_url || "",
+          captured_dir: d,
+          source_path: rel + "/" + d + "/" + f,
+        });
       }
     }
+  }
+  return rows;
+}
+
+// dựng lại giá hiện hành từ thư mục snapshot — deterministic (nguyên tắc 13)
+export function rebuildPrices(root) {
+  const rel = snapshotsRel();
+  const best = new Map(); // model -> record gần nhất (thư mục YYYYMMDD sort tăng dần)
+  for (const row of collectAllSnapshots(root)) {
+    best.set(row.model, row);
   }
   const models = [...best.values()].sort(function (a, b) { return a.model.localeCompare(b.model); });
   return { generated_from: rel + "/**", models };
@@ -111,6 +127,7 @@ export function runValidate(root, opts) {
     distribution_version: { episode_id: "episode" },
     decision_log: { project_id: "project", model_snapshot_id: "model_snapshot" },
     defect: { run_ref: "generation_run", episode_id: "episode" },
+    license_record: { model_snapshot_id: "model_snapshot" },
     review: {}, approval: {}, model_snapshot: {},
   };
   for (const { table, file, rec } of records) {
@@ -118,6 +135,12 @@ export function runValidate(root, opts) {
       const v = rec[field];
       if (v && !index.has(target + ":" + v)) {
         add(file + ": ref hỏng — " + field + "=" + v + " không tồn tại (" + target + ")");
+      }
+    }
+    if (table === "license_record" && rec.legal_ref) {
+      const legalPath = path.join(root, rec.legal_ref);
+      if (!fs.existsSync(legalPath)) {
+        add(file + ": legal_ref không tồn tại — " + rec.legal_ref);
       }
     }
     // canonical_sheet_ref phải trỏ Artifact approved (§5.7 — locked cũng không đủ)
