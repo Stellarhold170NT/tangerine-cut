@@ -15,7 +15,9 @@ archive/
 index.db
 *.sqlite3
 catalog/snapshots/
-catalog/views/
+catalog/views/*
+!catalog/views/prices.md
+!catalog/views/dreamina-models.md
 
 # --- media không vào git (D2) ---
 .media-root/

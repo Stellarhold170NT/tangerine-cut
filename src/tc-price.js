@@ -50,16 +50,45 @@ export function runPrice(root, sub, arg) {
     const viewDir = viewsDir(root);
     fs.mkdirSync(viewDir, { recursive: true });
     fs.writeFileSync(path.join(viewDir, "prices.json"), JSON.stringify(rebuilt, null, 2) + "\n");
-    const lines = ["# Giá hiện hành — view dẫn xuất từ " + snapshotsRel() + " (KHÔNG sửa tay)",
-      "", "| Cờ | Model | Giá | Đơn vị | Ngày thu | Tuổi | Nguồn |",
-      "|---|---|---|---|---|---|---|"];
+    const allSnaps = collectAllSnapshots(root);
+    const byModel = new Map();
+    for (const s of allSnaps) {
+      if (!byModel.has(s.model)) byModel.set(s.model, []);
+      byModel.get(s.model).push(s);
+    }
+    const meta = new Map();
+    const modelsPath = path.join(root, "catalog", "models.yaml");
+    if (fs.existsSync(modelsPath)) {
+      const mdoc = YAML.parse(fs.readFileSync(modelsPath, "utf8").replace(/^#[^\n]*\n/gm, ""));
+      for (const item of (mdoc && Array.isArray(mdoc.models) ? mdoc.models : [])) meta.set(item.id, item);
+    }
+    const lines = [
+      "# Giá hiện hành — trạng thái mới nhất (dựng từ " + snapshotsRel() + ", không sửa tay)",
+      "",
+      "| Cờ | Model | Nhóm | Nhà cung cấp | Giá | Quy đổi USD | Biến động | Quyền thương mại | Ngày thu | Tuổi | Nguồn |",
+      "|---|---|---|---|---|---|---|---|---|---|---|",
+    ];
     for (const m of rebuilt.models) {
       const age = ageDays(m.captured_dir);
       const flag = age <= AGE.green ? "🟢" : age <= AGE.yellow ? "🟡" : "🔴";
-      lines.push("| " + flag + " | " + m.model + " | " + m.price + " | " + (m.unit || "?")
-        + " | " + m.captured_dir + " | " + age + " ngày | " + (m.source_path || "") + " |");
+      const list = (byModel.get(m.model) || []).sort(function (a, b) { return a.captured_dir.localeCompare(b.captured_dir); });
+      const prev = list.length >= 2 ? list[list.length - 2] : null;
+      const norm = typeof m.normalized_usd === "number" ? m.normalized_usd : Number(m.price);
+      const normUnit = m.normalized_unit || m.unit || "?";
+      const prevNorm = prev ? (typeof prev.normalized_usd === "number" ? prev.normalized_usd : Number(prev.price)) : null;
+      const delta = prevNorm && prevNorm > 0 ? (((norm - prevNorm) / prevNorm) * 100).toFixed(1) + "%" : "—";
+      const cat = (meta.get(m.model) && meta.get(m.model).category) || "-";
+      const rights = m.output_rights || (meta.get(m.model) && meta.get(m.model).output_rights) || "-";
+      lines.push(
+        "| " + flag + " | " + m.model + " | " + cat + " | " + (m.provider || "-")
+        + " | " + m.price + " " + (m.unit || "?")
+        + " | " + norm + " " + normUnit
+        + " | " + delta
+        + " | " + rights
+        + " | " + m.captured_dir + " | " + age + " ngày | " + (m.source_path || "") + " |"
+      );
     }
-    lines.push("", "🔴 = quá 14 ngày — chạy `tangerine price refresh` trước khi tư vấn (§7.4 stale_price)");
+    lines.push("", "Cờ tuổi giá: `🟢` ≤ 7 ngày · `🟡` 8–14 ngày (`stale_price`) · `🔴` > 14 ngày — chạy `tangerine price refresh` hoặc `tangerine price add` trước khi tư vấn.");
     fs.writeFileSync(path.join(viewDir, "prices.md"), lines.join("\n") + "\n");
     if (process.argv.includes("--json")) console.log(JSON.stringify(rebuilt, null, 2));
     else console.log("✓ prices.json + prices.md dựng lại từ " + rebuilt.models.length + " model → " + path.relative(root, viewDir));
