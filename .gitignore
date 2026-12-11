@@ -37,6 +37,8 @@ catalog/views/*
 *.mp3
 *.pdf
 !test/**/*.png
+# ngoại lệ duy nhất theo quyết định của chủ repo (11/12/2026): video giới thiệu nhúng trong README
+!assets/tangerine-cut-slides.mp4
 
 # --- node ---
 node_modules/
