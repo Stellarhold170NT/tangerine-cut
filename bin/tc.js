@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // tc — CLI sổ cái tangerine-cut. Cài: npm install -g tangerine-cut
 // Lệnh: ledger validate | health | price current|history|add | cost guard|variance
-//       index rebuild | assets verify
+//       status | index rebuild | assets verify
 import { runValidate } from "../src/tc-validate.js";
 import { runPrice } from "../src/tc-price.js";
 import { runCost } from "../src/tc-cost.js";
 import { runIndex } from "../src/tc-index.js";
 import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
+import { runStatus } from "../src/tc-status.js";
 import { fail } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
@@ -33,8 +34,11 @@ try {
       if (sub === "current" || sub === "history" || sub === "refresh") {
         process.exitCode = runPrice(root, sub, pos[0]);
       } else if (sub === "add") {
-        fail("tc price add: xem docs/gia-trich-nguyen-van.md — cần trích đoạn + verified_by");
-      } else fail("dùng: tc price current [--json] | history <provider> | refresh");
+        process.exitCode = runPrice(root, "add", pos[0]);
+      } else fail("dùng: tc price current [--json] | history <provider> | add <file.yaml> | refresh");
+      break;
+    case "status":
+      process.exitCode = runStatus(root, pos[0]);
       break;
     case "cost":
       if (sub === "guard") {
@@ -59,6 +63,8 @@ try {
       console.log("  tc health                      # bitmask theo Phụ lục B design.md");
       console.log("  tc price current [--json]      # xem giá hiện hành (view dẫn xuất)");
       console.log("  tc price history <provider>    # lịch sử snapshot của một nhà");
+      console.log("  tc price add <file.yaml>       # nhập giá tay — excerpt + verified_by: human bắt buộc");
+      console.log("  tc status [episode]            # cửa ải hiện tại, hạn, defect mở (§6.4.1)");
       console.log("  tc cost guard <model> <qty>    # cổng ngân sách trước khi đề nghị chi tiền");
       console.log("  tc index rebuild               # dựng lại index.db từ file (deterministic)");
       console.log("  tc assets verify               # đối chiếu media:// + sha256");
