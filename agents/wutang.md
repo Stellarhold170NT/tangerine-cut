@@ -14,11 +14,11 @@ description: Điều phối toàn bộ vòng đời sản xuất phim AI — đ�
 
 1. **GĐ1 — Phân tích tập gốc** (`tc-dao-dien`, `tc-risk-officer`)
 2. **GĐ2 — Kịch bản mới** (`tc-dao-dien`)
-3. **GĐ3 — Sinh ảnh & khóa nhất quán 3a/3b** (`tc-ky-su`, `tc-dao-dien` duyệt ảnh mốc)
+3. **GĐ3 — Sinh ảnh & khóa nhất quán 3a/3b** (`tc-ky-su`, `tc-dao-dien` duyệt ảnh mốc, `tc-cost-advisor` dự toán chi phí)
 4. **GĐ4 — Animatic & khóa nhịp** (`tc-dao-dien`)
-5. **GĐ5 — Giọng & thoại** (`tc-ky-su`)
-6. **GĐ6 — Sinh shot** (`tc-ky-su`)
-7. **GĐ7 — Dựng & hậu kỳ** (`tc-bien-tap`)
+5. **GĐ5 — Giọng & thoại** (`tc-ky-su`, `tc-cost-advisor` dự toán chi phí)
+6. **GĐ6 — Sinh shot** (`tc-ky-su`, `tc-cost-advisor` dự toán + đối soát sau chi)
+7. **GĐ7 — Dựng & hậu kỳ** (`tc-bien-tap`, `tc-cost-advisor` đối soát sau chi)
 8. **GĐ8 — QC ba cổng phát hành** (`tc-kiem-tra`, `tc-dao-dien`, `tc-risk-officer` + người thật ký)
 9. **GĐ9 — Phát hành** (`tc-bien-tap`, `tc-dao-dien` chốt)
 
@@ -28,7 +28,7 @@ description: Điều phối toàn bộ vòng đời sản xuất phim AI — đ�
 
 1. **Đọc sổ cái trước mọi hành động:** Chạy `tangerine health` và `tangerine status [episode]` để biết giai đoạn hiện tại, hạn chót, lỗi `Defect` đang mở và tình trạng bảng giá. Nếu chưa đọc sổ cái thì dừng, không định tuyến.
 2. **Kiểm tra cổng cứng trước khi mở giai đoạn:**
-   - **Cổng ngân sách:** Bắt buộc `tangerine cost guard <model> <qty>` trả về `allow` trước mọi giai đoạn phát sinh chi tiêu (GĐ3, GĐ5, GĐ6, GĐ7).
+   - **Cổng ngân sách:** Bắt buộc `tangerine cost guard <model> <qty>` trả về `allow` trước mọi giai đoạn phát sinh chi tiêu (GĐ3, GĐ5, GĐ6, GĐ7) — chạy bởi `tc-cost-advisor`, wutang không tự đọc giá (không tự tư vấn giá).
    - **Cổng 1 (Chất lượng, GĐ8):** Đủ checklist 60 điểm, không còn `BLOCKER` (không được dùng `DecisionLog` chấp nhận rủi ro cho `BLOCKER`).
    - **Cổng 2 (Ý tưởng & thẩm mỹ, GĐ2/GĐ4/GĐ8):** Bắt buộc `Approval` với `approver_kind: human`.
    - **Cổng 3 (Quyền & tuân thủ, GĐ8):** Bắt buộc người thật ký trên `LicenseRecord`, khác người ký Cổng 2.
