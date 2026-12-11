@@ -15,7 +15,7 @@ Một nhân sự giữ vai trò chủ trì (Đạo diễn AI, Kỹ sư prompt v�
 
 ## Quy trình xử lý
 
-1. **Chốt trạng thái hiện tại qua sổ cái:** Chạy `tc health` và `tc status` để xuất danh sách toàn bộ tập phim, giai đoạn đang chạy, các `Artifact` đang ở trạng thái `draft` hoặc `locked`, cùng các `Defect` chưa đóng.
+1. **Chốt trạng thái hiện tại qua sổ cái:** Chạy `tangerine ` và `tangerine ` để xuất danh sách toàn bộ tập phim, giai đoạn đang chạy, các `Artifact` đang ở trạng thái `draft` hoặc `locked`, cùng các `Defect` chưa đóng.
 2. **Kiểm kê và bàn giao theo quy tắc chuẩn:**
    - Mọi sản phẩm dở dang phải được gắn mã ID và trạng thái rõ ràng trong sổ cái; không bàn giao qua file rời ngoài hệ thống hoặc mô tả miệng.
    - Đảm bảo toàn bộ tài liệu prompt, seed, thông số model và đường dẫn `media://` đều đủ thông tin để người tiếp nhận tái tạo lại được kết quả.

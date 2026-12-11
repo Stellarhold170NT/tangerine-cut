@@ -16,7 +16,7 @@ Toàn bộ các tập của dự án đã vượt qua QC ba cổng ở GĐ8, ho�
 
 ## Quy trình xử lý
 
-1. **Kiểm tra điều kiện đóng sổ:** Chạy `tc ledger validate --full`, `tc assets verify` và `tc health` để bảo đảm toàn bộ sổ cái hợp lệ, các đường dẫn `media://` khớp mã `sha256` và không còn cảnh báo lỗi hệ thống.
+1. **Kiểm tra điều kiện đóng sổ:** Chạy `tangerine  validate --full`, `tangerine  verify` và `tangerine ` để bảo đảm toàn bộ sổ cái hợp lệ, các đường dẫn `media://` khớp mã `sha256` và không còn cảnh báo lỗi hệ thống.
 2. **Đối soát tài chính cuối kỳ:** Đối chiếu tổng chi phí thực tế từ toàn bộ `GenerationRun` (kể cả các take `reject`) với ngân sách được cấp trong `Project` và sao kê nền tảng. Tính toán chi phí thực tế trên mỗi phút dùng được và tỷ lệ `keep` theo từng model và loại cảnh.
 3. **Đóng gói lưu trữ dài hạn:** Chuyển toàn bộ file gốc (character sheet, location plate, bản ghi thoại sạch, project dựng, bản master không nén và bản phát hành) vào kho lưu trữ dài hạn; giữ nguyên nguyên tắc chỉ lưu tham chiếu `media://` và `sha256` trong sổ cái Git.
 4. **Rút bài học vận hành:** Tổng hợp các `Defect` lặp lại nhiều lần, chênh lệch dự toán theo từng giai đoạn và hiệu suất thực tế của model để đề xuất cập nhật cho cẩm nang hoặc bảng cấu hình mặc định.

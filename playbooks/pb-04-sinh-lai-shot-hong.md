@@ -32,7 +32,7 @@ Không bấm sinh lại ngay với cùng đầu vào. Trước khi tiêu thêm c
 
 ## Quy trình xử lý
 
-1. **Đối chiếu sổ cái trước khi sinh:** Kiểm tra số lượng `GenerationRun` hiện có của shot để chắc chắn chưa chạm trần take, đồng thời chạy `tc cost guard <model> <qty>` để xác nhận ngân sách GĐ6 còn khả dụng và giá model chưa quá hạn 7 ngày.
+1. **Đối chiếu sổ cái trước khi sinh:** Kiểm tra số lượng `GenerationRun` hiện có của shot để chắc chắn chưa chạm trần take, đồng thời chạy `tangerine  guard <model> <qty>` để xác nhận ngân sách GĐ6 còn khả dụng và giá model chưa quá hạn 7 ngày.
 2. **Kiểm tra tầng ảnh mốc trước khi sinh video:** Đặt khung đầu cạnh bộ ảnh chuẩn (*anchor*) và *location plate*. Nếu lỗi đã tồn tại sẵn ở khung đầu, dừng sinh video và sửa ở tầng ảnh (GĐ3) trước.
 3. **Cô lập đúng một biến số (Chương 11 & 13):** Giữ nguyên seed và các thiết lập khác, chỉ đổi một biến số mỗi lần thử (hoặc sửa prompt thành `PromptVersion` mới, hoặc thay seed/camera control).
 4. **Sinh theo chu trình tiết kiệm 5–10–1:** Thử nghiệm nhiều biến thể ở độ phân giải thấp hoặc bản Fast (contact sheet 4–6 take) để chọn hướng mạnh nhất; chỉ chạy cấu hình đắt (1080p) cho bản chốt cuối cùng. Mọi take `maybe` phải được quyết dứt điểm trong vòng duyệt của cảnh hiện tại.

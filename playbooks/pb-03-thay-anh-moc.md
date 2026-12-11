@@ -22,7 +22,7 @@ watches:
    - **Tăng số lớn (`CHAR-ID@v1.0` → `@v2.0`):** Thay đổi gương mặt, kiểu tóc hoặc vóc dáng cốt lõi.
 3. **Thực hiện lại GĐ3b (Khóa nhất quán):** Kỹ sư prompt và asset dựng lại bộ ảnh chuẩn (*anchor set*) gồm 3–4 góc sạch kèm 1 cận mặt trên nền xám trung tính, ít chữ, cùng `PromptVersion` mới (chỉ thêm mới, không sửa bản cũ). Với nhân vật có nhiều trạng thái (sạch, bị thương, đổi trang phục), giữ gương mặt khóa ở v1.0 và tách thành các biến trạng thái riêng.
 4. **Phê duyệt lại ảnh mốc:** Đạo diễn AI kiểm tra ảnh mốc mới và ký `Approval` để chuyển sang trạng thái `approved`. Chỉ ảnh đã có chữ ký duyệt mới được nạp vào GĐ6.
-5. **Lập danh sách sinh lại (*re-shot list*) có chọn lọc:** Các shot mới bắt buộc dùng phiên bản ảnh mốc mới. Với các shot đã sinh bằng bản cũ, chỉ đưa vào *re-shot list* những shot bị lộ sai lệch nhận dạng khi đặt cạnh nhau trên timeline; chạy `tc cost guard` trước khi sinh lại.
+5. **Lập danh sách sinh lại (*re-shot list*) có chọn lọc:** Các shot mới bắt buộc dùng phiên bản ảnh mốc mới. Với các shot đã sinh bằng bản cũ, chỉ đưa vào *re-shot list* những shot bị lộ sai lệch nhận dạng khi đặt cạnh nhau trên timeline; chạy `tangerine  guard` trước khi sinh lại.
 
 ## Phương án dự phòng
 

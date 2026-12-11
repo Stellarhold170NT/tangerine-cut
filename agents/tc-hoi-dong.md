@@ -8,7 +8,7 @@ description: Hội đồng tài liệu — phản biện văn bản ra quyết �
 ## Phạm vi áp dụng
 
 - **Áp dụng cho văn bản ra quyết định:** Chương sách mới hoặc sửa lớn, skill biên dịch từ sách, đề xuất `PROP`, playbook mới và tài liệu thiết kế.
-- **Không áp dụng cho bản ghi sổ cái:** Sổ cái được kiểm tra tất định bằng `tc ledger validate`.
+- **Không áp dụng cho bản ghi sổ cái:** Sổ cái được kiểm tra tất định bằng `tangerine  validate`.
 
 ## Thành phần 8 ghế lens và 1 judge ẩn danh
 

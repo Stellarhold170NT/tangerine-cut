@@ -218,7 +218,7 @@ Ngoài ba bổ sung trên **không thêm bảng nào**. Media (mp4/png/wav) khô
 
 ### 6.1 9 giai đoạn của sách
 
-GĐ1 Concept → GĐ2 Đoạn trích → GĐ3 Character sheet → GĐ4 Storyboard → GĐ5 Audio → GĐ6 Sinh shot → GĐ7 Dựng → GĐ8 Review & chỉnh → GĐ9 Phân phối. **Orchestrator không nhảy GĐ**: GĐ mở khi cửa ải trước có bản ghi Approval hợp lệ (checkpoint — ch08: "không bỏ qua giai đoạn").
+GĐ1 Phân tích tập gốc → GĐ2 Kịch bản mới → GĐ3 Sinh ảnh & khóa nhất quán (3a/3b) → GĐ4 Animatic & khóa nhịp → GĐ5 Giọng & thoại → GĐ6 Sinh shot → GĐ7 Dựng & hậu kỳ → GĐ8 QC ba cổng → GĐ9 Phát hành. **Orchestrator không nhảy GĐ**: GĐ mở khi cửa ải trước có bản ghi Approval hợp lệ (checkpoint — ch08: "không bỏ qua giai đoạn").
 
 ### 6.2 Đội 3 vai chủ trì (Bảng 8.2)
 
@@ -228,7 +228,7 @@ GĐ1 Concept → GĐ2 Đoạn trích → GĐ3 Character sheet → GĐ4 Storyboar
 | **Kỹ sư prompt & asset** | DP + script supervisor | GĐ3 (3a/3b), GĐ5, GĐ6 — **không ký Cổng 3** (người ghi LicenseRecord không tự duyệt — nguyên tắc 10) | Ảnh mốc, PromptVersion, AudioTake, GenerationRun, LicenseRecord |
 | **Biên tập viên** | Editor + colorist | GĐ7; chuẩn bị GĐ9 — **Cổng 1 trên bản dựng do người khác + agent kiểm tra ký**, không tự duyệt | Bản dựng, phụ đề, DistributionVersion |
 
-Ngoài ra: **Producer** (tiến độ, khối lượng — ch03), **cost-advisor** (§7), **risk-officer** (pháp lý, quyền — ch07), **agent kiểm tra** (ch15) — 4 vai hỗ trợ. Hội đồng tài liệu (§6.6) là cơ chế, không phải vai.
+Ngoài ra: **Producer** (tiến độ, khối lượng — ch03), **cost-advisor** (§7), **risk-officer** (pháp lý, quyền — ch07), **agent kiểm tra** (ch15), **tc-ban-ghi** (thư ký sổ cái — ghi và kiểm định 17 bảng qua CLI, §5), **tc-evolver** (quản lý vòng tiến hóa tri thức từ watchlist/PROP, §10) — các vai hỗ trợ. Hội đồng tài liệu (§6.6) là cơ chế, không phải vai.
 
 **Quy tắc bàn giao (ch08 §8.2, giữ nguyên):** 1) bàn giao bằng artifact có ID + trạng thái; 2) người nhận xác nhận rõ, không tự đoán; 3) mô tả phải đủ để tái tạo; 4) tranh chấp → bản ghi DecisionLog; 5) mọi mở lock có audit trail.
 

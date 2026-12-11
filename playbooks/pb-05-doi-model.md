@@ -18,8 +18,8 @@ Model đang dùng bị ngừng cung cấp, tăng giá đột biến, suy giảm 
 
 ## Quy trình xử lý
 
-1. **Cập nhật bảng giá và quyền thương mại:** Thu thập `ModelSnapshot` mới của model thay thế kèm ngày thu, URL nguồn chính thức, trích đoạn nguyên văn điều khoản giá và quyền thương mại đầu ra. Chạy `tc price current` để xác nhận snapshot hợp lệ và không quá hạn 7 ngày.
-2. **Kiểm tra ngân sách:** Chạy `tc cost guard <model-moi> <qty>` để đánh giá tác động lên phần ngân sách còn lại của dự án. Nếu biến động giá vượt ±50%, phải có xác nhận của người duyệt trước khi đưa vào sử dụng.
+1. **Cập nhật bảng giá và quyền thương mại:** Thu thập `ModelSnapshot` mới của model thay thế kèm ngày thu, URL nguồn chính thức, trích đoạn nguyên văn điều khoản giá và quyền thương mại đầu ra. Chạy `tangerine  current` để xác nhận snapshot hợp lệ và không quá hạn 7 ngày.
+2. **Kiểm tra ngân sách:** Chạy `tangerine  guard <model-moi> <qty>` để đánh giá tác động lên phần ngân sách còn lại của dự án. Nếu biến động giá vượt ±50%, phải có xác nhận của người duyệt trước khi đưa vào sử dụng.
 3. **Chạy benchmark nhỏ trên 2–3 shot đại diện:** Chọn các shot bao phủ đủ vùng rủi ro (một shot cận mặt có thoại, một shot hành động hoặc chuyển động máy) để sinh thử 4–6 take bằng model mới và chấm theo hai bộ tiêu chí từ sách:
    - **Chất lượng hình ảnh và chuyển động (5 tiêu chí Chương 13 §13.3):** Khớp shot list, qua 5 loại nhất quán, không artifact/tay thừa, khớp ánh sáng/plate và đúng beat cảm xúc.
    - **Âm thanh và khẩu hình (Rubric 25 điểm Chương 12 §12.4):** Kiểm tra xem model mới có hỗ trợ chính thức ngôn ngữ thoại của dự án hay không (nếu không hỗ trợ tiếng Việt native thì vẫn phải đi qua đường TTS + lip-sync); 2 reviewer chấm độc lập 5 tiêu chí (âm cuối môi, thanh điệu, độ mở miệng, nhịp nói, cảm xúc) với ngưỡng đạt ≥ 18/25.

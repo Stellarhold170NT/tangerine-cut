@@ -4,7 +4,7 @@ Vai điều phối: `tc-orchestrator`. Lệnh này **chỉ in** lệnh observe �
 
 ## Bước
 
-1. `tc-orchestrator` thu gom: các `approval` của cổng, `tc ledger validate --full` exit 0, `tc assets verify` sạch.
+1. `tc-orchestrator` thu gom: các `approval` của cổng, `tangerine  validate --full` exit 0, `tangerine  verify` sạch.
 2. In đúng một lệnh cho người:
 
    ```bash

@@ -1,16 +1,16 @@
-# /tc-shot — sinh clip cho một shot
+# /tc-shot — GĐ5 đến GĐ7 (Giọng, Sinh shot và Dựng)
 
-Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ5–GĐ7, một shot một lần gọi.
+Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ5 (Giọng & thoại), GĐ6 (Sinh shot) và GĐ7 (Dựng & hậu kỳ).
 
-## Bước
+## Các bước thực hiện
 
-1. Kiểm tra shot đã có storyboard ký (Cổng 2 chốt ở `/tc-episode`) — chưa có thì dừng.
-2. GĐ5 Audio: gọi `tc-ky-su` chọn giọng; clone giọng phải có `license_record` (Cổng 3) trước khi sinh.
-3. GĐ6 Sinh shot: chạy `tc cost guard <model> <qty>` — `allow` thì mới sinh; `stale_price` = quét lại giá; `deny` = dừng, người nâng trần qua `decision_log`.
-4. Mỗi lần sinh ghi `generation_run` (model, seed, prompt_id, cost) — kể cả take reject; trần 6 take, take 7 cần `decision_log` hero scene (§6.3).
-5. GĐ7 Dựng: `tc-producer` nắm tiến độ; media gắn bằng `media://alias` + `sha256`, chạy `tc assets verify` sau khi gắn.
-6. Kết thúc: `/tc-review`.
+1. **Kiểm tra cửa ải đầu vào:** Xác nhận tập và shot đã có animatic ký Cổng 2 (từ `/tc-episode`) ở trạng thái `approved`. Chưa có thì dừng.
+2. **GĐ5 — Giọng & thoại:** Giao `tc-ky-su` tạo `audio_take` cho từng câu thoại; nếu mô phỏng giọng người thật bắt buộc có `license_record` (đồng thuận bằng văn bản) trước khi dùng.
+3. **GĐ6 — Sinh shot:** Chạy `tangerine cost guard <model> <qty>`. Chỉ tiếp tục khi trả về `allow` (`stale_price` thì cập nhật giá qua `tangerine price add`; `deny` thì dừng chờ người duyệt nâng trần bằng `decision_log`).
+4. **Ghi đủ mọi lượt sinh:** Ghi `generation_run` qua `tangerine ledger add` (model, seed, `prompt_id`, chi phí, `verdict`) kể cả take `reject`. Trần mặc định 6 take; take thứ 7 chỉ được chạy khi có `decision_log` cho cảnh chủ lực (tối đa 10 take). Khi take hỏng, chẩn đoán theo `playbooks/pb-04-sinh-lai-shot-hong.md`.
+5. **GĐ7 — Dựng & hậu kỳ:** Giao **`tc-bien-tap`** dựng khớp animatic, chuẩn âm thanh `-16..-14 LUFS`, phụ đề vùng an toàn và chốt `picture lock`. Mọi media gắn qua `media://alias` + `sha256` và kiểm tra bằng `tangerine assets verify`.
+6. **Chuyển kiểm duyệt:** Chuyển sang `/tc-review` (GĐ8 — QC ba cổng).
 
-## Chặn
+## Điều kiện chặn
 
-- Không tự gọi API sinh video/ảnh (NG1) — người sinh hoặc duyệt lệnh sinh của công cụ họ; repo chỉ ghi và tư vấn.
+- Cấm tự gọi API sinh video/ảnh — người thật duyệt hoặc chạy công cụ tạo sinh; hệ thống chỉ ghi sổ và tư vấn.

@@ -27,7 +27,7 @@ Kích hoạt ngay khi xuất hiện **một trong ba dấu hiệu dừng** (Chư
    - Dùng thoại *off-screen* hoặc *reaction shot* của người nghe cho các câu thoại dài hoặc khó khớp khẩu hình.
    - Tách cảnh hành động mạnh thành chuỗi shot đơn (mỗi shot đúng một động tác, một nhân vật rõ nét) và dùng *insert shot* che phần tiếp xúc trực tiếp giữa hai người.
    - Giữ cảnh đông người ở góc toàn cảnh ngắn (2–3 giây), không ai nói, mọi ánh nhìn hướng về một tâm điểm; nếu cần cận cảnh thì tách từng nhân vật.
-4. **Đồng bộ lại chuỗi đầu vào:** Cập nhật `Scene`, `Shot` và đồng bộ nhịp `Animatic` ở GĐ4 nếu có thay đổi về thời lượng hoặc số lượng shot. Chạy `tc cost guard` trước khi mở lại GĐ6.
+4. **Đồng bộ lại chuỗi đầu vào:** Cập nhật `Scene`, `Shot` và đồng bộ nhịp `Animatic` ở GĐ4 nếu có thay đổi về thời lượng hoặc số lượng shot. Chạy `tangerine  guard` trước khi mở lại GĐ6.
 
 ## Phương án dự phòng
 
