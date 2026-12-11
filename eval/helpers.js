@@ -1,0 +1,70 @@
+// helpers.js — tiện ích dùng chung cho eval attest của tangerine-cut.
+// Nguyên tắc attest: "Deterministic assertions first, LLM-as-judge last" —
+// mọi helper ở đây chạy THẬT (CLI tc qua spawnSync, git thật, file thật), không mock.
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const REPO = path.resolve(HERE, "..");
+
+export function makeTempRoot(tag) {
+  return fs.mkdtempSync(path.join(os.tmpdir(), "tc-eval-" + tag + "-"));
+}
+
+// copy repo vào thư mục tạm (bỏ node_modules/.git) — fixture thử nghiệm sống ở tmp,
+// không đụng ledger/fixtures của CI.
+export function copyRepoTo(dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  const SKIP = new Set(["node_modules", ".git", "eval"]);
+  for (const e of fs.readdirSync(REPO, { withFileTypes: true })) {
+    if (SKIP.has(e.name)) continue;
+    const s = path.join(REPO, e.name);
+    const d = path.join(dest, e.name);
+    if (e.isDirectory()) copyTree(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+function copyTree(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if (e.name === "node_modules" || e.name === ".git") continue;
+    const s = path.join(src, e.name);
+    const d = path.join(dest, e.name);
+    if (e.isDirectory()) copyTree(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+export function copyDir(src, dest) {
+  copyTree(src, dest);
+}
+
+// chạy CLI tc THẬT: node <repo>/bin/tc.js <args> với cwd = thư mục thử nghiệm
+export function runTc(cwd, args) {
+  return spawnSync(process.execPath, [path.join(REPO, "bin", "tc.js"), ...args], {
+    cwd,
+    encoding: "utf8",
+  });
+}
+
+export function readRepo(rel) {
+  return fs.readFileSync(path.join(REPO, rel), "utf8");
+}
+
+// tuổi snapshot theo tên thư mục YYYYMMDD (cùng công thức với src/tc-cost.js)
+export function ageDaysOf(dirName) {
+  const iso = dirName.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+  return Math.floor((Date.now() - new Date(iso + "T00:00:00Z").getTime()) / 86400000);
+}
+
+export function ymd(daysAgo) {
+  return new Date(Date.now() - daysAgo * 86400000).toISOString().slice(0, 10);
+}
+
+export function ymdCompact(iso) {
+  return iso.replace(/-/g, "");
+}
