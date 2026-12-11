@@ -4,8 +4,9 @@ schema: design-doc
 watches:
   paths:
     - "ledger/schema/**"
-    - "tools/**"
-    - "book/manuscript/ch08-pipeline-so-cai.md"
+    - "bin/**"
+    - "src/**"
+    - "book/manuscript/**"
   review_after: 60d
 ---
 
@@ -63,7 +64,7 @@ Một **orchestrator** chỉ điều phối: đọc trạng thái dự án từ 
 
 ## 2. Nguyên tắc bất biến
 
-1. **File là nguồn sự thật; SQLite chỉ là chỉ mục dẫn xuất.** `index.db` gitignore, luôn dựng lại được từ file (`tools/index_db.py` — công cụ sinh ở M2). Mất nó không mất dữ liệu.
+1. **File là nguồn sự thật; SQLite chỉ là chỉ mục dẫn xuất.** `index.db` gitignore, luôn dựng lại được từ file bằng `tc index rebuild`. Mất nó không mất dữ liệu.
 2. **Mọi thứ có ID.** Shot, prompt, take, duyệt, lỗi, quyền — bảng ch08 phải xuất hiện cả khi trống; "hiện tại chưa dùng" cũng phải thấy trên sổ cái.
 3. **Append-only cho lịch sử.** PromptVersion, GenerationRun (kể cả take hỏng — "version everything, delete nothing"), snapshot giá, nhật ký chỉ thêm, không sửa. Sai thì thêm bản đính chính trỏ tới bản gốc qua trường `supersedes` (tất cả bảng lịch sử đều có trường tuỳ chọn này).
 4. **Không có media trong git.** Sổ cái giữ path + hash; media nằm kho ngoài; `tc assets verify` đối chiếu.
@@ -101,42 +102,48 @@ Nhịp tri thức đổi theo tuần/tháng, luôn qua PR + người duyệt. Nh
 ## 4. Cấu trúc repo
 
 ```
-tangerine-cut/
-├── AGENTS.md                    # 1 file duy nhất — mọi harness đọc từ đây
+tangerine-cut/                      # repo chính = source of truth (code + hợp đồng + mẫu)
+├── AGENTS.md                    # 1 file duy nhất — codex/opencode đọc; gemini qua contextFileName
 ├── .vanguard/
 │   ├── docs/design.md           # TÀI LIỆU THIẾT KẾ (chính là file này)
-│   ├── rules/                   # ghi đè lens scout của từng ghế (nếu cần)
-│   └── vanguard.lock            # bằng chứng observe của người
+│   ├── rules/                   # luật hành vi repo (git-commit-message.md) + ghi đè lens
+│   └── vanguard.lock            # bằng chứng observe của người (không tự sinh)
 ├── book/
 │   ├── 00-index.md              # mục lục + bản đồ chương → skill
-│   └── manuscript/ch00…ch23     # 24 chương đã chuẩn hoá
+│   └── manuscript/              # 24 chương đã chuẩn hoá (M1 điền)
 ├── agents/                      # vai theo Bảng 8.2 (nguồn sự thật)
-├── skills/                      # kỹ năng biên dịch từ chương (frontmatter source_chapters)
+├── .claude/agents/              # kênh Claude — pointer mỏng về agents/
+├── .claude-plugin/              # manifest plugin Claude (M6 đầy đủ)
+├── .gemini/settings.json        # contextFileName: AGENTS.md
+├── .opencode/                   # opencode đọc AGENTS.md — trống có chủ ý
+├── skills/                      # kỹ năng biên dịch từ chương (M1 điền)
 ├── commands/                    # /tc-* — mô tả quy trình, không code
-├── playbooks/                   # 10 playbook §6.5
+├── playbooks/                   # 11 playbook §6.5
 ├── knowledge/
 │   ├── watchlist.yaml           # nguồn theo dõi: arXiv, blog, release notes, pháp lý (catalog/legal)
-│   ├── inbox/                   # dữ liệu thô chưa phân loại (gitignore?)
+│   ├── inbox/                   # dữ liệu thô chưa phân loại (gitignore)
 │   ├── feeds/                   # dữ kiện đã tách
 │   └── proposals/               # PROP-xxxx.md chờ duyệt
 ├── catalog/
 │   ├── models.yaml              # năng lực model (i2v/t2v/audio/lip-sync)
-│   ├── sources.yaml             # cấu hình thu giá (file sinh ở M4)
-│   ├── views/
-│   │   ├── prices.json          # giá hiện hành — bản chiếu, dựng lại từ snapshots (M4)
-│   │   └── prices.md            # bảng giá cho người đọc — dẫn xuất, không sửa tay (M4)
-│   ├── snapshots/
-│   │   ├── 20261210/openai.yaml       # mỗi lần quét 1 thư mục,
-│   │   └── 20261217/runway.yaml       #   mỗi nhà 1 file — append-only
+│   ├── sources.yaml             # cấu hình thu giá
+│   ├── fixtures/                # BỘ MẪU giá dùng cho test/CI (TC_SNAPSHOTS_DIR trỏ vào đây)
+│   ├── snapshots/               # dữ liệu thật — REPO DỮ LIỆU, không vào repo chính (gitignore)
+│   ├── views/                   # bản chiếu dựng lại — gitignore (nguyên tắc 13)
+│   ├── legal/                   # số hiệu pháp luật hiện hành VN (M1 điền)
 │   └── classification.sample.yaml
 ├── ledger/
 │   ├── schema/                  # 17 JSON Schema (14 bảng ch08 + 3 bổ sung §5.4)
 │   ├── fixtures/                # bản ghi mẫu hợp lệ — CI validate vào đây
-│   └── projects/                # dữ liệu thật (gitignore — Q1)
-├── tools/
-│   └── index_db.py              # chỉ mục SQLite (M2)
-├── .githooks/pre-commit
-├── .github/workflows/{ci,release}.yml
+│   └── projects/                # dữ liệu thật — REPO DỮ LIỆU (gitignore — Q1)
+├── bin/tc.js                    # CLI `tc` (dispatcher — npm install -g)
+├── src/                         # module CLI (validate/price/cost/health/index/status/assets)
+├── scripts/                     # commitlint.py, gen-schemas.cjs
+├── test/                        # node --test
+├── eval/                        # kịch bản kiểm hành vi agent (attest)
+├── docs/                        # install, release, quy tắc nhập giá
+├── .githooks/                   # pre-commit + pre-push + commit-msg (fail closed)
+├── .github/workflows/           # ci.yml + commit-lint.yml + release.yml
 └── .gitleaks.toml
 ```
 
@@ -203,7 +210,7 @@ Ngoài ba bổ sung trên **không thêm bảng nào**. Media (mp4/png/wav) khô
 - Tài sản `approved/final` có băm khớp và có `LicenseRecord` liên quan.
 - Chi phí của mỗi GenerationRun có `ModelSnapshot` hợp lệ (kèm ngày, nguồn) hoặc cờ `manual_price` kèm trích đoạn nguồn + `verified_by`.
 - Append-only: sửa lùi PromptVersion/GenerationRun/snapshot so với HEAD **và so với merge-base khi mở PR** — rebase/squash sửa lùi lịch sử cũng bị bắt.
-- View hiện tại khớp lịch sử: `catalog/views/prices.json` + `views/prices.md` dựng lại tất định từ `catalog/snapshots/**` và so khớp; `Shot.status` / trạng thái Defect / cửa ải hiện tại phải khớp với view gộp từ sự kiện append-only (Review, Approval, AuditLog) — trường trạng thái chỉ được ghi khi có sự kiện tương ứng đằng sau, không được sửa đứng một mình.
+- View hiện tại khớp lịch sử: `prices.json` + `prices.md` dựng lại tất định từ thư mục snapshot và so khớp (dữ liệu giá nằm ở repo dữ liệu; CI chạy trên `catalog/fixtures/` qua `TC_SNAPSHOTS_DIR`); `Shot.status` / trạng thái Defect / cửa ải hiện tại phải khớp với view gộp từ sự kiện append-only (Review, Approval, AuditLog) — trường trạng thái chỉ được ghi khi có sự kiện tương ứng đằng sau, không được sửa đứng một mình.
 
 ---
 
@@ -270,9 +277,11 @@ Mọi con số có ModelSnapshot kèm **ngày + URL nguồn + trích đoạn ngu
 
 | Lớp | Là gì | Ghi bằng | Git |
 |---|---|---|---|
-| Lịch sử | `catalog/snapshots/<YYYYMMDD>/<provider>.yaml` — **mỗi lần quét một thư mục, mỗi nhà một file**, chỉ thêm | `tc price refresh` / `tc price add` | commit |
-| Hiện tại | `catalog/views/prices.md` (người đọc) + `catalog/views/prices.json` (máy đọc) — bản chiếu | `tc price current` — **dựng lại từ lịch sử, không ai sửa tay** | commit |
+| Lịch sử | `<snapshots>/<YYYYMMDD>/<provider>.yaml` — **mỗi lần quét một thư mục, mỗi nhà một file**, chỉ thêm | `tc price refresh` / `tc price add` | **repo dữ liệu** — không vào repo chính |
+| Hiện tại | `<views>/prices.md` (người đọc) + `prices.json` (máy đọc) — bản chiếu | `tc price current` — **dựng lại từ lịch sử, không ai sửa tay** | repo dữ liệu — gitignore |
 | Truy vấn | `index.db` | `tc index rebuild` | gitignore |
+
+**Repo chính chỉ giữ `catalog/fixtures/`** — bộ mẫu snapshot dùng cho test và CI (CI đặt `TC_SNAPSHOTS_DIR=catalog/fixtures` và so khớp hai lần dựng liên tiếp). Thư mục snapshot và view nằm trong **repo dữ liệu** (hai-repo, Q1); đường dẫn nơi đọc cấu hình bằng `TC_SNAPSHOTS_DIR` / `TC_VIEWS_DIR` — mặc định `catalog/snapshots` và `catalog/views`.
 
 Đơn vị snapshot là **một lần quét của một nhà**, không phải cả ngày: hôm nay quét lại 2/6 nhà thì giá hiện hành của 4 nhà còn lại vẫn lấy từ lần quét gần nhất *của chính nhà đó* — không bao giờ phải mò lịch sử để tìm "giá mới nhất".
 
@@ -368,7 +377,7 @@ PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫ
 
 ## 11. Phân phối và cài đặt (D3, D4)
 
-- **Kênh 1 — Claude Code marketplace (chính):** `.claude-plugin/marketplace.json` (manifest sinh ở M6); `/plugin marketplace add Stellarhold170NT/tangerine-cut` → `/plugin install tangerine-cut`; cập nhật tự động.
+- **Kênh 1 — Claude Code marketplace (chính):** `.claude-plugin/marketplace.json` (khung đã có ở M0, đầy đủ ở M6); `/plugin marketplace add Stellarhold170NT/tangerine-cut` → `/plugin install tangerine-cut`; cập nhật tự động.
 - **Kênh 2 — skills.sh (xuyên harness):** `npx skills add Stellarhold170NT/tangerine-cut -a codex|cursor|opencode|gemini`; cập nhật bằng chạy lại lệnh. Mỗi harness **đúng một kênh** để tránh nạp skill trùng.
 - **Kênh 3 — DSH bundle:** manifest theo cơ chế plugin manager của DSH (giả định cần xác minh lại phiên bản khi làm M6).
 - `install/bootstrap.(sh|ps1)`: nhận diện harness → wire vai/skill/hook/MCP đúng vị trí → `tc doctor` (gitleaks, vanguard, sqlite, hook bật đủ — fail closed) → phỏng vấn ngắn ngân sách/tài khoản → thu giá baseline → `vanguard init` → smoke test → in hướng dẫn cập nhật đúng kênh. Luật P5: thành phần chưa có adapter thì không phát hành trên kênh đó.
@@ -403,7 +412,7 @@ PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫ
 
 | Mốc | Nội dung | Nghiệm thu (lệnh kiểm được) |
 |---|---|---|
-| **M0 Khung repo** | Cấu trúc §4, CLAUDE.md mỏng, hook + gitleaks, `vanguard init`, CI + `ledger/fixtures/` — **làm TRƯỚC khi chuẩn hoá sách** (sai thứ tự cũ: fresh/hook cần có trước khi commit sách) | Commit chứa secret giả bị chặn; thiếu gitleaks → chặn; thiếu denylist → chặn + in file mẫu (fail-closed); `vanguard check` chạy được |
+| **M0 Khung repo** | Cấu trúc §4, `AGENTS.md` + `.claude/agents/`, hook + commit rule + gitleaks, CI, `ledger/fixtures/` + `catalog/fixtures/` — **làm TRƯỚC khi chuẩn hoá sách** (hook cần có trước khi commit sách) | Commit chứa secret giả bị chặn; thiếu gitleaks → chặn; thiếu denylist → chặn + in file mẫu (fail-closed); commit sai chuẩn bị commit-lint từ chối; 2 lần dựng view cùng kết quả |
 | **M1 Sách** | Chuẩn hoá §8.2, denylist, thẻ chương — commit vào repo đã có hook + vanguard | `grep` client-trace trên `book/` = 0 **+ bước 7 agent đọc chéo**; số neo [S#] giữ nguyên; 100% chương fresh; tag `book-v2.0` |
 | **M2 Sổ cái** | 17 JSON Schema (14 bảng + 3 bổ sung), `tc ledger` (ghi/validate), index.db | Dựng lại index hai lần cùng kết quả; sửa lùi run bị phát hiện; bản ghi thiếu trường bắt buộc bị chặn; CI chạy trên fixtures |
 | **M3 Điều phối** | 9 GĐ, 3 vai, cổng cứng, playbook | Gõ "tôi muốn làm phim X, ngân sách Y" → Project + hiến chương + checkpoint GĐ1 tạo đúng; GĐ2 chưa chốt → không sinh GĐ6 được (chặn bằng checkpoint) |
@@ -418,16 +427,16 @@ PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫ
 
 ### Chưa dựa trên dữ liệu thật
 
-1. **Bộ skill chi tiết (§9)** sẽ chốt sau khi chuẩn hoá xong (M0) — hiện suy luận từ mục lục 24 chương đã đọc.
+1. **Bộ skill chi tiết (§9)** sẽ chốt sau khi chuẩn hoá xong (M1) — hiện suy luận từ mục lục 24 chương đã đọc.
 2. **DSH bundle** — cơ chế có thật (đã soi plugin manager), nhưng cú pháp manifest chưa viết thử; xác minh ở M6.
 3. **Khả năng thu giá từng nhà cung cấp** chưa kiểm tra từng nhà (có API công khai không, điều khoản ra sao).
 4. **Hội đồng tài liệu (§6.6)** — **đã chạy lần 1 thật bằng CLI** vanguard-spec v0.5.1 (11/12/2026): 8/8 ghế, 88 cụm, 14 MAJOR confirmed, exit code 3 (báo cáo `tangerine-cut-council-v0.2.md`); v0.3 này vá theo 14 MAJOR đó + một review độc lập thứ hai; các cụm MINOR unverified chưa xử lý hết.
 
 ### Cần anh chốt (kèm đề xuất)
 
-- **Q1. Công khai hay riêng tư?** Đề xuất: `book/` + `catalog/` + `tools/` công khai **chỉ sau M0** (khi đã sạch khách); `ledger/**` gitignore — dữ liệu dự án thật nằm kho riêng hoặc submodule. Mặc định nếu không nói gì: toàn repo private. **Lưu ý mâu thuẫn phải chốt trước commit đầu:** nếu giữ public thì M6 (marketplace/skills.sh) chạy được, nhưng §8.2 phải sạch khách 100% — nếu private thì kênh cài đặt phải đổi (bundle nội bộ). Không để trạng thái treo. Phương án **hai repo** (một repo công khai cho code + sách, một repo riêng tư cho `ledger/**` dữ liệu thật — trỏ qua alias trong Project) là một đáp án hợp lệ của Q1 — chọn khi duyệt.
+- **Q1. Công khai hay riêng tư?** **Đã chốt khi commit đầu: hai repo** — repo chính công khai (`book/`, code, schema, agents, docs, `catalog/fixtures/`, `ledger/fixtures/` — sạch khách 100%) + một repo dữ liệu riêng tư cho dữ liệu thật (`ledger/projects/`, `catalog/snapshots/`, `catalog/views/`, `knowledge/inbox/`, `archive/` — gitignore trong repo chính). §8.2 vẫn bắt buộc sạch khách 100% trước khi M1 commit sách.
 - **Q2. Ngôn ngữ file chỉ dẫn cho agent:** đề xuất tiếng Việt (đồng bộ sách), thuật ngữ kỹ thuật giữ tiếng Anh.
-- **Q3. Ngôn ngữ CLI `tc`:** đề xuất Python 3.11+.
+- **Q3. Ngôn ngữ CLI `tc`:** **đã chọn Node ≥ 20** (yêu cầu cài qua `npm install -g`; đã triển khai M0).
 - **Q4. Phạm vi v1:** chỉ ghi nhận + cố vấn (giữ NG1) — đúng đề xuất; adapter gọi API là giai đoạn sau.
 - **Q5. Ngân sách mặc định + ngưỡng cổng:** đề xuất 80% cảnh báo / 100% cần duyệt / trần cứng, lấy cấu hình thật từ hiến chương mỗi phim (sách có 3 cấu hình tham chiếu 35–650 USD/tháng — ch18).
 - **Q6. Ai là người duyệt/observe:** một người (anh) hay cần CODEOWNERS nhiều người.
