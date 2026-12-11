@@ -12,8 +12,8 @@ chưa có adapter thì không phát hành trên kênh đó).
 git clone https://github.com/Stellarhold170NT/tangerine-cut && cd tangerine-cut
 git config core.hooksPath .githooks     # bật hook fail-closed
 npm install -g .                        # CLI `tc`
-cp catalog/classification.sample.yaml classification.yaml   # denylist cục bộ (gitignore)
-tc ledger validate --fixtures && tc health
+tangerine init                          # khởi tạo workspace và classification.yaml cục bộ (gitignore)
+tangerine ledger validate --fixtures && tangerine health
 ```
 
 ## opencode
