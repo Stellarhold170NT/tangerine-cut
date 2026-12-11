@@ -74,6 +74,7 @@ function buildHookRepo(t) {
   copyDir(path.join(REPO, "src"), path.join(repo, "src"));
   copyDir(path.join(REPO, "ledger", "schema"), path.join(repo, "ledger", "schema"));
   copyDir(path.join(REPO, "ledger", "fixtures"), path.join(repo, "ledger", "fixtures"));
+  copyDir(path.join(REPO, "catalog", "legal"), path.join(repo, "catalog", "legal"));
   fs.symlinkSync(path.join(REPO, "node_modules"), path.join(repo, "node_modules"), "dir");
   fs.copyFileSync(path.join(REPO, ".gitleaks.toml"), path.join(repo, ".gitleaks.toml"));
   fs.writeFileSync(path.join(repo, "classification.yaml"),
