@@ -1,0 +1,12 @@
+{
+  "name": "tangerine-cut",
+  "owner": { "name": "Stellarhold170NT" },
+  "plugins": [
+    {
+      "name": "tangerine-cut",
+      "source": "./",
+      "description": "Sách chuẩn hoá + sổ cái 17 bảng + danh mục giá + điều phối 9 GĐ sản xuất phim AI",
+      "version": "0.1.0"
+    }
+  ]
+}

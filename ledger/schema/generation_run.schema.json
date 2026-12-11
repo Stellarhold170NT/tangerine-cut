@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "generation_run.schema.json",
+  "title": "generation_run",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "shot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "prompt_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "params": {
+      "type": "object"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^media://[a-z0-9][a-z0-9-]*/[\\w./-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ]
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "credits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usd_est": {
+          "type": "number",
+          "minimum": 0
+        },
+        "model_snapshot_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        }
+      },
+      "required": [
+        "credits",
+        "usd_est",
+        "model_snapshot_id"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "keep",
+        "maybe",
+        "reject"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:[+-]\\d{2}:\\d{2}|Z)$"
+    }
+  },
+  "required": [
+    "run_id",
+    "shot_id",
+    "prompt_id",
+    "model",
+    "model_version",
+    "seed",
+    "params",
+    "result",
+    "cost",
+    "verdict",
+    "reason",
+    "actor",
+    "ts"
+  ]
+}

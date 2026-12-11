@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "project.schema.json",
+  "title": "project",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "duration_range": {
+      "type": "string"
+    },
+    "rights_tier": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "charter": {
+      "type": "object"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_usd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "per_phase": {
+          "type": "object"
+        },
+        "subscription_alloc_usd": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total_usd"
+      ]
+    },
+    "current_phase": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "media_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      }
+    }
+  },
+  "required": [
+    "project_id",
+    "name",
+    "duration_range",
+    "rights_tier",
+    "owner",
+    "charter",
+    "budget",
+    "current_phase",
+    "checkpoints",
+    "media_aliases"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "license_record.schema.json",
+  "title": "license_record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "license_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "asset_ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "license_type": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "territory": {
+          "type": "string"
+        },
+        "until": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "channels",
+        "territory",
+        "until"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "recorded_by": {
+      "type": "string"
+    },
+    "superseded_by": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    }
+  },
+  "required": [
+    "license_id",
+    "asset_ref",
+    "license_type",
+    "scope",
+    "source_ref",
+    "recorded_by"
+  ]
+}

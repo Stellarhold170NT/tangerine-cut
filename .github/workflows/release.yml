@@ -1,0 +1,52 @@
+# Quy trình release — học theo vanguard-lint/vanguard-spec (.github/workflows/release.yml):
+#   1. CI xanh trên main
+#   2. tag ANNOTATED (không lightweight) — annotation chính là release notes;
+#      không có annotation → workflow TỪ CHỐI phát hành (refuse, không fallback)
+#   3. push tag → workflow build + GitHub Release
+#   4. npm publish (platform packages trước, meta package sau) — cần secrets.NPM_TOKEN
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the tag annotation as release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          # notes phát hành = annotation của tag, không bao giờ là commit message.
+          # lightweight/missing tag → chết ở đây, không có đường fallback.
+          tag_sha="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}" | cut -f1)"
+          curl -sf -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/tags/${tag_sha}" \
+            | jq -er '.message' > release_notes.md
+          [ -s release_notes.md ] || { echo "release: không có annotation trên ${GITHUB_REF_NAME} — từ chối phát hành" >&2; exit 1; }
+      - name: npm pack dry-run (đóng gói sạch)
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm pack --dry-run
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v2
+        with: { body_path: release_notes.md }
+  npm:
+    runs-on: ubuntu-latest
+    needs: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      - name: Publish (chỉ khi secrets.NPM_TOKEN đã cấu hình)
+        env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::warning::thiếu secrets.NPM_TOKEN — bỏ qua npm publish (GitHub Release vẫn phát hành)"; exit 0
+          fi
+          npm ci --no-audit --no-fund
+          npm publish --access public

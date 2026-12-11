@@ -1,0 +1,15 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "license_id": "lic-0001",
+  "asset_ref": "at-0001",
+  "license_type": "voice-consent",
+  "scope": {
+    "channels": [
+      "tiktok"
+    ],
+    "territory": "VN",
+    "until": "2027-12-31"
+  },
+  "source_ref": "hop-dong-001",
+  "recorded_by": "ky-su:NVH"
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "audio_take.schema.json",
+  "title": "audio_take",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "take_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "character_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "voice_license_ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "script_ref": {
+      "type": "string",
+      "pattern": "^[\\w][\\w./-]{0,120}$"
+    },
+    "consent_evidence_ref": {
+      "type": "string",
+      "pattern": "^media://[a-z0-9][a-z0-9-]*/[\\w./-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "locked",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "take_id",
+    "character_id",
+    "voice_license_ref",
+    "script_ref",
+    "consent_evidence_ref",
+    "status"
+  ]
+}

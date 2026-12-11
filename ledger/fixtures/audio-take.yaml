@@ -1,0 +1,9 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "take_id": "at-0001",
+  "character_id": "ch-0001",
+  "voice_license_ref": "lic-0001",
+  "script_ref": "book/manuscript/ch02-script.md",
+  "consent_evidence_ref": "media://nas-a/p0001/consent.wav",
+  "status": "draft"
+}

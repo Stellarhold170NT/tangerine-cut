@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# pre-commit fail-closed — §12 design.md
+set -uo pipefail
+fail() { echo "✗ pre-commit: $1" >&2; exit 1; }
+
+# 1) gitleaks — thiếu gitleaks thì CHẶN (fail closed)
+if ! command -v gitleaks >/dev/null 2>&1; then
+  fail "thiếu gitleaks. Cài: brew install gitleaks | curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/install.sh | bash -s -- --binary-dir /usr/local/bin"
+fi
+gitleaks protect --staged -c .gitleaks.toml --redact || fail "phát hiện secret/IP trong staged — xem gitleaks-report"
+
+# 2) denylist khách cục bộ — THIẾU DENYLIST thì CHẶN + in file mẫu (không skip)
+if [ ! -f classification.yaml ]; then
+  cat >&2 <<'EOF'
+✗ pre-commit: thiếu classification.yaml (denylist cục bộ — gitignore, không commit).
+  Tạo file mẫu và điền từ khoá khách thực tế:
+
+      # classification.yaml — DENYLIST CỤC BỘ (không commit)
+      client_patterns:
+        - "<tên-đơn-vị-1>"
+        - "<tên-dự-án-khách>"
+
+EOF
+  exit 1
+fi
+
+# 3) validate sổ cái (staged nếu có; không thì fixtures)
+if command -v tc >/dev/null 2>&1; then
+  tc ledger validate --staged || tc ledger validate --fixtures || fail "tc ledger validate lỗi"
+elif [ -f bin/tc.js ]; then
+  node bin/tc.js ledger validate --staged || node bin/tc.js ledger validate --fixtures || fail "tc ledger validate lỗi"
+else
+  fail "thiếu tc (npm i -g tangerine-cut) — fail closed"
+fi
+
+# 4) chặn file nặng / media / env / pem
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  case "$f" in
+    *.mp4|*.mov|*.png|*.jpg|*.jpeg|*.wav|*.mp3|*.pdf|.env*|*.pem)
+      fail "file cấm vào git: $f (media + env theo D2/§12)";;
+  esac
+  if [ -f "$f" ] && [ "$(wc -c <"$f")" -ge 2097152 ]; then
+    fail "file ≥2MB: $f — để kho ngoài + media://alias"
+  fi
+done < <(git diff --cached --name-only)
+
+# 5) commit chạm vanguard.lock phải chạy lại vanguard check (bằng chứng khớp)
+if git diff --cached --name-only | grep -q "vanguard.lock"; then
+  command -v vanguard >/dev/null 2>&1 || fail "sửa vanguard.lock nhưng thiếu vanguard CLI"
+  vanguard check --run-bindings || fail "vanguard check không khớp bằng chứng trong lock"
+fi
+
+echo "✓ pre-commit OK (gitleaks + denylist + validate + size)"

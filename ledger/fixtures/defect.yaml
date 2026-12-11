@@ -1,0 +1,10 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "defect_id": "df-0001",
+  "description": "trong-sanh-take-2",
+  "severity": "MINOR",
+  "status": "open",
+  "run_ref": "run-01jdemo0001",
+  "episode_id": "ep-0001",
+  "actor": "qc-agent"
+}

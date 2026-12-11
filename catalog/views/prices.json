@@ -1,0 +1,14 @@
+{
+  "generated_from": "catalog/snapshots/**",
+  "models": [
+    {
+      "model": "kling-2.1",
+      "price": 0.004,
+      "unit": "usd_per_credit",
+      "excerpt": "\"Standard: 10 credits per 5s video\"",
+      "output_rights": "commercial-with-attribution",
+      "captured_dir": "20261205",
+      "source_path": "catalog/snapshots/20261205/kuaishou.yaml"
+    }
+  ]
+}

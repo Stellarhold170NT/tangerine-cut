@@ -1,0 +1,42 @@
+# Danh mục giá — cấu hình thu giá (M4). Mỗi nguồn một entry:
+# provider | loại | URL | nhịp | parser.
+# Biến động vượt ±50% hoặc giá 0/âm → cần người xác nhận trước khi thành snapshot tin cậy (§7.2).
+providers:
+  - id: kuaishou
+    name: "Kling (Kuaishou)"
+    kind: page
+    url: "https://www.klingai.com/pricing"
+    cadence: weekly
+    parser: yaml-list        # các model/giá dưới models[]
+  - id: runway
+    name: "Runway"
+    kind: page
+    url: "https://runwayml.com/pricing"
+    cadence: weekly
+    parser: yaml-list
+  - id: openai
+    name: "OpenAI"
+    kind: api
+    url: "https://api.openai.com/v1/models"   # giá đọc từ /v1/organisation/costs hoặc trang giá — M4
+    cadence: weekly
+    parser: yaml-list
+  - id: elevenlabs
+    name: "ElevenLabs"
+    kind: page
+    url: "https://elevenlabs.io/pricing"
+    cadence: weekly
+    parser: yaml-list
+  - id: minimax
+    name: "MiniMax (Hailuo)"
+    kind: page
+    url: "https://www.minimax.io/platform"
+    cadence: weekly
+    parser: yaml-list
+  - id: google
+    name: "Google (Veo)"
+    kind: page
+    url: "https://ai.google.dev/pricing"
+    cadence: weekly
+    parser: yaml-list
+# Đơn vị snapshot = một lần quét của MỘT NHÀ (§7.2):
+# catalog/snapshots/<YYYYMMDD>/<provider>.yaml

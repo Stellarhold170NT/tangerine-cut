@@ -1,0 +1,20 @@
+{
+  "name": "tangerine-cut",
+  "version": "0.1.0",
+  "description": "Sổ cái + danh mục giá + validate cho sản xuất phim AI — CLI `tc`",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "tc": "bin/tc.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "gen": "node scripts/gen-schemas.js",
+    "validate": "node bin/tc.js ledger validate --fixtures"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "yaml": "^2.6.1"
+  },
+  "repository": { "type": "git", "url": "https://github.com/Stellarhold170NT/tangerine-cut" },
+  "keywords": ["ai-video", "ledger", "cost-advisor", "vanguard-spec"]
+}

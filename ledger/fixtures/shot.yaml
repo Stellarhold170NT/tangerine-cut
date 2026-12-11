@@ -1,0 +1,14 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "shot_id": "sh-0012",
+  "scene_id": "sc-0001",
+  "kind": "character",
+  "gen_params": {
+    "duration_s": 5,
+    "resolution": "1080x1920"
+  },
+  "generation_runs": [
+    "run-01jdemo0001"
+  ],
+  "final_take": "run-01jdemo0001"
+}

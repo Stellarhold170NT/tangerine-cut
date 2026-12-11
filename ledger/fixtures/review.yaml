@@ -1,0 +1,18 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "review_id": "rv-0001",
+  "target": {
+    "table": "shot",
+    "id": "sh-0012"
+  },
+  "checklist_results": [
+    {
+      "item": "face-consistency",
+      "pass": true
+    }
+  ],
+  "score": 60,
+  "reviewer_role": "bien-tap",
+  "reviewer_kind": "agent",
+  "ts": "2026-12-11T11:00:00+07:00"
+}

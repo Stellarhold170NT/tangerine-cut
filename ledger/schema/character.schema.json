@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "character.schema.json",
+  "title": "character",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "character_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "voice_ref": {
+      "type": "string",
+      "pattern": "^media://[a-z0-9][a-z0-9-]*/[\\w./-]+$"
+    },
+    "canonical_sheet_ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "continuity_health": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "watch",
+        "drift"
+      ]
+    }
+  },
+  "required": [
+    "character_id",
+    "project_id",
+    "description",
+    "voice_ref",
+    "canonical_sheet_ref",
+    "continuity_health"
+  ]
+}

@@ -1,0 +1,9 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "character_id": "ch-0001",
+  "project_id": "p-0001",
+  "description": "nhan-vat-chinh",
+  "voice_ref": "media://nas-a/p0001/voice.wav",
+  "canonical_sheet_ref": "ar-0001",
+  "continuity_health": "ok"
+}

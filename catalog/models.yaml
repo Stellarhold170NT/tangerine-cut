@@ -1,0 +1,16 @@
+# catalog/models.yaml — năng lực model (M4 điền đầy đủ)
+# Ai cũng tra cứu được: model nào làm i2v/t2v/audio/lip-sync, output quyền gì.
+models:
+  - id: kling-2.1
+    provider: kuaishou
+    can: [i2v, t2v]
+    output_rights: commercial-with-attribution
+  - id: veo-3
+    provider: google
+    can: [t2v, i2v, audio]
+    output_rights: commercial
+  - id: elevenlabs-tts
+    provider: elevenlabs
+    can: [audio]
+    output_rights: commercial
+# Quy tắc: chỉ thêm model khi có snapshot giá (§7.2) — không có giá thì không đưa vào tư vấn.

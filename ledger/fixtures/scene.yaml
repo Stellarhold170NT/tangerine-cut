@@ -1,0 +1,8 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "scene_id": "sc-0001",
+  "episode_id": "ep-0001",
+  "purpose": "mo-dau",
+  "duration_s": 15,
+  "status": "draft"
+}

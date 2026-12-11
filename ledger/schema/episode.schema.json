@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "episode.schema.json",
+  "title": "episode",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "target_duration_min": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "deadline": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "paywall_marker": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_progress",
+        "review",
+        "published"
+      ]
+    }
+  },
+  "required": [
+    "episode_id",
+    "project_id",
+    "number",
+    "target_duration_min",
+    "deadline",
+    "paywall_marker",
+    "status"
+  ]
+}

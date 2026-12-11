@@ -1,0 +1,10 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "prompt_id": "pv-0044",
+  "shot_id": "sh-0012",
+  "version": 1,
+  "prompt_text": "cinematic shot, consistent character",
+  "constraints": {
+    "negative": "distorted face"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "artifact.schema.json",
+  "title": "artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "beat_sheet",
+        "script",
+        "continuity_bible",
+        "animatic",
+        "location_plate",
+        "palette",
+        "edit",
+        "subtitle_pack"
+      ]
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^[\\w][\\w./-]{0,120}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "locked",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "artifact_id",
+    "kind",
+    "episode_id",
+    "phase",
+    "path",
+    "sha256",
+    "status"
+  ]
+}

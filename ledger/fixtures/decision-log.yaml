@@ -1,0 +1,15 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "decision_id": "dl-0001",
+  "project_id": "p-0001",
+  "kind": "take_cap_override",
+  "decision": "hero-scene 8 take",
+  "rejected_options": [
+    "doi-anh-moc"
+  ],
+  "model_snapshot_id": "ms-2026-12-05",
+  "expected_cost_usd": 4.5,
+  "review_condition": "sau 3 vong thu",
+  "decided_by": "huynv94",
+  "ts": "2026-12-11T09:00:00+07:00"
+}

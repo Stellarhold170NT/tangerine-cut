@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "shot.schema.json",
+  "title": "shot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "scene_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "character",
+        "establishing",
+        "no_dialogue"
+      ]
+    },
+    "gen_params": {
+      "type": "object"
+    },
+    "generation_runs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      }
+    },
+    "final_take": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    }
+  },
+  "required": [
+    "shot_id",
+    "scene_id",
+    "kind",
+    "gen_params",
+    "generation_runs",
+    "final_take"
+  ]
+}

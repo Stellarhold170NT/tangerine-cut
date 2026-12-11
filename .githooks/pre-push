@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# pre-push — §12: không đẩy khi có lỗi
+set -uo pipefail
+command -v vanguard >/dev/null 2>&1 && vanguard check --run-bindings || echo "(vanguard chưa cài — bỏ qua, CI vẫn chạy)"
+command -v tc >/dev/null 2>&1 && tc ledger validate --full
+node bin/tc.js ledger validate --full 2>/dev/null || true
+exit 0

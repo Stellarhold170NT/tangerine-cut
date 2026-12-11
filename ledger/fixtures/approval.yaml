@@ -1,0 +1,13 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "approval_id": "ap-0001",
+  "approver_role": "dao-dien",
+  "approver_kind": "human",
+  "target": {
+    "table": "artifact",
+    "id": "ar-0001"
+  },
+  "ts": "2026-12-11T11:05:00+07:00",
+  "result": "approved",
+  "evidence_ref": "vanguard.lock"
+}

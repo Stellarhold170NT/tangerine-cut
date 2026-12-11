@@ -1,0 +1,10 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "artifact_id": "ar-0001",
+  "kind": "beat_sheet",
+  "episode_id": "ep-0001",
+  "phase": 3,
+  "path": "ledger/fixtures/artifact.yaml",
+  "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "status": "approved"
+}

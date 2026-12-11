@@ -1,0 +1,24 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "project_id": "p-0001",
+  "name": "phim-thu-nghiem",
+  "duration_range": "60-90s",
+  "rights_tier": "A",
+  "owner": "huynv94",
+  "charter": {
+    "premise": "demo",
+    "budget_note": "fixture"
+  },
+  "budget": {
+    "total_usd": 200,
+    "per_phase": {
+      "gd6": 120
+    },
+    "subscription_alloc_usd": 0
+  },
+  "current_phase": 1,
+  "checkpoints": [],
+  "media_aliases": [
+    "nas-a"
+  ]
+}

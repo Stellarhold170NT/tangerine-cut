@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "model_snapshot.schema.json",
+  "title": "model_snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "usd_per_credit",
+            "usd_month",
+            "usd_per_video",
+            "vnd_per_video"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "captured_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "string"
+    },
+    "output_rights": {
+      "type": "string"
+    },
+    "source_path": {
+      "type": "string",
+      "pattern": "^[\\w][\\w./-]{0,120}$"
+    },
+    "manual_price": {
+      "type": "boolean"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "model",
+    "price",
+    "captured_on",
+    "source_url",
+    "excerpt",
+    "source_path"
+  ]
+}

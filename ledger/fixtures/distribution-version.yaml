@@ -1,0 +1,9 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "version_id": "dv-0001",
+  "episode_id": "ep-0001",
+  "channel": "tiktok",
+  "released_on": "2026-12-20",
+  "package_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "status": "draft"
+}

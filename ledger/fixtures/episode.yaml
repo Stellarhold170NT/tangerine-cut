@@ -1,0 +1,10 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "episode_id": "ep-0001",
+  "project_id": "p-0001",
+  "number": 1,
+  "target_duration_min": 1,
+  "deadline": "2026-12-31",
+  "paywall_marker": 8,
+  "status": "draft"
+}

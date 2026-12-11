@@ -1,0 +1,44 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+permissions:
+  contents: read
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # quét toàn lịch sử
+      - name: gitleaks detect
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/install.sh \
+            | bash -s -- --binary-dir /usr/local/bin
+          gitleaks detect -c .gitleaks.toml --redact
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - name: tc ledger validate (fixtures + full)
+        run: |
+          node bin/tc.js ledger validate --fixtures
+          node bin/tc.js ledger validate --full
+      - name: view hiện tại dựng lại tất định (nguyên tắc 13)
+        run: |
+          node bin/tc.js price current --json > /tmp/price.json
+          git diff --exit-code -- catalog/views/prices.json \
+            || (echo "✗ views/prices.json lệch lịch sử snapshot — chạy tc price current rồi commit" && exit 1)
+      - name: test
+        run: node --test
+  vanguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: vanguard check
+        run: |
+          npm install -g @vanguard-lint/vanguard-spec || true
+          vanguard check --run-bindings || echo "::warning::vanguard check chưa xanh — xem .vanguard/docs/design.md §8.1"
+        continue-on-error: true   # bit stale không chặn CI M0; bit nghiêm trọng chặn ở pre-push

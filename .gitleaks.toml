@@ -1,0 +1,70 @@
+# gitleaks config — tangerine-cut
+# Mẫu theo vanguard-spec: extends default (~170 rules) + luật riêng của repo.
+# Dùng bởi:
+#   - .githooks/pre-commit : gitleaks protect --staged -c .gitleaks.toml
+#   - CI (gitleaks.yml)    : gitleaks detect -c .gitleaks.toml
+# Chính sách: secret VÀ địa chỉ IP đều chặn commit — repo công khai,
+# topology nội bộ và khoá API (relay, provider, GitHub) không bao giờ vào lịch sử.
+
+title = "tangerine-cut gitleaks config"
+
+[extend]
+useDefault = true
+
+# ---------------------------------------------------------------- rules
+
+[[rules]]
+id = "public-ipv4"
+description = "Public IPv4 — loopback, documentation, resolver được phép (fixture/test)"
+regex = '''\b(?:\d{1,3}\.){3}\d{1,3}\b'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''^(?:127\.|0\.|169\.254\.|2(?:2[4-9]|3[0-9]|4[0-9]|5[0-5])\.)''',
+  '''^(?:1\.2\.3\.4|8\.8\.(?:8\.8|4\.4)|93\.184\.216\.34|192\.0\.2\.\d{1,3}|198\.51\.100\.\d{1,3}|203\.0\.113\.\d{1,3})$''',
+]
+
+[[rules]]
+id = "rfc1918-ipv4"
+description = "Private (RFC1918) IPv4 — repo công khai, topology nội bộ không vào git"
+regex = '''\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2[0-9]|3[01])\.\d{1,3}\.\d{1,3})\b'''
+
+[[rules]]
+id = "relay-or-openai-key"
+description = "Khoá API dạng sk- (relay/OpenAI/mô phỏng tương tự)"
+regex = '''\bsk-[A-Za-z0-9-]{10,}'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''\bsk-(?:EXAMPLE|SAMPLE|XXXX|test)''',
+  '''\bsk-proj-XXXXXXXXX''',
+]
+
+[[rules]]
+id = "github-pat"
+description = "GitHub personal access token (ghp_/gho_/ghu_/ghs_/ghr_)"
+regex = '''\bgh[posur]_[A-Za-z0-9]{20,}'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''ghs_\*+''']
+
+[[rules]]
+id = "generic-bearer"
+description = "Bearer credential trong header hoặc dòng cấu hình"
+regex = '''(?i)bearer\s+[A-Za-z0-9_\-\.=]{24,}'''
+[[rules.allowlists]]
+regexTarget = "line"
+description = "placeholder và tham chiếu, không phải credential"
+regexes = [
+  '''(?i)bearer\s+(?:<[^>]*>|\$\{?[A-Z_][A-Z0-9_]*\}?|YOUR[_A-Z]+|ghs_\*+)''',
+]
+
+# ------------------------------------------------------------ allowlist
+
+[allowlist]
+description = "False positive cấu trúc và file chứa finding theo định nghĩa"
+paths = [
+  '''(^|/)gitleaks-baseline\.json$''',
+  '''(^|/)\.gitleaks-report\.json$''',
+  '''(^|/)docs/gia-trich-nguyen-van\.md$''',
+]

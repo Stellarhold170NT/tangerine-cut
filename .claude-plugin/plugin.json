@@ -1,0 +1,7 @@
+{
+  "name": "tangerine-cut",
+  "description": "Kho năng lực sản xuất phim AI: sách + sổ cái + giá + điều phối 9 GĐ",
+  "version": "0.1.0",
+  "commands": "./commands",
+  "agents": "./agents"
+}
