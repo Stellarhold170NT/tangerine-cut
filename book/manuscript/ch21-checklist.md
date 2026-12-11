@@ -1,9 +1,10 @@
 ---
-chapter: ch21
-title: "Bộ checklist in được"
-source_chapters: [ch21]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24]
-review_after: 120d
+id: book-ch21
+schema: document
+watches:
+  paths:
+    - "catalog/legal/**"
+  review_after: 90d
 ---
 
 # Chương 21. Bộ checklist in được

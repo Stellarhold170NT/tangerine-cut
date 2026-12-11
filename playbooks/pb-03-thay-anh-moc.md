@@ -1,9 +1,11 @@
 ---
-playbook: 03
-title: "Thay ảnh mốc giữa chừng"
+id: playbook-03
+schema: document
 watches:
-  paths: ["book/manuscript/ch10-sinh-anh.md", "book/manuscript/ch11-khoa-nhat-quan.md"]
-review_after: 90d
+  paths:
+    - "book/manuscript/ch10-sinh-anh.md"
+    - "book/manuscript/ch11-khoa-nhat-quan.md"
+  review_after: 90d
 ---
 
 # PB-03 — Thay ảnh mốc giữa chừng

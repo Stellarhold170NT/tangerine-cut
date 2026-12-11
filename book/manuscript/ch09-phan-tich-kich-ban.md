@@ -1,9 +1,10 @@
 ---
-chapter: ch09
-title: "Phân tích tập gốc và dựng kịch bản mới (GĐ1–2)"
-source_chapters: [ch09]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25]
-review_after: 120d
+id: book-ch09
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Chương 9. Phân tích tập gốc và dựng kịch bản mới (GĐ1–2)

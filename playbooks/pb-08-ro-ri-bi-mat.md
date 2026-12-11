@@ -1,7 +1,11 @@
 ---
-playbook: 08
-title: "Rò rỉ bí mật hoặc khóa API"
-review_after: 90d
+id: playbook-08
+schema: document
+watches:
+  paths:
+    - ".gitleaks.toml"
+    - "book/manuscript/ch07-phap-ly.md"
+  review_after: 90d
 ---
 
 # PB-08 — Rò rỉ bí mật hoặc khóa API

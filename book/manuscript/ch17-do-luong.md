@@ -1,9 +1,11 @@
 ---
-chapter: ch17
-title: "Đo lường — từ tập phim đến doanh thu"
-source_chapters: [ch17]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27]
-review_after: 120d
+id: book-ch17
+schema: document
+watches:
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+  review_after: 120d
 ---
 
 # Chương 17. Đo lường — từ tập phim đến doanh thu

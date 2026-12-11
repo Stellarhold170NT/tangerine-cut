@@ -1,9 +1,10 @@
 ---
-chapter: ch19
-title: "Lộ trình nền tảng sản xuất tự động"
-source_chapters: [ch19]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21]
-review_after: 120d
+id: book-ch19
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Chương 19. Lộ trình nền tảng sản xuất tự động

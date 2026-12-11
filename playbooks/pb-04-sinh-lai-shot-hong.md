@@ -1,9 +1,12 @@
 ---
-playbook: 04
-title: "Sinh lại shot hỏng"
+id: playbook-04
+schema: document
 watches:
-  paths: ["book/manuscript/ch12-giong-khau-hinh.md", "book/manuscript/ch13-sinh-shot.md"]
-review_after: 90d
+  paths:
+    - "book/manuscript/ch12-giong-khau-hinh.md"
+    - "book/manuscript/ch13-sinh-shot.md"
+    - "catalog/models.yaml"
+  review_after: 90d
 ---
 
 # PB-04 — Sinh lại shot hỏng

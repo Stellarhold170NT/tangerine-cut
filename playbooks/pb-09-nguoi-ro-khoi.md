@@ -1,7 +1,10 @@
 ---
-playbook: 09
-title: "Bàn giao khi nhân sự rời dự án"
-review_after: 90d
+id: playbook-09
+schema: document
+watches:
+  paths:
+    - "book/manuscript/ch08-pipeline-so-cai.md"
+  review_after: 90d
 ---
 
 # PB-09 — Bàn giao khi nhân sự rời dự án

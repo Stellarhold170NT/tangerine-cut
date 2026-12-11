@@ -1,7 +1,11 @@
 ---
-playbook: 10
-title: "Kết thúc và lưu trữ phim"
-review_after: 90d
+id: playbook-10
+schema: document
+watches:
+  paths:
+    - "book/manuscript/ch15-qc-phat-hanh.md"
+    - "book/manuscript/ch17-do-luong.md"
+  review_after: 90d
 ---
 
 # PB-10 — Kết thúc và lưu trữ phim

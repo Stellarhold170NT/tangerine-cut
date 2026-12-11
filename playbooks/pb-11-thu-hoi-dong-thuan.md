@@ -1,9 +1,13 @@
 ---
-playbook: 11
-title: "Thu hồi đồng thuận hoặc gỡ bản phát hành"
+id: playbook-11
+schema: document
 watches:
-  paths: ["book/manuscript/ch07-phap-ly.md", "book/manuscript/ch15-qc-phat-hanh.md", "book/manuscript/ch21-checklist.md"]
-review_after: 90d
+  paths:
+    - "catalog/legal/**"
+    - "book/manuscript/ch07-phap-ly.md"
+    - "book/manuscript/ch15-qc-phat-hanh.md"
+    - "book/manuscript/ch21-checklist.md"
+  review_after: 90d
 ---
 
 # PB-11 — Thu hồi đồng thuận hoặc gỡ bản phát hành

@@ -1,7 +1,11 @@
 ---
-playbook: 07
-title: "Mất và khôi phục dữ liệu"
-review_after: 90d
+id: playbook-07
+schema: document
+watches:
+  paths:
+    - "book/manuscript/ch08-pipeline-so-cai.md"
+    - "ledger/schema/**"
+  review_after: 90d
 ---
 
 # PB-07 — Mất và khôi phục dữ liệu

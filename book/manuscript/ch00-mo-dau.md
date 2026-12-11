@@ -1,9 +1,10 @@
 ---
-chapter: ch00
-title: "Mở đầu"
-source_chapters: [ch00]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
-review_after: 120d
+id: book-ch00
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Mở đầu

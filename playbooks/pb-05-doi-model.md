@@ -1,9 +1,13 @@
 ---
-playbook: 05
-title: "Đổi model giữa dự án"
+id: playbook-05
+schema: document
 watches:
-  paths: ["catalog/**", "book/manuscript/ch12-giong-khau-hinh.md", "book/manuscript/ch13-sinh-shot.md"]
-review_after: 90d
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+    - "book/manuscript/ch12-giong-khau-hinh.md"
+    - "book/manuscript/ch13-sinh-shot.md"
+  review_after: 90d
 ---
 
 # PB-05 — Đổi model giữa dự án

@@ -1,9 +1,10 @@
 ---
-chapter: ch23
-title: "Bảng thuật ngữ song ngữ"
-source_chapters: [ch23]
-anchors: [S1, S2, S3, S4]
-review_after: 120d
+id: book-ch23
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Chương 23. Bảng thuật ngữ song ngữ

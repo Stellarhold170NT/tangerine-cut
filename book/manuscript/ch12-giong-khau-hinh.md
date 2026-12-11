@@ -1,9 +1,11 @@
 ---
-chapter: ch12
-title: "GĐ4 + GĐ5: Animatic, khóa nhịp, giọng nói và khẩu hình"
-source_chapters: [ch12]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S32, S33, S34, S35]
-review_after: 120d
+id: book-ch12
+schema: document
+watches:
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+  review_after: 120d
 ---
 
 # Chương 12. GĐ4 + GĐ5: Animatic, khóa nhịp, giọng nói và khẩu hình

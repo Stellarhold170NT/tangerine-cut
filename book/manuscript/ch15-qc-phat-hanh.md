@@ -1,9 +1,10 @@
 ---
-chapter: ch15
-title: "GĐ8: QC ba cổng phát hành"
-source_chapters: [ch15]
-anchors: [S1, S2, S3, S4, S6, S7, S8, S9, S10, S11, S13, S14, S15, S16, S18, S19, S20, S21, S22]
-review_after: 120d
+id: book-ch15
+schema: document
+watches:
+  paths:
+    - "catalog/legal/**"
+  review_after: 90d
 ---
 
 # Chương 15. GĐ8: QC ba cổng phát hành

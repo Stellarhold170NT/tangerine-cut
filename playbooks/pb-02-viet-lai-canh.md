@@ -1,9 +1,11 @@
 ---
-playbook: 02
-title: "Viết lại cảnh khi vượt trần take"
+id: playbook-02
+schema: document
 watches:
-  paths: ["book/manuscript/ch09-phan-tich-kich-ban.md", "book/manuscript/ch13-sinh-shot.md"]
-review_after: 90d
+  paths:
+    - "book/manuscript/ch09-phan-tich-kich-ban.md"
+    - "book/manuscript/ch13-sinh-shot.md"
+  review_after: 90d
 ---
 
 # PB-02 — Viết lại cảnh khi vượt trần take

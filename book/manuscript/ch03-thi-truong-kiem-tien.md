@@ -1,9 +1,10 @@
 ---
-chapter: ch03
-title: "Phim ngắn dọc và mô hình kiếm tiền"
-source_chapters: [ch03]
-anchors: [S1, S2, S3, S5, S6, S7, S8, S9, S10, S11, S13, S14, S15, S16, S19, S20, S21, S22, S23, S25, S27, S28, S29, S30, S31, S32, S33, S34, S35, S36, S37, S38, S39, S43, S44, S45, S46, S47, S48, S49, S50, S51, S52, S55, S56, S57, S58, S59, S60, S61, S62, S63, S64, S65, S66, S67, S68]
-review_after: 120d
+id: book-ch03
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Chương 3. Phim ngắn dọc và mô hình kiếm tiền

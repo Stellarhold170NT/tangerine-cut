@@ -1,9 +1,10 @@
 ---
-playbook: 06
-title: "Xử lý lỗi trôi mặt và mất nhất quán"
+id: playbook-06
+schema: document
 watches:
-  paths: ["book/manuscript/ch11-khoa-nhat-quan.md"]
-review_after: 90d
+  paths:
+    - "book/manuscript/ch11-khoa-nhat-quan.md"
+  review_after: 90d
 ---
 
 # PB-06 — Xử lý lỗi trôi mặt và mất nhất quán

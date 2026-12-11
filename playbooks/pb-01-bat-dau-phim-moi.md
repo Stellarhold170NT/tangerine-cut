@@ -1,9 +1,13 @@
 ---
-playbook: 01
-title: "Khởi tạo phim mới"
+id: playbook-01
+schema: document
 watches:
-  paths: ["catalog/**", "book/manuscript/ch03-thi-truong-kiem-tien.md", "book/manuscript/ch18-chi-phi-to-chuc.md"]
-review_after: 90d
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+    - "book/manuscript/ch03-thi-truong-kiem-tien.md"
+    - "book/manuscript/ch18-chi-phi-to-chuc.md"
+  review_after: 90d
 ---
 
 # PB-01 — Khởi tạo phim mới

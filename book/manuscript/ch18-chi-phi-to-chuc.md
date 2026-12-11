@@ -1,9 +1,11 @@
 ---
-chapter: ch18
-title: "Chi phí, tổ chức và nhịp sản xuất"
-source_chapters: [ch18]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S33, S34]
-review_after: 120d
+id: book-ch18
+schema: document
+watches:
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+  review_after: 120d
 ---
 
 # Chương 18. Chi phí, tổ chức và nhịp sản xuất

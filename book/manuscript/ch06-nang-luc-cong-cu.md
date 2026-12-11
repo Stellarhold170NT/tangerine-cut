@@ -1,9 +1,11 @@
 ---
-chapter: ch06
-title: "Năng lực sinh video AI theo khả năng"
-source_chapters: [ch06]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S32, S33, S34, S35, S36, S37, S38, S39, S40, S41]
-review_after: 120d
+id: book-ch06
+schema: document
+watches:
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+  review_after: 120d
 ---
 
 # Chương 6. Năng lực sinh video AI theo khả năng

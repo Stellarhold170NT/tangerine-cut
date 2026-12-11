@@ -1,9 +1,11 @@
 ---
-chapter: ch13
-title: "GĐ6: Sinh shot — xưởng quay của bạn"
-source_chapters: [ch13]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28]
-review_after: 120d
+id: book-ch13
+schema: document
+watches:
+  paths:
+    - "catalog/models.yaml"
+    - "catalog/fixtures/**"
+  review_after: 120d
 ---
 
 # Chương 13. GĐ6: Sinh shot — xưởng quay của bạn

@@ -1,9 +1,10 @@
 ---
-chapter: ch22
-title: "Kết luận"
-source_chapters: [ch22]
-anchors: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10]
-review_after: 120d
+id: book-ch22
+schema: document
+watches:
+  paths:
+    - "knowledge/watchlist.yaml"
+  review_after: 120d
 ---
 
 # Kết luận
