@@ -12,7 +12,7 @@ chưa có adapter thì không phát hành trên kênh đó).
 git clone https://github.com/Stellarhold170NT/tangerine-cut && cd tangerine-cut
 git config core.hooksPath .githooks     # bật hook fail-closed
 npm install -g .                        # cài CLI `tangerine`
-tangerine init --harness antigravity    # chọn: antigravity | claude | codex | opencode | all
+tangerine init --harness antigravity    # chọn: antigravity | claude | codex | opencode | dsh | all
 tangerine ledger validate --fixtures && tangerine health
 ```
 
@@ -37,6 +37,17 @@ Chạy `tangerine init --harness opencode` để tạo `.opencode/opencode.json`
 
 Chạy `tangerine init --harness codex` để nạp `.codex-plugin/plugin.json`, `AGENTS.md` và `skills/`.
 
+## dsh (DeepSeek Harness — kênh 3, design §11)
+
+Hai đường nạp, bổ sung cho nhau (đều khớp grammar skill của DSH: `name` kebab-case + `description`):
+
+- **`tangerine init --harness dsh`** (mặc định `--scope global`):
+  - `--scope local` — cài `.dsh/skills/` trong thư mục dự án (DSH nạp tự động, rank 100 — cao nhất) + `AGENTS.md` + `agents/` (11 vai) để AGENTS.md định tuyến được.
+  - `--scope global` — cài 6 skill/lệnh vào `$DSH_HOME/skills/` (rank 400; `DSH_HOME` không đặt thì là `~/.dsh`). Không đụng `~/.dsh/AGENTS.md` — chỉ dẫn toàn cục của người dùng.
+- **Bundle Cordis `.dsh-plugin/`** — plugin thật của DSH: đăng ký provider `tangerine-cut` vào registry `ctx.skills` (cùng cơ chế `@deepseek-ai/dsh-skill-badge`), phục vụ đủ 17 skill (1 skill + 5 lệnh `/tc-*` + 11 vai) ở rank 600 (bundled), hoạt động ở mọi workspace không phụ thuộc cài cục bộ. Cài bằng `dsh plugin --profile <tên> add <repo>/.dsh-plugin` hoặc `link:` thủ công — xem [.dsh-plugin/README.md](../.dsh-plugin/README.md).
+
+Skill trùng tên giữa các lớp: DSH tự phân xử theo rank — project (100) > user (400) > bundled (600), nên bản cài `tangerine harness add dsh` luôn thắng bản bundle.
+
 ## claude
 
 - **Subagent:** `.claude/agents/` (`wutang.md` và `tc-*.md`) — Claude Code nạp đủ 11 agent; mỗi file trỏ về `agents/` (nguồn sự thật) để không trùng lặp luật.
@@ -45,7 +56,7 @@ Chạy `tangerine init --harness codex` để nạp `.codex-plugin/plugin.json`,
 - Không có CLAUDE.md ở root **theo chủ ý** — Claude Code đọc AGENTS.md không tự động;
   nếu cần memory cục bộ, tạo `CLAUDE.md` một dòng `Xem AGENTS.md` và KHÔNG commit.
 
-## Giới hạn kênh 2 (codex/opencode/gemini — §12)
+## Giới hạn kênh 2 (codex/opencode/gemini/dsh — §12)
 
 Hook harness (chặn ghi `vanguard.lock`, chặn `observe` của agent) chỉ có trên Claude
 Code. Với kênh khác: **CI là lớp chặn duy nhất** — commit sửa tài liệu mà không kèm

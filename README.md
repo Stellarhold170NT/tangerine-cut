@@ -24,7 +24,7 @@ Yêu cầu Node.js phiên bản 20 trở lên.
 git clone https://github.com/Stellarhold170NT/tangerine-cut
 cd tangerine-cut
 npm install -g .
-tangerine init --harness antigravity   # hoặc: claude | codex | opencode | all
+tangerine init --harness antigravity   # hoặc: claude | codex | opencode | dsh | all
 ```
 
 Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình hook và các công cụ AI đi kèm.
@@ -34,7 +34,7 @@ Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình h
 | Lệnh | Mô tả |
 |---|---|
 | `tangerine init [--harness <tên>]` | Khởi tạo dữ liệu làm phim, `db.sqlite` và tự động cài tích hợp cho AI harness (chỉ chạy một lần — lần 2 bị từ chối) |
-| `tangerine harness add <tên>` | Thêm/cập nhật tích hợp harness (antigravity, claude, codex, opencode) sau khi init |
+| `tangerine harness add <tên>` | Thêm/cập nhật tích hợp harness (antigravity, claude, codex, opencode, dsh) sau khi init |
 | `tangerine health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
 | `tangerine status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
 | `tangerine ledger add <bảng> <file>` | Ghi bản ghi có kiểm định schema và đồng bộ `db.sqlite` |
@@ -64,7 +64,8 @@ Chạy `tangerine init --harness <tên>` để cài tự động cho công cụ 
 - **Claude Code:** Nạp bộ subagent `.claude/agents/` và manifest `.claude-plugin/`.
 - **Codex:** Nạp `.codex-plugin/` và `AGENTS.md`.
 - **OpenCode:** Nạp `.opencode/opencode.json` + `AGENTS.md`; `wutang` hiện trong Select agent, các vai `tc-*` là subagent (@mention), skill `tangerine-cut`, `viet-prompt` và các lệnh `/tc-*` nạp tự động.
-- **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả bốn công cụ.
+- **DeepSeek Harness (DSH):** `tangerine init --harness dsh` cài skill/lệnh vào `.dsh/skills/` (local) hoặc `$DSH_HOME/skills/` (global) kèm `AGENTS.md`; bundle Cordis `.dsh-plugin/` đăng ký toàn bộ skill + lệnh + vai vào registry `ctx.skills` của DSH (xem [.dsh-plugin/README.md](.dsh-plugin/README.md)).
+- **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả năm công cụ.
 
 ## Tài liệu tham khảo
 
