@@ -43,8 +43,8 @@ Hai đường nạp, bổ sung cho nhau (đều khớp grammar skill của DSH: 
 
 - **`tangerine init --harness dsh`** (mặc định `--scope global`):
   - `--scope local` — cài `.dsh/skills/` trong thư mục dự án (DSH nạp tự động, rank 100 — cao nhất) + `AGENTS.md` + `agents/` (11 vai) để AGENTS.md định tuyến được.
-  - `--scope global` — cài 6 skill/lệnh vào `$DSH_HOME/skills/` (rank 400; `DSH_HOME` không đặt thì là `~/.dsh`). Không đụng `~/.dsh/AGENTS.md` — chỉ dẫn toàn cục của người dùng.
-- **Bundle Cordis `.dsh-plugin/`** — plugin thật của DSH: đăng ký provider `tangerine-cut` vào registry `ctx.skills` (cùng cơ chế `@deepseek-ai/dsh-skill-badge`), phục vụ đủ 17 skill (1 skill + 5 lệnh `/tc-*` + 11 vai) ở rank 600 (bundled), hoạt động ở mọi workspace không phụ thuộc cài cục bộ. Cài bằng `dsh plugin --profile <tên> add <repo>/.dsh-plugin` hoặc `link:` thủ công — xem [.dsh-plugin/README.md](../.dsh-plugin/README.md).
+  - `--scope global` — cài 7 skill/lệnh vào `$DSH_HOME/skills/` (rank 400; `DSH_HOME` không đặt thì là `~/.dsh`). Không đụng `~/.dsh/AGENTS.md` — chỉ dẫn toàn cục của người dùng.
+- **Bundle Cordis `.dsh-plugin/`** — plugin thật của DSH: đăng ký provider `tangerine-cut` vào registry `ctx.skills` (cùng cơ chế `@deepseek-ai/dsh-skill-badge`), phục vụ đủ 18 skill (2 skill + 5 lệnh `/tc-*` + 11 vai) ở rank 600 (bundled), hoạt động ở mọi workspace không phụ thuộc cài cục bộ. Cài bằng `dsh plugin --profile <tên> add <repo>/.dsh-plugin` hoặc `link:` thủ công — xem [.dsh-plugin/README.md](../.dsh-plugin/README.md).
 
 Skill trùng tên giữa các lớp: DSH tự phân xử theo rank — project (100) > user (400) > bundled (600), nên bản cài `tangerine harness add dsh` luôn thắng bản bundle.
 

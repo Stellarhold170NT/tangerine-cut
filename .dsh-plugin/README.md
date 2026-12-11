@@ -4,13 +4,16 @@ Kênh 3 (design §11): bundle Cordis đưa kho năng lực tangerine-cut vào
 DeepSeek Harness qua registry `ctx.skills` — cùng cơ chế với
 `@deepseek-ai/dsh-skill-badge` của DSH chính chủ.
 
-## Nội dung nạp vào DSH (17 skill)
+## Nội dung nạp vào DSH (18 skill)
 
 | Nhóm | Tên skill | Nguồn |
 |---|---|---|
-| Skill nguyên bản | `viet-prompt` | `skills/viet-prompt/SKILL.md` |
+| Skill nguyên bản | `tangerine-cut`, `viet-prompt` | `skills/*/SKILL.md` |
 | Slash-command | `tc-start`, `tc-episode`, `tc-shot`, `tc-review`, `tc-attest` | `commands/tc-*.md` |
 | Vai chuyên môn | `wutang`, `tc-dao-dien`, `tc-ky-su`, `tc-bien-tap`, `tc-kiem-tra`, `tc-ban-ghi`, `tc-cost-advisor`, `tc-risk-officer`, `tc-producer`, `tc-evolver`, `tc-hoi-dong` | `agents/*.md` |
+
+Plugin quét thư mục `skills/`, `commands/`, `agents/` lúc mount — repo thêm
+asset mới là DSH nạp theo, không cần sửa plugin.
 
 Rank `600` (bundled) — thấp hơn skill cài project (`.dsh/skills/`, rank 100) và
 user (`~/.dsh/skills/`, rank 400), nên bản cài qua
@@ -53,5 +56,6 @@ Cách 2 — thủ công (khớp cấu trúc profile như `@local/*`):
 node --test test/dsh-plugin.test.js
 ```
 
-Test import `index.js`, fake `ctx.skills.registerProvider`, kiểm tra đủ 17
-candidate, grammar tên skill và nội dung body sau khi bỏ frontmatter.
+Test import `index.js`, fake `ctx.skills.registerProvider`, kiểm tra đủ skill
+candidate hiện có (≥18, tập EXPECTED bắt buộc), grammar tên skill và nội dung
+body sau khi bỏ frontmatter.

@@ -1,6 +1,6 @@
 ---
 name: tangerine-cut
-description: "Hướng dẫn toàn diện về tangerine-cut: giới thiệu kiến trúc, cài đặt, cấu hình 4 AI harness, sử dụng CLI tangerine, vận hành quy trình 9 giai đoạn sản xuất phim AI và quy chuẩn đóng góp mã nguồn."
+description: "Hướng dẫn toàn diện về tangerine-cut: giới thiệu kiến trúc, cài đặt, cấu hình 5 AI harness (antigravity, claude, codex, opencode, dsh), sử dụng CLI tangerine, vận hành quy trình 9 giai đoạn sản xuất phim AI và quy chuẩn đóng góp mã nguồn."
 ---
 
 # Cẩm nang hệ thống `tangerine-cut`
