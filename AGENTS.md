@@ -11,7 +11,7 @@ tài liệu trước, code sau): **`.vanguard/docs/design.md`**.
 
 ## Luật bất biến — vi phạm là sai, không có ngoại lệ
 
-1. **File là nguồn sự thật; `index.db` chỉ là chỉ mục dẫn xuất.**
+1. **File là nguồn sự thật; `db.sqlite` là bản mirror đồng bộ từ file.** Mọi thao tác ghi/sửa vào `ledger/` và `catalog/` phải đi qua CLI `tangerine` (không sửa tay `ledger/projects/`, `catalog/snapshots/` hay `catalog/views/`) để kiểm định schema và đồng bộ tức thì vào `db.sqlite`.
 2. **Ghi trước khi làm.** Mọi thay đổi sản xuất hiện thân bằng một bản ghi sổ cái.
 3. **Append-only:** sai thì thêm bản đính chính (`supersedes`), không sửa lịch sử.
 4. **Media không vào git:** chỉ `media://alias/…` + sha256; cấm path tuyệt đối.
