@@ -198,6 +198,33 @@ function installOpencodeSkills(workRoot) {
   return count;
 }
 
+// Compile mỗi skill trong skills/ thành .opencode/command/<tên-skill>.md —
+// để gõ /viet-prompt (skill KHÔNG hiện trong menu slash của opencode, chỉ
+// command mới có). Không ghim agent — dùng với agent đang chọn; $ARGUMENTS
+// nhận yêu cầu cụ thể, nội dung SKILL.md được bơm vào prompt.
+function installOpencodeSkillCommands(workRoot) {
+  const srcDir = path.join(PKG_ROOT, "skills");
+  if (!fs.existsSync(srcDir)) return 0;
+  const destDir = path.join(workRoot, ".opencode", "command");
+  fs.mkdirSync(destDir, { recursive: true });
+  let count = 0;
+  for (const e of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const skillFile = path.join(srcDir, e.name, "SKILL.md");
+    if (!fs.existsSync(skillFile)) continue;
+    const raw = fs.readFileSync(skillFile, "utf8").replace(/\r\n/g, "\n");
+    const body = stripFrontmatter(raw).trim();
+    const fmRaw = raw.startsWith("---\n") ? raw.slice(4, raw.indexOf("\n---\n", 4)) : "";
+    const descMatch = fmRaw.match(/^description:\s*(.+)$/m);
+    const desc = descMatch ? descMatch[1].trim() : e.name;
+    const fm = ["---", "description: " + JSON.stringify("Skill " + e.name + ": " + desc),
+      "subtask: false", "---", "", body, "", "## Yêu cầu cụ thể", "", "$ARGUMENTS", ""].join("\n");
+    fs.writeFileSync(path.join(destDir, e.name + ".md"), fm);
+    count++;
+  }
+  return count;
+}
+
 function installWorkspaceFile(workRoot, relPath) {
   if (path.resolve(workRoot) === PKG_ROOT) return;
   const src = path.join(PKG_ROOT, relPath);
@@ -292,7 +319,7 @@ function installHarness(workRoot, h, scope) {
     installWorkspaceFile(workRoot, "AGENTS.md");
     const agentCount = installOpencodeAgents(workRoot);
     const skillCount = installOpencodeSkills(workRoot);
-    const cmdCount = installOpencodeCommands(workRoot);
+    const cmdCount = installOpencodeCommands(workRoot) + installOpencodeSkillCommands(workRoot);
     console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md + .opencode/agent/ (" + agentCount + " agent, " + skillCount + " skill, " + cmdCount + " command)");
   } else {
     console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, all)");

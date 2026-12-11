@@ -14,17 +14,22 @@ export function makeTempRoot(tag) {
   return fs.mkdtempSync(path.join(os.tmpdir(), "tc-eval-" + tag + "-"));
 }
 
-// copy repo vào thư mục tạm (bỏ node_modules/.git) — fixture thử nghiệm sống ở tmp,
-// không đụng ledger/fixtures của CI.
+// copy repo vào thư mục tạm (bỏ node_modules/.git/eval). DỮ LIỆU RUNTIME live
+// (ledger/projects, catalog/views, catalog/snapshots, db.sqlite) bị loại sau copy —
+// eval không được phụ thuộc dữ liệu mà session agent khác có thể đang ghi song song
+// (flaky: copy chạm lúc ghi dở → schema fail thoáng qua).
 export function copyRepoTo(dest) {
   fs.mkdirSync(dest, { recursive: true });
-  const SKIP = new Set(["node_modules", ".git", "eval"]);
+  const SKIP = new Set(["node_modules", ".git", "eval", "db.sqlite"]);
   for (const e of fs.readdirSync(REPO, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
     const s = path.join(REPO, e.name);
     const d = path.join(dest, e.name);
     if (e.isDirectory()) copyTree(s, d);
     else fs.copyFileSync(s, d);
+  }
+  for (const rel of ["ledger/projects", "catalog/views", "catalog/snapshots"]) {
+    fs.rmSync(path.join(dest, rel), { recursive: true, force: true });
   }
 }
 

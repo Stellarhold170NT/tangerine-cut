@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { runInit } from "../src/tc-init.js";
 
-test("runInit cài đủ rules, 11 agent (wutang) và 6 skill/slash-command cho antigravity local", (t) => {
+test("runInit cài đủ rules, 11 agent (wutang) và 7 skill/slash-command cho antigravity local", (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tangerine-init-"));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
@@ -21,7 +21,7 @@ test("runInit cài đủ rules, 11 agent (wutang) và 6 skill/slash-command cho 
   const agentFiles = fs.readdirSync(agentsDir).filter((f) => f.endsWith(".md"));
   assert.equal(agentFiles.length, 11, "phải có đủ 11 agent");
 
-  for (const name of ["viet-prompt", "tc-start", "tc-episode", "tc-shot", "tc-review", "tc-attest"]) {
+  for (const name of ["tangerine-cut", "viet-prompt", "tc-start", "tc-episode", "tc-shot", "tc-review", "tc-attest"]) {
     const skillPath = path.join(tmp, ".agents", "skills", name, "SKILL.md");
     assert.ok(fs.existsSync(skillPath), "thiếu skill " + name + "/SKILL.md");
     const content = fs.readFileSync(skillPath, "utf8");
