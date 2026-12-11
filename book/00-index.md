@@ -6,8 +6,8 @@ review_after: 60d
 
 `book/manuscript/` điền theo quy trình §8.2 của `.vanguard/docs/design.md`:
 bản gốc ngoài git (`archive/`) → tách đơn vị có ID → phân loại `classification.yaml`
-(anh duyệt) → rút bài học ẩn danh → viết lại → quét denylist cục bộ → agent kiểm
-tra độc lập đọc chéo → anh duyệt + observe.
+(chủ dự án duyệt) → rút bài học ẩn danh → viết lại → quét denylist cục bộ → agent kiểm
+tra độc lập đọc chéo → chủ dự án duyệt + observe.
 
 ## Chương đã chuẩn hoá trong repo
 
@@ -26,7 +26,7 @@ tra độc lập đọc chéo → anh duyệt + observe.
 
 Các chương còn lại của mục lục 24 chương chờ **bản gốc sách** (`archive/`, ngoài
 git): bản gốc có sẵn tri thức lõi → chuẩn hoá theo §8.2 và bổ sung vào bảng trên;
-bản gốc chưa có → không bịa nội dung. Dữ kiện dễ đổi (model, giá) thuộc `catalog/`,
+bản gốc chưa có → chương chưa nằm trong repo cho tới khi có bản gốc. Dữ kiện dễ đổi (model, giá) thuộc `catalog/`,
 không nằm trong sách.
 
 ## Neo nguồn [S#]

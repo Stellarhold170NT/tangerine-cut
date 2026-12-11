@@ -4,7 +4,7 @@ Số hiệu + phiên bản luật, nghị định liên quan nhãn AI và quản
 Nguồn pháp lý sống ở `knowledge/watchlist.yaml` (nhóm legal) — file này chỉ ghi
 **bản hiện hành đã đối chiếu**, mỗi mục kèm ngày đối chiếu + excerpt từ nguồn chính thức.
 
-## Mục cần có (điền khi M1 điền `catalog/legal/`)
+## Mục bắt buộc của mỗi bản ghi
 
 - Luật Trí tuệ nhân tạo + nghị định hướng dẫn — nhãn AI, nghĩa vụ minh bạch.
 - Luật Quảng cáo + nghị định hướng dẫn — giới hạn quảng cáo, khuyến mại.

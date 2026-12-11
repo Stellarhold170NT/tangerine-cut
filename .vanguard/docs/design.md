@@ -259,7 +259,15 @@ Ngoài ra: **Producer** (tiến độ, khối lượng — ch03), **cost-advisor
 
 Ghế hội đồng — **đủ 8 ghế + 1 judge ẩn danh** (lens nạp từ vanguard-spec): `comprehension` (người đọc mới hiểu được chưa), `implementer` (làm được từ văn bản không), `completeness` (thiếu điều kiện chạy, thiếu chốt ai quyết), `consistency` (mâu thuẫn nội bộ), `clarity` (hai cách đọc), `economy` (trùng lặp, dead abstraction), `cutter` (cắt được không), `loophole` (đường vòng), `judge` (phán quyết ẩn danh).
 
-Luật ghim từ skill `vanguard-scout` (đã đọc nguyên bản): 1) điều phối viên không chấm bài của mình; 2) ghế hiểu trước — paraphrase 2–5 câu + khoảng trống, không hiểu là **blocked**, không bịa; 3) 7 ghế còn lại chạy ngữ cảnh sạch, mỗi ghế chỉ nhận tài liệu + lens của mình, không thấy kết quả ghế khác; 4) mỗi phát hiện phải trích nguyên văn + số dòng + bắt đầu bằng ID luật, không trích nguyên văn thì là phỏng đoán và không được xác nhận (MAJOR không kèm bằng chứng tự giáng MINOR); 5) điều phối viên gom cụm cùng gốc; giữ mức nặng nhất; đếm số ghế; trùng lặp thuộc về ghế ECONOMY; 6) judge ẩn danh — không biết ghế, không biết số phiếu → CONFIRMED / REJECTED / UNVERIFIED_SUSPICION, fail closed; 7) sửa chữa dạng **đề xuất**, hội đồng không tự sửa tài liệu; 8) đếm MAJOR còn mở → exit code: 0 = sạch, 3 = còn MAJOR mở.
+Luật ghim từ skill `vanguard-scout` (đã đọc nguyên bản):
+1. Điều phối viên không chấm bài của mình.
+2. Ghế hiểu trước — paraphrase 2–5 câu + khoảng trống; không hiểu là **blocked**, không bịa.
+3. 7 ghế còn lại chạy ngữ cảnh sạch, mỗi ghế chỉ nhận tài liệu + lens của mình, không thấy kết quả ghế khác.
+4. Mỗi phát hiện phải trích nguyên văn + số dòng + bắt đầu bằng ID luật; không trích nguyên văn thì là phỏng đoán, không được xác nhận; MAJOR không kèm bằng chứng tự giáng MINOR.
+5. Điều phối viên gom cụm cùng gốc; giữ mức nặng nhất; đếm số ghế; trùng lặp thuộc về ghế ECONOMY.
+6. Judge ẩn danh — không biết ghế, không biết số phiếu, phán CONFIRMED / REJECTED / UNVERIFIED_SUSPICION, fail closed.
+7. Sửa chữa dạng **đề xuất**; hội đồng không tự sửa tài liệu.
+8. Đếm MAJOR còn mở để ra exit code: 0 = sạch, 3 = còn MAJOR mở.
 
 ---
 
@@ -322,7 +330,7 @@ Trước mọi hành động tốn tiền mà agent đề nghị: `tc cost guard
 
 - Bản gốc sách nằm ngoài git (`archive/`), file nguyên khối.
 - Tách đơn vị chuẩn hoá: **mỗi chương 1 file** (`book/manuscript/ch08-pipeline-so-cai.md`), tên file = chủ đề.
-- Phân loại từng đơn vị kèm lý do → `classification.yaml` (file sinh ở M0, kèm `classification.sample.yaml` mẫu commit vào repo) cho anh duyệt.
+- Phân loại từng đơn vị kèm lý do → `classification.yaml` (file sinh ở M0, kèm `classification.sample.yaml` mẫu commit vào repo) chờ chủ dự án duyệt.
 - Trích dẫn giữ dấu hiệu nhận diện; số liệu giữ [S#]; ghi chú thêm bằng "ghi chú hiện trường".
 
 | Loại thông tin | Xử lý |
@@ -333,7 +341,7 @@ Trước mọi hành động tốn tiền mà agent đề nghị: `tc cost guard
 | Số liệu mẫu | Giữ công thức, thay số thành biến hoặc giữ `[S#]` |
 | Tên người dùng nội bộ | Ẩn danh |
 
-Quy trình: 1) bản gốc nằm `archive/` ngoài git; 2) tách đơn vị có ID (`ch03.p12`); 3) phân loại từng đơn vị kèm lý do → `classification.yaml` (file sinh ở M0, kèm `classification.sample.yaml` mẫu commit vào repo) cho anh duyệt; 4) rút bài học tổng quát dạng ẩn danh; 5) viết lại; 6) quét rò rỉ bằng denylist cục bộ (gitignore — chính nó cũng nhạy cảm); 7) agent kiểm tra độc lập đọc bản viết lại, chỗ nào phải đoán là chỗ còn dính ngữ cảnh khách; 8) anh duyệt từng chương rồi `observe`.
+Quy trình: 1) bản gốc nằm `archive/` ngoài git; 2) tách đơn vị có ID (`ch03.p12`); 3) phân loại từng đơn vị kèm lý do → `classification.yaml` (file sinh ở M0, kèm `classification.sample.yaml` mẫu commit vào repo) chờ chủ dự án duyệt; 4) rút bài học tổng quát dạng ẩn danh; 5) viết lại; 6) quét rò rỉ bằng denylist cục bộ (gitignore — chính nó cũng nhạy cảm); 7) agent kiểm tra độc lập đọc bản viết lại, chỗ nào phải đoán là chỗ còn dính ngữ cảnh khách; 8) chủ dự án duyệt từng chương rồi `observe`.
 
 Tiêu chí xong (kiểm được): `grep -rE "<mẫu từ denylist cục bộ>" book/` = 0 — **đây là kiểm tra heuristic, không phải bằng chứng sạch tuyệt đối**; bắt buộc kèm bước 7 (agent kiểm tra độc lập đọc bản viết lại). `[S#]` = neo nguồn S1–S24 của bản gốc sách, được giữ nguyên vị trí khi chuẩn hoá; số neo bằng v1.0 và danh sách neo nằm trong `book/00-index.md` (bản đồ chuẩn hoá — cùng chỗ ghi trích dẫn nguồn được phép giữ lại). 100% chương `fresh` (đo bằng `vanguard check` — cài xong trước, xem thứ tự M0/M1 §13).
 
@@ -364,9 +372,9 @@ Orchestrator + 3 vai chủ trì của Bảng 8.2 (Đạo diễn AI, Kỹ sư pro
 ```
 watchlist.yaml → thu thập (quyền hẹp, chỉ ghi inbox) → inbox (không tin cậy)
 → phân loại + chấm tác động → proposals/PROP-xxxx.md
-→ anh duyệt → nếu chấp nhận: tóm tắt vào feeds/<chủ-đề>/
+→ chủ dự án duyệt → nếu chấp nhận: tóm tắt vào feeds/<chủ-đề>/
 → vanguard: chương/skill watch feeds → stale → /tc-evolve dẫn xuất bản vá
-→ review → PR → anh duyệt → merge → anh observe
+→ review → PR → chủ dự án duyệt → merge → chủ dự án observe
 ```
 
 PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫn); mức tác động; chương/skill/playbook bị ảnh hưởng; đề xuất thay đổi; độ tin cậy nguồn. Hai loại thay đổi: **dữ kiện đổi** (model mới, giá → cập nhật catalog/feeds) và **phương pháp đổi** (kỹ thuật có bằng chứng → bản vá nội dung, qua đủ review). Nguồn chính thức ưu tiên hơn tin tổng hợp; mâu thuẫn thì ghi cả hai.
@@ -432,14 +440,14 @@ PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫ
 3. **Khả năng thu giá từng nhà cung cấp** chưa kiểm tra từng nhà (có API công khai không, điều khoản ra sao).
 4. **Hội đồng tài liệu (§6.6)** — **đã chạy lần 1 thật bằng CLI** vanguard-spec v0.5.1 (11/12/2026): 8/8 ghế, 88 cụm, 14 MAJOR confirmed, exit code 3 (báo cáo `tangerine-cut-council-v0.2.md`); v0.3 này vá theo 14 MAJOR đó + một review độc lập thứ hai; các cụm MINOR unverified chưa xử lý hết.
 
-### Cần anh chốt (kèm đề xuất)
+### Cần chủ dự án chốt (kèm đề xuất)
 
 - **Q1. Công khai hay riêng tư?** **Đã chốt khi commit đầu: hai repo** — repo chính công khai (`book/`, code, schema, agents, docs, `catalog/fixtures/`, `ledger/fixtures/` — sạch khách 100%) + một repo dữ liệu riêng tư cho dữ liệu thật (`ledger/projects/`, `catalog/snapshots/`, `catalog/views/`, `knowledge/inbox/`, `archive/` — gitignore trong repo chính). §8.2 vẫn bắt buộc sạch khách 100% trước khi M1 commit sách.
 - **Q2. Ngôn ngữ file chỉ dẫn cho agent:** đề xuất tiếng Việt (đồng bộ sách), thuật ngữ kỹ thuật giữ tiếng Anh.
 - **Q3. Ngôn ngữ CLI `tc`:** **đã chọn Node ≥ 20** (yêu cầu cài qua `npm install -g`; đã triển khai M0).
 - **Q4. Phạm vi v1:** chỉ ghi nhận + cố vấn (giữ NG1) — đúng đề xuất; adapter gọi API là giai đoạn sau.
 - **Q5. Ngân sách mặc định + ngưỡng cổng:** đề xuất 80% cảnh báo / 100% cần duyệt / trần cứng, lấy cấu hình thật từ hiến chương mỗi phim (sách có 3 cấu hình tham chiếu 35–650 USD/tháng — ch18).
-- **Q6. Ai là người duyệt/observe:** một người (anh) hay cần CODEOWNERS nhiều người.
+- **Q6. Ai là người duyệt/observe:** một người duyệt hay cần CODEOWNERS nhiều người.
 
 ### Rủi ro chính
 
