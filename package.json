@@ -7,6 +7,23 @@
   "bin": {
     "tangerine": "bin/tangerine.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "ledger/schema/",
+    "catalog/models.yaml",
+    "catalog/sources.yaml",
+    "catalog/classification.sample.yaml",
+    "catalog/legal/",
+    "catalog/views/prices.md",
+    "book/",
+    "playbooks/",
+    "skills/",
+    "agents/",
+    "commands/",
+    "AGENTS.md",
+    "README.md"
+  ],
   "engines": {
     "node": ">=20"
   },

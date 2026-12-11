@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { makeAjv } from "./util.js";
+import { makeAjv, resolveAsset } from "./util.js";
 import { syncMirror, querySql } from "./tc-index.js";
 
 const ID_FIELD = {
@@ -34,7 +34,7 @@ export function runLedgerAdd(root, table, fileArg, projectSlug) {
   }
 
   // 1. Validate chặt theo JSON Schema
-  const schemaDir = path.join(root, "ledger", "schema");
+  const schemaDir = resolveAsset(root, "ledger", "schema");
   const ajv = makeAjv(schemaDir);
   const validate = ajv.getSchema(table + ".schema.json");
   if (!validate) {
@@ -45,7 +45,7 @@ export function runLedgerAdd(root, table, fileArg, projectSlug) {
     console.error("✗ bản ghi không khớp schema " + table + ": " + JSON.stringify(validate.errors));
     return 1;
   }
-  if (table === "license_record" && rec.legal_ref && !fs.existsSync(path.join(root, rec.legal_ref))) {
+  if (table === "license_record" && rec.legal_ref && !fs.existsSync(resolveAsset(root, rec.legal_ref))) {
     console.error("✗ legal_ref không tồn tại: " + rec.legal_ref);
     return 1;
   }

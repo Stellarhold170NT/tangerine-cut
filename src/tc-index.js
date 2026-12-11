@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { createRequire } from "node:module";
-import { collectRecords } from "./util.js";
+import { collectRecords, resolveAsset } from "./util.js";
 import { collectAllSnapshots } from "./tc-validate.js";
 
 export function mirrorPath(root) {
@@ -98,8 +98,8 @@ export function syncMirror(root, opts = {}) {
     }
   }
 
-  // 2. Catalog models
-  const modelsFile = path.join(root, "catalog", "models.yaml");
+  // 2. Catalog models (ưu tiên WORK_ROOT, fallback PKG_ROOT)
+  const modelsFile = resolveAsset(root, "catalog", "models.yaml");
   const insModel = db.prepare("INSERT OR REPLACE INTO models VALUES (?, ?, ?, ?, ?, ?, ?)");
   let modelCount = 0;
   if (fs.existsSync(modelsFile)) {

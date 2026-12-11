@@ -1,11 +1,29 @@
 // util dùng chung — không dependency ngoài ajv/yaml
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import Ajv from "ajv";
 
+// PKG_ROOT = thư mục chứa gói tangerine-cut đã cài (chứa schema, book, playbooks, skills, legal mặc định)
+// WORK_ROOT = thư mục làm việc của người dùng (TANGERINE_HOME hoặc process.cwd())
+export const PKG_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export function resolveWorkRoot() {
+  return process.env.TANGERINE_HOME ? path.resolve(process.env.TANGERINE_HOME) : process.cwd();
+}
+
+// Ưu tiên tài sản trong WORK_ROOT (luồng dev trực tiếp trong repo); nếu không có thì fallback về PKG_ROOT (luồng người dùng cuối)
+export function resolveAsset(workRoot, ...relParts) {
+  const local = path.join(workRoot, ...relParts);
+  if (fs.existsSync(local)) return local;
+  const packaged = path.join(PKG_ROOT, ...relParts);
+  if (fs.existsSync(packaged)) return packaged;
+  return local;
+}
+
 export function fail(msg) {
-  console.error("tc: " + msg);
+  console.error("tangerine: " + msg);
   process.exit(1);
 }
 
@@ -36,14 +54,24 @@ export function parseLedgerFile(file) {
   return records;
 }
 
+const KNOWN_TABLES = new Set([
+  "project", "episode", "scene", "shot", "character", "prompt_version",
+  "generation_run", "review", "defect", "license_record", "approval",
+  "audio_take", "model_snapshot", "distribution_version", "decision_log",
+  "audit_log", "artifact",
+]);
+
 export function tableOf(file) {
   const base = path.basename(file);
   if (base.endsWith(".jsonl")) {
     const stem = base.replace(/\.jsonl$/, "");
     return stem === "audit-log" ? "audit_log" : "generation_run";
   }
-  // file thường: tên = tên bảng với dấu gạch → gạch dưới
-  return base.replace(/\.ya?ml$/, "").replace(/-/g, "_");
+  const stem = base.replace(/\.ya?ml$/, "").replace(/-/g, "_");
+  if (KNOWN_TABLES.has(stem)) return stem;
+  const parent = path.basename(path.dirname(file)).replace(/-/g, "_");
+  if (KNOWN_TABLES.has(parent)) return parent;
+  return stem;
 }
 
 export function makeAjv(schemaDir) {
@@ -59,7 +87,7 @@ export const MEDIA_RE = /^media:\/\/[a-z0-9][a-z0-9-]*\/[\w./-]+$/;
 
 // thu thập toàn bộ bản ghi sổ cái (fix tuỳ chọn: chỉ 1 thư mục)
 export function collectRecords(root, onlyDir) {
-  const schemaDir = path.join(root, "ledger", "schema");
+  const schemaDir = resolveAsset(root, "ledger", "schema");
   const ajv = makeAjv(schemaDir);
   const dirs = [];
   if (onlyDir) dirs.push(onlyDir);

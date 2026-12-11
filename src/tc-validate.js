@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import YAML from "yaml";
-import { makeAjv, parseLedgerFile, tableOf, walk, MEDIA_RE } from "./util.js";
+import { makeAjv, parseLedgerFile, tableOf, walk, MEDIA_RE, resolveAsset } from "./util.js";
 
 const REQUIRED_ID = /^[a-z][a-z0-9-]{1,63}$/;
 
@@ -67,7 +67,7 @@ export function runValidate(root, opts) {
   const errors = [];
   const add = function (msg) { errors.push(msg); };
 
-  const schemaDir = path.join(root, "ledger", "schema");
+  const schemaDir = resolveAsset(root, "ledger", "schema");
   if (!fs.existsSync(schemaDir)) add("thiếu ledger/schema/ — fail closed (nguyên tắc 9)");
 
   // ---- chọn tập file: fixtures | staged | full ----
@@ -138,7 +138,7 @@ export function runValidate(root, opts) {
       }
     }
     if (table === "license_record" && rec.legal_ref) {
-      const legalPath = path.join(root, rec.legal_ref);
+      const legalPath = resolveAsset(root, rec.legal_ref);
       if (!fs.existsSync(legalPath)) {
         add(file + ": legal_ref không tồn tại — " + rec.legal_ref);
       }

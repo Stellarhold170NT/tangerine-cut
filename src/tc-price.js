@@ -6,6 +6,7 @@ import path from "node:path";
 import YAML from "yaml";
 import { collectAllSnapshots, rebuildPrices, snapshotsDir, snapshotsRel, viewsDir } from "./tc-validate.js";
 import { syncMirror } from "./tc-index.js";
+import { resolveAsset } from "./util.js";
 
 const AGE = { green: 7, yellow: 14 };
 
@@ -60,7 +61,7 @@ export function runPrice(root, sub, arg) {
       byModel.get(s.model).push(s);
     }
     const meta = new Map();
-    const modelsPath = path.join(root, "catalog", "models.yaml");
+    const modelsPath = resolveAsset(root, "catalog", "models.yaml");
     if (fs.existsSync(modelsPath)) {
       const mdoc = YAML.parse(fs.readFileSync(modelsPath, "utf8").replace(/^#[^\n]*\n/gm, ""));
       for (const item of (mdoc && Array.isArray(mdoc.models) ? mdoc.models : [])) meta.set(item.id, item);
@@ -126,7 +127,7 @@ export function runPrice(root, sub, arg) {
   if (sub === "compare") {
     const all = collectAllSnapshots(root);
     const meta = new Map();
-    const modelsPath = path.join(root, "catalog", "models.yaml");
+    const modelsPath = resolveAsset(root, "catalog", "models.yaml");
     if (fs.existsSync(modelsPath)) {
       const mdoc = YAML.parse(fs.readFileSync(modelsPath, "utf8").replace(/^#[^\n]*\n/gm, ""));
       for (const m of (mdoc && Array.isArray(mdoc.models) ? mdoc.models : [])) meta.set(m.id, m);

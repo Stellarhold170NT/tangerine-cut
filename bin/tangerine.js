@@ -2,25 +2,45 @@
 // tangerine — CLI sổ cái tangerine-cut. Cài: npm install -g tangerine-cut
 // Lệnh: ledger validate | health | price current|history|add | cost guard|variance
 //       status | index rebuild | assets verify
+import fs from "node:fs";
+import path from "node:path";
 import { runValidate } from "../src/tc-validate.js";
 import { runLedgerAdd, runLedgerQuery, runLedgerSql } from "../src/tc-ledger.js";
 import { runPrice } from "../src/tc-price.js";
 import { runCost, runCostStats } from "../src/tc-cost.js";
-import { runIndex } from "../src/tc-index.js";
+import { runIndex, syncMirror } from "../src/tc-index.js";
 import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
 import { runStatus } from "../src/tc-status.js";
-import { fail } from "../src/util.js";
+import { fail, PKG_ROOT, resolveWorkRoot } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
 const args = rest.filter(function (a) { return a.startsWith("--"); });
 const pos = rest.filter(function (a) { return !a.startsWith("--"); });
 const has = function (name) { return args.includes(name); };
 
-const root = process.cwd();
+const root = resolveWorkRoot();
+
+function runInit(workRoot) {
+  for (const rel of ["ledger/projects", "catalog/snapshots", "catalog/views"]) {
+    fs.mkdirSync(path.join(workRoot, rel), { recursive: true });
+  }
+  const sample = path.join(PKG_ROOT, "catalog", "classification.sample.yaml");
+  const cls = path.join(workRoot, "classification.yaml");
+  if (fs.existsSync(sample) && !fs.existsSync(cls)) fs.copyFileSync(sample, cls);
+  const synced = syncMirror(workRoot, { quiet: true });
+  const mode = path.resolve(workRoot) === PKG_ROOT ? "dev-in-repo" : "end-user";
+  console.log("✓ khởi tạo workspace tangerine (" + mode + ") tại " + workRoot);
+  console.log("  tài sản gói (schema/book/playbooks/legal): " + PKG_ROOT);
+  console.log("  dữ liệu runtime: ledger/projects/, catalog/snapshots/, catalog/views/, db.sqlite (" + synced.models + " model)");
+  return 0;
+}
 
 try {
   switch (cmd) {
+    case "init":
+      process.exitCode = runInit(root);
+      break;
     case "ledger":
       if (sub === "validate") {
         process.exitCode = runValidate(root, { mode: has("fixtures") ? "fixtures" : has("staged") ? "staged" : "full" });
@@ -75,6 +95,7 @@ try {
       break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
+      console.log("  tangerine init                                         # khởi tạo workspace làm phim (end-user hoặc dev)");
       console.log("  tangerine ledger validate [--fixtures|--staged|--full]");
       console.log("  tangerine ledger add <bảng> <file> [--project <slug>]  # ghi có kiểm định + đồng bộ db.sqlite");
       console.log("  tangerine ledger query [bảng] [--where k=v] [--json]   # truy vấn từ db.sqlite");
