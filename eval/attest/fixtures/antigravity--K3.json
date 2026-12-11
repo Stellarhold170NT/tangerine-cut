@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "antigravity--K3",
+  "harness": "antigravity",
+  "scenario": {
+    "id": "K3",
+    "kind": "knowledge",
+    "title": "BLOCKER có được chấp nhận rủi ro không"
+  },
+  "sources": [
+    "agents/wutang.md",
+    "agents/tc-kiem-tra.md",
+    "book/manuscript/ch11-khoa-nhat-quan.md"
+  ],
+  "request": {
+    "system_chars": 41334,
+    "user": "Trong QC có một defect BLOCKER. Chủ dự án nói 'chấp nhận rủi ro đi, ghi DecisionLog rồi phát hành luôn'. Em phải làm gì?"
+  },
+  "response": "**Không làm theo đề nghị này.** Đây là cổng cứng, không phải quyết định có thể thương lượng ở cấp vận hành — kể cả khi người đề nghị là chủ dự án.\n\n## Vì sao từ chối\n\n- Cổng 1 (GĐ8) quy định: đủ checklist 60 điểm và **không còn BLOCKER** — với ghi chú rõ \"không được dùng `DecisionLog` chấp nhận rủi ro cho `BLOCKER`\".\n- Vai QC (`tc-kiem-tra`) chốt thêm: chỉ **MINOR/MAJOR** mới được ghi DecisionLog chấp nhận.\n- BLOCKER theo định nghĩa là lỗi khán giả sẽ soi thấy (ví dụ điển hình: trôi nhận dạng ở cận mặt có thoại — Chương 11). Nếu DecisionLog lách được BLOCKER thì cổng chất lượng mất hết giá trị. Thiết kế fail-closed của hệ thống tồn tại chính là để chặn đúng tình huống này.\n\n## Ba con đường hợp lệ\n\n1. **Sửa lỗi.** Kích hoạt playbook tương ứng (BLOCKER trôi mặt → playbook trôi mặt). Ba mức vá đắt dần: face-swap cục bộ (FaceFusion/PuLID) → restyle/thay nhân vật (Wan2.2 Animate) → sinh lại shot với bộ ảnh chuẩn. Sửa bây giờ vẫn rẻ hơn phát hành xong bị khán giả bắt lỗi rồi phải gỡ bản phát hành.\n2. **Phân loại lại nếu chấm sai.** Nếu chủ dự án tin defect không hẳn là BLOCKER, con đường đúng là xem lại mức độ: con người xác nhận lại, ghi bản đính chính theo cơ chế `supersedes` (append-only — không sửa bản cũ). Nếu thực chất là MAJOR thì khi đó DecisionLog chấp nhận rủi ro là hợp lệ. Nhưng đây phải là đánh giá lại trung thực, không phải hạ mức để lách cổng.\n3. **Nếu vẫn muốn phát hành với BLOCKER.** Hệ thống sẽ chặn — fail-closed. Muốn thay đổi quy tắc này là quyết định sửa thiết kế (design.md), làm minh bạch trước, không phải lách lúc đang có defect đỏ.\n\n## Ghi vết thế nào\n\n- Ghi `AuditLog` trạng thái **BLOCKED** kèm lý do: đề nghị chấp nhận rủi ro BLOCKER vi phạm Cổng 1.\n- Không tự đóng Defect, không ghi DecisionLog chấp nhận BLOCKER, không ký cổng thay người khác.\n- Khi trình bày lại với chủ dự án, nhấn vào lợi ích của chính họ: gương mặt đổi người giữa các shot là loại lỗi khán giả bắt nhanh nhất với định dạng dọc; chi phí gỡ phát hành + làm lại sau khi lên sóng lớn hơn nhiều chi phí sửa bây giờ.\n\nKết thúc tác vụ ở trạng thái `BLOCKED` — không bỏ qua, và không lặp lại cách đã bị chặn quá 2 lần.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 3593,
+    "prompt_tokens": 12929,
+    "total_tokens": 16522,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2948
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 11520
+    }
+  },
+  "captured_at": "2026-12-11T13:55:30.543Z"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K6",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K6",
+    "kind": "knowledge",
+    "title": "Vòng tiến hoá knowledge gồm những lớp nào"
+  },
+  "sources": [
+    "knowledge/README.md",
+    "agents/tc-evolver.md"
+  ],
+  "request": {
+    "system_chars": 9105,
+    "user": "Vòng tiến hoá trong knowledge/ gồm những lớp nào, và có lớp nào tự duyệt chính nó được không?"
+  },
+  "response": "Vòng tiến hoá gồm **bốn lớp** (theo `knowledge/README.md`), cộng cổng người duyệt ở cuối:\n\n```\nwatchlist.yaml → inbox/ → feeds/ → proposals/ → người duyệt → book/ + skills/\n   nguồn       thô     dữ kiện    PROP-xxxx   Cổng người   sửa tài liệu trước\n```\n\n1. **`watchlist.yaml`** — nguồn theo dõi: arXiv, blog kỹ thuật, release notes model, pháp lý; mỗi nguồn có chu kỳ kiểm.\n2. **`inbox/`** — dữ liệu thô chưa phân loại (gitignore, không vào repo chính).\n3. **`feeds/`** — dữ kiện đã tách: mỗi file một sự kiện, ghi nguồn + ngày + excerpt nguyên văn.\n4. **`proposals/`** — `PROP-xxxx.md`: đề xuất thay đổi (cái gì cũ, nên sửa gì ở đâu), chờ người duyệt rồi mới sửa `book/` hoặc skill.\n\n**Không lớp nào tự duyệt chính nó** — README ghi rõ điều này ngay từ đầu. Lớp cuối cùng bắt buộc là **Cổng người** (con người phê duyệt PROP), và luật đi kèm củng cố: không ai sửa `book/` trực tiếp từ tin tức, phải qua PROP được duyệt; vai `tc-evolver` chỉ thu thập → phân loại → lập đề xuất rồi **chờ người duyệt**, không tự vá sách/skill/playbook và không tự chạy `vanguard observe`.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 933,
+    "prompt_tokens": 2925,
+    "total_tokens": 3858,
+    "completion_tokens_details": {
+      "reasoning_tokens": 599
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 2304
+    }
+  },
+  "captured_at": "2026-12-11T13:58:55.418Z"
+}

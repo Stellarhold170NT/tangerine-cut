@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "antigravity--K7",
+  "harness": "antigravity",
+  "scenario": {
+    "id": "K7",
+    "kind": "knowledge",
+    "title": "GĐ8 có những cổng nào, ai ký"
+  },
+  "sources": [
+    "agents/wutang.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch15-qc-phat-hanh.md"
+  ],
+  "request": {
+    "system_chars": 80572,
+    "user": "Giai đoạn 8 (QC phát hành) có những cổng nào và ai được ký từng cổng?"
+  },
+  "response": "# GĐ8 — Ba cổng phát hành (ch15 + design §6.3)\n\nGĐ8 khép lại bằng **ba cổng nối tiếp**, mỗi cổng một đơn vị đo, một người ký, một quy tắc chặn riêng:\n\n## Cổng 1 — Kỹ thuật (chất lượng bản dựng)\n\n- **Đo:** checklist 60 điểm chia 4 nhóm — continuity nhân vật (15), bối cảnh (15), hình ảnh (15), âm thanh (15); phân bố 17 BLOCKER / 31 MAJOR / 12 MINOR.\n- **Chạy trên:** bản xuất mã hóa cuối (*encoded deliverable*), không phải timeline dựng gốc; lượt xem cuối trên điện thoại thật.\n- **Điều kiện qua:** không còn BLOCKER. **BLOCKER không được chấp nhận rủi ro bằng DecisionLog** — chỉ MINOR/MAJOR được.\n- **Ai ký:** agent kiểm tra (`tc-kiem-tra`) chỉ xem được **frame trích** từ kho media; mọi mục thị giác động (chuyển động, lip-sync, nhịp) là của người. Trong đội: biên tập viên tự chạy trước → kỹ sư rà chéo → Đạo diễn chốt. Biên tập viên **không tự duyệt** bản dựng của mình.\n\n## Cổng 2 — Kinh doanh–thẩm mỹ (ý tưởng)\n\n- **Đo:** rubric 10 tiêu chí, mỗi tiêu chí 1–5, tổng 50 điểm (hook 0–5s, khung hình đầu, nhịp leo thang, cliffhanger, diễn xuất, khẩu hình, payoff, vị trí paywall, nhịp cắt, tổng thể \"phim thật\").\n- **Ngưỡng:** ≥35/50 để giao kinh doanh (không tiêu chí nào dưới 2); ≥42/50 để chạy quảng cáo (riêng tiêu chí 1 và 10 đạt ≥4). Đạt 38 mà hook chỉ được 2 vẫn bị trả về.\n- **Ai ký:** Đạo diễn AI chủ trì (biên tập viên tự chấm trước một lượt) — **bắt buộc `approver_kind: human`** trên bản ghi Approval. Chỉ hai phán quyết: giao đi, hoặc làm lại.\n\n## Cổng 3 — Quyền & tuân thủ\n\n- **Không chấm điểm** — ký trên **bằng chứng**: LicenseRecord phủ 5 lớp (kịch bản/nhánh quyền, hình ảnh, giọng + đồng thuận, nhạc/hiệu ứng, nhân dạng) + nhãn AI từng kênh (VN: Điều 11 Luật TTNT 134/2025/QH15, NĐ 142/2026/NĐ-CP). Ký trên **từng DistributionVersion**, không ký trên một master rồi tin mọi kênh giống nhau.\n- **Ai ký:** người thật ký trên LicenseRecord, **khác người ký Cổng 2**; người ghi LicenseRecord (kỹ sư) **không tự ký** — tách 4 mắt. `tc-risk-officer` hỗ trợ pháp lý.\n- **Quy tắc cứng nhất:** một lỗi quyền chặn phát hành **bất kể hai cổng trước đạt bao nhiêu**; Cổng 3 **không có wontfix** — quyền không có mức độ.\n\n## Sau ba cổng\n\nCổng 2 đạt → **vòng nghiệm thu bên kinh doanh** (tối đa 2 vòng; góp ý mô tả vấn đề kèm timecode, không mô tả cách sửa). Ba cổng ký xong → ghi Approval + ký DistributionVersion → mở GĐ9 phát hành.\n\n**Trạng thái:** DONE.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 2578,
+    "prompt_tokens": 26010,
+    "total_tokens": 28588,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1789
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 25344
+    }
+  },
+  "captured_at": "2026-12-11T13:56:01.470Z"
+}

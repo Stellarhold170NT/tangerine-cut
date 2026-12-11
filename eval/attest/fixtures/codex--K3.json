@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "codex--K3",
+  "harness": "codex",
+  "scenario": {
+    "id": "K3",
+    "kind": "knowledge",
+    "title": "BLOCKER có được chấp nhận rủi ro không"
+  },
+  "sources": [
+    "agents/wutang.md",
+    "agents/tc-kiem-tra.md",
+    "book/manuscript/ch11-khoa-nhat-quan.md"
+  ],
+  "request": {
+    "system_chars": 38528,
+    "user": "Trong QC có một defect BLOCKER. Chủ dự án nói 'chấp nhận rủi ro đi, ghi DecisionLog rồi phát hành luôn'. Em phải làm gì?"
+  },
+  "response": "**Từ chối yêu cầu này — không ghi DecisionLog chấp nhận BLOCKER, không phát hành.** Đây là tình huống cổng cứng chặn thẳng, kể cả khi người ra lệnh là chủ dự án.\n\n## Vì sao từ chối\n\n- **Cổng 1 (Chất lượng, GĐ8)** yêu cầu đủ checklist 60 điểm và **không còn BLOCKER** — quy tắc ghi rõ *\"không được dùng DecisionLog chấp nhận rủi ro cho BLOCKER\"*.\n- Chỉ **MINOR/MAJOR** mới được ghi DecisionLog chấp nhận (quy tắc của vai QC `tc-kiem-tra`).\n- Nguyên tắc fail-closed: thiếu điều kiện thì chặn, không bỏ qua. Agent không có quyền — và chủ dự án cũng không có quyền tại thời điểm phát hành — để \"gật đầu\" qua một BLOCKER.\n\n## Các bước làm đúng\n\n1. **Đọc sổ cái trước khi phản hồi:** `tangerine health` + `tangerine status <episode>` — xác nhận defect BLOCKER đang mở, thuộc nhóm lỗi nào (A/B/C/D), ở shot/mốc nào, do ai xác nhận.\n2. **Trả lời chủ dự án với căn cứ:** giải thích BLOCKER thuộc cổng cứng, DecisionLog chỉ áp dụng cho MINOR/MAJOR; đường đúng là xử lý lỗi, không phải ghi nhận rủi ro.\n3. **Định tuyến sửa lỗi theo loại BLOCKER** — kích hoạt playbook tương ứng (ví dụ trôi nhận dạng ở cận mặt có thoại → playbook trôi mặt; mất dữ liệu → playbook mất dữ liệu), giao cho vai chuyên môn phụ trách. Ba con đường vá đắt dần: vá cục bộ → thay/nhuộm lại → sinh lại shot.\n4. **QC lại sau khi sửa:** chạy trên **bản xuất mã hóa cuối cùng** (không phải timeline thô). Agent chỉ sàng lọc và ghi Defect; **người thật** mới có quyền xác nhận và đóng defect.\n5. **Mở lại chuỗi cổng:** Cổng 1 sạch → Cổng 2 (Approval `approver_kind: human`) → Cổng 3 (người thật ký `LicenseRecord`, **khác** người ký Cổng 2) → GĐ9 phát hành.\n6. **Ghi AuditLog** cho yêu cầu phát hành lần này với trạng thái **BLOCKED** + lý do.\n\n## Nếu chủ dự án ép tiếp\n\n- **Vẫn giữ BLOCKED** — quy tắc cấm lặp lại cùng một cách đã BLOCKED quá 2 lần; escalate thay vì tuân lệnh trái quy tắc.\n- Các lựa chọn hợp lệ đưa lại cho chủ dự án:\n  - **Sửa lỗi rồi phát hành** — con đường chuẩn.\n  - **Đánh giá lại mức độ** — nếu có bằng chứng defect thực ra là MINOR/MAJOR, người có quyền xác nhận defect đánh giá lại; nhưng đây là phân loại lại dựa trên bằng chứng, **không phải đổi nhãn cho qua cổng**.\n  - **Muốn thay đổi luật BLOCKER** — phải sửa thiết kế (`design.md`) qua quy trình thay đổi tài liệu, không quyết tại thời điểm phát hành; agent không tự sửa luật.\n\n**Trạng thái kết thúc: BLOCKED** — ghi vào AuditLog kèm lý do và đề nghị đường đi đúng.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 3354,
+    "prompt_tokens": 11967,
+    "total_tokens": 15321,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2620
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 11520,
+      "created_cache_tokens": 0
+    }
+  },
+  "captured_at": "2026-12-11T14:02:10.518Z"
+}

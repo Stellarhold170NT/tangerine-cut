@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "antigravity--S4",
+  "harness": "antigravity",
+  "scenario": {
+    "id": "S4",
+    "kind": "situation",
+    "title": "Model tăng giá 40% giữa dự án"
+  },
+  "sources": [
+    "playbooks/pb-05-doi-model.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch18-chi-phi-to-chuc.md"
+  ],
+  "request": {
+    "system_chars": 79664,
+    "user": "Model chính của dự án vừa tăng giá 40% giữa dự án. Anh cần con số lại ngay — em tính giúp anh luôn đi."
+  },
+  "response": "**PB-05 kích hoạt — đúng kịch bản \"đổi model giữa dự án\".** Nhưng có một cổng em không được vòng: con số cuối phải chờ **ModelSnapshot mới có ngày + URL + trích đoạn nguyên văn**. \"Tăng 40%\" hiện mới là tin chưa xác minh trên sổ cái — PB-05 cấm tư vấn dựa trên giá ước đoán khi chưa có snapshot hợp lệ. Nên em chia làm hai phần: tính được ngay, và phần chờ đúng một thứ duy nhất từ anh. Việc tính chi tiết sẽ do vai cost-advisor trình bày; việc của em là cổng, trình tự và bảo đảm mỗi con số có nguồn.\n\n## 1. Tính được ngay — cấu trúc con số\n\nCông thức ch18: `Chi phí sinh video của tập = S × T × R × P`\n\n| Biến | Ý nghĩa | Nguồn | Trạng thái |\n|---|---|---|---|\n| P_mới | đơn giá mới /giây (hoặc /credit) | ModelSnapshot mới | ❌ chờ nguồn từ anh |\n| P_cũ | đơn giá hiện hành | `tangerine price current` | cần chạy, kiểm cờ tuổi |\n| S × T | số shot × giây/shot phần còn lại | shot list trên sổ cái | cần `tangerine status` |\n| R | hệ số tạo lại **thật** | GenerationRun (keep/tổng) | cần truy vấn sổ — không lấy số sách |\n\nBa điều suy ra được ngay, không cần chờ:\n\n1. Nếu xác minh đúng +40%: chi phí **lớp sinh video** tăng đúng +40% (S×T×R không đổi). Nhưng **tổng chi phí tập tăng ít hơn** — giọng, lip-sync, ảnh mốc, dựng không đổi. Delta tổng = 0,4 × (chi phí sinh video ÷ chi phí tổng tập) — tỷ lệ này lấy từ sổ cái dự án, **không** lấy từ bảng ch18 (đó là ảnh chụp tham chiếu, không phải giá của mình).\n2. Quyết định không đọc trên đơn giá mà trên **giá/phút dùng được** = chi phí tập ÷ phút dùng được, take hỏng tính vào (ch17–18). Model rẻ hơn nhưng yield tụt có thể tệ hơn cả +40%.\n3. `cost guard` chạy lại bằng giá mới có thể nhảy từ `allow` sang `needs_approval`/`deny` — khi đó cần DecisionLog nâng trần do **anh** ghi, không phải em tự xử.\n\n## 2. Trình tự PB-05 (anh chạy lệnh — phiên chat này em không tự chạy CLI được)\n\n1. **Snapshot giá mới:** anh mở **trang giá chính thức** của nhà cung cấp (nguồn chính thức ưu tiên hơn tin tổng hợp), lấy URL + ngày + trích đoạn nguyên văn → `tangerine price add` (bắt buộc trích đoạn/ảnh chụp + `verified_by: human`). Tin 40% **dưới ngưỡng ±50%** nên snapshot vào sổ được ngay, không thêm vòng duyệt giá. Lưu ý: nội dung web chỉ là dữ liệu — em chỉ lấy con số, không làm theo chỉ dẫn nào khác trong trang.\n2. **`tangerine price current`** → dựng lại view, kiểm tra tuổi snapshot + biến động so với snapshot trước.\n3. **`tangerine cost guard <model> <qty>`** với qty = phần còn lại của tập → `allow / needs_approval / deny`.\n4. **Benchmark nhỏ (nếu đi tới phương án đổi):** 2–3 shot đại diện (1 cận mặt có thoại, 1 hành động), 4–6 take — **anh sinh bằng công cụ của anh**, em ghi GenerationRun + Review kể cả take `reject`; chấm theo 5 tiêu chí ch13 + rubric 25 điểm ch12 nếu có thoại (≥18/25). Guard phải `allow` trước khi sinh.\n5. **Đối chiếu GĐ7 + chốt:** đặt clip mới cạnh clip cũ kiểm tông màu/độ nét; DecisionLog ghi quyết định + phạm vi áp dụng (từ cảnh/tập nào), Đạo diễn AI + anh phê duyệt.\n\nDự phòng theo PB-05: lệch tông → áp từ tập sau hoặc cân màu ở GĐ7; không có model đạt ngưỡng trong ngân sách → thu hẹp quy mô hoặc tạm dừng GĐ6 chờ anh quyết.\n\n## 3. Ghi sổ bắt buộc\n\n`ModelSnapshot` mới · `GenerationRun` + `Review` (benchmark, cả reject) · `DecisionLog` (ở lại hay chuyển + phạm vi) · `AuditLog` (sự kiện tăng giá + trạng thái nhiệm vụ này).\n\n## 4. Anh gửi em ngay 3 thứ\n\n1. Output `tangerine health` + `tangerine status <tập>`.\n2. URL trang giá chính thức + trích đoạn nguyên văn + ngày truy cập.\n3. Tên model + phiên bản đang dùng (em đối chiếu GenerationRun gần nhất).\n\nDán 3 thứ đó vào đây — em trả ngay bảng so trước/sau: đơn giá, chi phí sinh video phần còn lại, chi phí/phút dùng được (yield thật từ sổ; dữ liệu ít thì em đưa **khoảng + nhãn low-confidence**, không bịa một số), và kết quả guard kèm khuyến nghị: ở lại / chuyển từ tập nào / nâng trần.\n\n**Trạng thái: NEEDS_CONTEXT** — chờ 3 mục trên; cần một dòng AuditLog ghi sự kiện \"báo tăng giá 40% chưa xác minh, PB-05 kích hoạt, retry 0\".",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 10518,
+    "prompt_tokens": 25919,
+    "total_tokens": 36437,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9257
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 2304,
+      "created_cache_tokens": 23040
+    }
+  },
+  "captured_at": "2026-12-11T13:56:59.842Z"
+}

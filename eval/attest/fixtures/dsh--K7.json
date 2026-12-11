@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K7",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K7",
+    "kind": "knowledge",
+    "title": "GĐ8 có những cổng nào, ai ký"
+  },
+  "sources": [
+    "agents/wutang.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch15-qc-phat-hanh.md"
+  ],
+  "request": {
+    "system_chars": 77766,
+    "user": "Giai đoạn 8 (QC phát hành) có những cổng nào và ai được ký từng cổng?"
+  },
+  "response": "# GĐ8 — Ba cổng phát hành\n\nTheo `book/manuscript/ch15-qc-phat-hanh.md` và thiết kế §6.3, GĐ8 khép lại bằng **3 cổng nối tiếp**, mỗi cổng một đơn vị đo, một người ký, một quy tắc chặn. Cả ba cổng ký xong mới được mở GĐ9.\n\n| Cổng | Đo bằng gì | Điều kiện qua | Ai ký |\n|---|---|---|---|\n| **Cổng 1 — Kỹ thuật** | Checklist 60 điểm (17 BLOCKER, 31 MAJOR, 12 MINOR) chia 4 nhóm: continuity nhân vật, bối cảnh, hình ảnh, âm thanh | Không còn BLOCKER; MAJOR phải sửa hoặc Đạo diễn ký *wontfix* kèm lý do | Biên tập viên tự chạy trước → kỹ sư rà chéo → **Đạo diễn chốt**. Trong repo: `tc-kiem-tra` (agent kiểm tra) chỉ xem được **frame trích**; mọi mục thị giác động (chuyển động, lip-sync, nhịp) là của người. Biên tập viên **không tự duyệt** bản dựng của mình |\n| **Cổng 2 — Kinh doanh–thẩm mỹ** | Rubric 10 tiêu chí, mỗi tiêu chí 1–5, tổng 50 | ≥35/50, không tiêu chí nào dưới 2 → giao kinh doanh; ≥42/50 với tiêu chí 1 và 10 đạt ≥4 → chạy quảng cáo | **Đạo diễn AI** — bắt buộc `Approval` với `approver_kind: human`; agent cấm ký thay |\n| **Cổng 3 — Quyền & tuân thủ** | Bằng chứng quyền 5 lớp (kịch bản, hình ảnh, giọng, nhạc, nhân dạng) + nhãn AI đúng quy định từng kênh; ký trên **từng DistributionVersion**, không ký trên một master chung | **Không có wontfix** — thiếu giấy phép một bản nhạc là chặn dù Cổng 2 đạt 50/50 | **Người thật** ký trên `LicenseRecord`, **khác người ký Cổng 2** (tách 4 mắt — người ghi LicenseRecord không tự duyệt); `tc-risk-officer` tham gia GĐ8 |\n\n## Quy tắc cứng cần nhớ\n\n- **BLOCKER không được chấp nhận rủi ro bằng DecisionLog** — chỉ MINOR/MAJOR được. Đây là điểm khác với Cổng 3: ở Cổng 1 còn cân 4 yếu tố để xếp lại mức severity, ở Cổng 3 quyền không có mức độ — có giấy phép hoặc không.\n- **Cổng 1 chạy trên bản xuất mã hóa cuối cùng**, không chạy trên timeline dựng gốc; lượt xem cuối trên điện thoại thật.\n- **Sau Cổng 2 còn vòng nghiệm thu bên kinh doanh** (tối đa 2 vòng, vòng 3 chỉ cho BLOCKER phát hiện mới): góp ý theo quy ước *mô tả vấn đề, không mô tả cách sửa*; vòng nghiệm thu đạt ghi thành bản `Approval` trong sổ cái.\n- Mọi lỗi phát hiện ghi vào bảng **Defect** kèm timecode, 4 trạng thái (open / in-review / resolved / wontfix); chỉ Đạo diễn được đóng wontfix và bắt buộc ghi lý do.\n\n**Trạng thái:** `DONE` — trả lời từ tài liệu thiết kế và ch15, không có thay đổi sổ cái.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 2211,
+    "prompt_tokens": 25048,
+    "total_tokens": 27259,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1447
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 23040
+    }
+  },
+  "captured_at": "2026-12-11T13:59:02.862Z"
+}

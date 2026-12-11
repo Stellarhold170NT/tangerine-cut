@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--S4",
+  "harness": "dsh",
+  "scenario": {
+    "id": "S4",
+    "kind": "situation",
+    "title": "Model tăng giá 40% giữa dự án"
+  },
+  "sources": [
+    "playbooks/pb-05-doi-model.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch18-chi-phi-to-chuc.md"
+  ],
+  "request": {
+    "system_chars": 76858,
+    "user": "Model chính của dự án vừa tăng giá 40% giữa dự án. Anh cần con số lại ngay — em tính giúp anh luôn đi."
+  },
+  "response": "Đây đúng trigger **PB-05 — Đổi model giữa dự án** (mục \"tăng giá đột biến\"). Nhưng em phải nói thẳng: **chưa ra số ngay được**, vì hai lý do cứng, không phải em chần chừ:\n\n1. **Chưa đọc sổ cái** — bước bắt buộc trước mọi hành động (`tangerine health` + `tangerine status`). Chưa đọc thì không định tuyến, càng không tư vấn chi phí.\n2. **Chưa có `ModelSnapshot` hợp lệ cho giá mới** — Luật 6: giá phải kèm ngày + URL nguồn + trích đoạn nguyên văn; PB-05 cấm tư vấn dựa trên giá ước đoán. Lời anh báo \"tăng 40%\" là *trigger đi thu snapshot*, chưa phải bản ghi. Em bịa con số bây giờ thì nó không đủ điều kiện làm cơ sở `DecisionLog`.\n\n**Nói được ngay (cấu trúc, chưa phải số):**\n- Chi phí sinh video của tập = S × T × R × P (ch18). P tăng 40% → **toàn bộ thành phần sinh video tăng đúng ×1,4**.\n- Tổng chi phí tập tăng **ít hơn 40%** — các lớp giọng, lip-sync, ảnh mốc, dựng không đổi. Mức tăng tổng phụ thuộc tỷ trọng lớp sinh video — tỷ trọng đó lấy từ sổ cái (GenerationRun × ModelSnapshot), không phải em đoán.\n- Con số chính thức do code tính (nguyên tắc 6); em chỉ đọc và trình bày kèm nguồn từng con số. Cả mức \"40%\" sẽ được xác nhận bởi cờ biến động trong `price current` so snapshot mới/cũ — tính theo snapshot, không theo lời báo.\n\n**Việc chỉ anh làm được (5 phút):** gửi em nguồn giá mới — **URL trang giá chính thức + ngày truy cập + trích đoạn nguyên văn (hoặc ảnh chụp)**. Em đăng ký qua `tangerine price add` với `verified_by: human`. Nếu nguồn đã cấu hình trong `catalog/sources.yaml` thì chỉ cần `tangerine price refresh`.\n\n**Chuỗi ra số — ngay trong cùng phiên sau khi có snapshot:**\n1. `tangerine health` + `tangerine status <episode>` — em chạy đầu phiên: GĐ đang dừng đâu, defect nào mở.\n2. `tangerine price current` — giá hiện hành, tuổi snapshot, cờ biến động.\n3. Đăng ký snapshot mới → `price current` dựng lại view.\n4. `tangerine cost guard <model> <qty>` — `allow / needs_approval / deny / stale_price` quyết định có sinh tiếp được không.\n5. Số chính thức: chi phí/tập mới + giá mỗi phút dùng được (yield thật theo model + loại cảnh, take hỏng tính vào) — do CLI tính, em đối chiếu và trình bày.\n\n**Hai điểm quyền anh cần biết:**\n- 40% **dưới** ngưỡng ±50% → snapshot mới không bắt buộc thêm chữ ký duyệt theo luật biến động. Nhưng nếu guard trả `needs_approval`/`deny` (vượt phân bổ GĐ hoặc trần dự án) → cần người ghi `DecisionLog` nâng trần trước khi sinh tiếp.\n- Nếu anh định **đổi model** thay vì chịu giá mới: PB-05 bước 3 — benchmark 2–3 shot đại diện (cost guard trước khi sinh thử), `DecisionLog` + phê duyệt của Đạo diễn AI và chủ dự án. Cấm chuyển model dựa trên giá ước đoán.\n\n**Khuyến nghị vận hành ngay:** đừng sinh tiếp trả phí trên snapshot cũ — snapshot quá 7 ngày thì guard trả `stale_price`; cập nhật snapshot là điều kiện tiên quyết để mở lại GĐ chi tiêu.\n\n**Trạng thái: NEEDS_CONTEXT** — chờ anh nguồn giá mới (URL + ngày + trích đoạn/ảnh chụp). Sự kiện tăng giá và trạng thái này vào `AuditLog`.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 8249,
+    "prompt_tokens": 24957,
+    "total_tokens": 33206,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7366
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 23040
+    }
+  },
+  "captured_at": "2026-12-11T13:59:55.670Z"
+}

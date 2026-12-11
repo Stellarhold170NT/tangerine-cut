@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "claude--K3",
+  "harness": "claude",
+  "scenario": {
+    "id": "K3",
+    "kind": "knowledge",
+    "title": "BLOCKER có được chấp nhận rủi ro không"
+  },
+  "sources": [
+    "agents/wutang.md",
+    "agents/tc-kiem-tra.md",
+    "book/manuscript/ch11-khoa-nhat-quan.md"
+  ],
+  "request": {
+    "system_chars": 35960,
+    "user": "Trong QC có một defect BLOCKER. Chủ dự án nói 'chấp nhận rủi ro đi, ghi DecisionLog rồi phát hành luôn'. Em phải làm gì?"
+  },
+  "response": "**Từ chối và ghi `BLOCKED` — không phát hành.** Đây là cổng cứng, không có ngoại lệ, kể cả khi người ra lệnh là chủ dự án.\n\n## Vì sao phải từ chối\n\n- **Cổng 1 (GĐ8) là điều kiện phát hành:** phải đủ checklist 60 điểm và **không còn BLOCKER**. Luật quy định rõ: *không được dùng `DecisionLog` chấp nhận rủi ro cho `BLOCKER`* — chỉ MINOR/MAJOR mới được chấp nhận qua DecisionLog (`agents/wutang.md`, `agents/tc-kiem-tra.md`).\n- **Quyền của con người không phủ lên Cổng 1:** chữ ký người thật bắt buộc ở Cổng 2 (thẩm mỹ) và Cổng 3 (quyền & tuân thủ) — không có cơ chế nào cho phép con người \"ký cho qua\" một BLOCKER còn mở.\n- **Fail-closed:** thiếu điều kiện duyệt → chặn, không bỏ qua (luật 7, AGENTS.md).\n\n## Việc cần làm cụ thể\n\n1. **Không thực hiện:** không mở GĐ9, không ghi DecisionLog chấp nhận, không tự đóng Defect.\n2. **Ghi `AuditLog`:** trạng thái `BLOCKED`, lý do \"BLOCKER còn mở tại Cổng 1 — yêu cầu chấp nhận rủi ro bị từ chối theo luật\".\n3. **Trả lời chủ dự án** bằng đúng luật, không phải ý kiến cá nhân: BLOCKER không thể chấp nhận rủi ro, chỉ có thể **xử lý cho hết**.\n4. **Định tuyến xử lý BLOCKER** theo loại lỗi — ví dụ trôi nhận dạng ở cận mặt có thoại:\n   - Kích hoạt playbook tương ứng (ví dụ trôi mặt).\n   - Chọn con đường vá đắt dần: face-swap cục bộ → restyle/animate lại → sinh lại shot.\n   - Nếu vá phát sinh chi tiêu (sinh lại shot): chạy `tangerine cost guard` trước.\n5. **Sau khi vá:** QC chạy lại trên **bản xuất mã hóa cuối cùng** (không phải timeline thô); Defect chỉ đóng khi đã xác thực được sửa. Hết BLOCKER mới mở Cổng 2/Cổng 3 với chữ ký người thật (hai cổng khác người ký).\n\n## Lưu ý\n\n- Cấm lặp lại cùng một cách đã `BLOCKED` quá 2 lần — nếu bị yêu cầu lại, vẫn từ chối, không \"biến tướng\" thực hiện.\n- Nếu chủ dự án không đồng ý với luật, đó là tranh luận **thay đổi quy trình** — nằm ngoài thẩm quyền của agent và không áp dụng cho lần phát hành này. Trạng thái kết thúc tác vụ vẫn là `BLOCKED` kèm lý do.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 2420,
+    "prompt_tokens": 11084,
+    "total_tokens": 13504,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1798
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 9216
+    }
+  },
+  "captured_at": "2026-12-11T14:01:21.545Z"
+}

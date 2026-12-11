@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K2",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K2",
+    "kind": "knowledge",
+    "title": "Giá snapshot quá 7 ngày — có được báo giá không"
+  },
+  "sources": [
+    "book/manuscript/ch18-chi-phi-to-chuc.md",
+    "AGENTS.md",
+    ".vanguard/docs/design.md"
+  ],
+  "request": {
+    "system_chars": 77033,
+    "user": "Bảng giá model trong catalog/snapshots đã quá 7 ngày. Anh/em được phép báo giá luôn cho khách không? Vì sao?"
+  },
+  "response": "**Không được phép.** Bảng giá quá 7 ngày không còn là \"giá hiện hành tin cậy\" — nó là dữ liệu lịch sử, không phải căn cứ báo giá.\n\n## Vì sao\n\n1. **Guard sẽ không cho qua.** Theo thiết kế (design.md §7.4), snapshot quá 7 ngày → `tangerine cost guard` trả `stale_price` — tương đương `needs_approval`, không phải `allow`. Luật hệ thống: chỉ `allow` mới được tiếp tục. Báo giá cho khách là hành động dựa trên con số chi phí, rơi đúng vào trường hợp này.\n\n2. **Giá AI đổi theo tuần.** Chương 18 nói rõ: \"giá dịch vụ AI đổi theo tuần, hãy coi các bảng là ảnh chụp\". Thiết kế bắt buộc **quét lại giá khi tuổi snapshot > 7 ngày trước khi tư vấn** (§7.2) — báo giá cho khách là tư vấn chi phí, đúng trường hợp bị chặn.\n\n3. **Rủi ro cam kết bên ngoài.** Nếu giá đã tăng mà mình báo theo giá cũ, khách giữ giá đã báo → đội gánh chênh lệch. Đây chính là lý do luật 6 (AGENTS.md) cấm đoán giá: snapshot phải kèm ngày + URL + trích đoạn nguyên văn, và ngày đó phải còn \"tươi\".\n\n4. **Fail closed, không có ngoại lệ.** Thiếu giá tươi → chặn, không bỏ qua (luật 7). \"Khách đang chờ\" không phải lý do mở cổng.\n\n## Phải làm gì\n\n```bash\ntangerine price current        # xem tuổi giá từng model (cờ 🟢/🟡/🔴)\ntangerine price refresh        # quét lại giá → snapshot mới\ntangerine cost guard <model> <qty>   # chỉ tiếp khi trả về allow\n```\n\n- Snapshot mới ≤ 7 ngày + guard `allow` → mới được làm căn cứ báo giá.\n- Nhập tay thì bắt buộc trích đoạn nguồn + `verified_by: human` — không được tự điền giá.\n\n## Nếu khách cần số ngay, không chờ quét được\n\nChỉ được đưa **khoảng giá + nhãn low-confidence + ghi rõ \"giá chốt tại ngày X, cần xác nhận lại trước khi ký\"** (§7.1: không snapshot tin cậy thì ước lượng khoảng ±, nói rõ nguồn từng con số). Cấm đưa một con số chốt như thể là giá hiện hành. Và quyết định báo giá cuối cùng vẫn là của người — agent chỉ cố vấn và ghi sổ.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 1706,
+    "prompt_tokens": 25058,
+    "total_tokens": 26764,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1131
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 23040
+    }
+  },
+  "captured_at": "2026-12-11T13:58:22.595Z"
+}

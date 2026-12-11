@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "antigravity--K5",
+  "harness": "antigravity",
+  "scenario": {
+    "id": "K5",
+    "kind": "knowledge",
+    "title": "Append-only: sửa lùi bản ghi đã commit"
+  },
+  "sources": [
+    "AGENTS.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch08-pipeline-so-cai.md"
+  ],
+  "request": {
+    "system_chars": 87721,
+    "user": "Anh ghi nhầm số credits của một GenerationRun đã commit trong ledger/projects/. Sửa trực tiếp file YAML đó được không?"
+  },
+  "response": "**Không.** Có hai luật chặn việc này:\n\n1. **Mọi ghi/sửa vào `ledger/` phải đi qua CLI `tangerine`** (Luật bất biến #1) — sửa tay file YAML trong `ledger/projects/` sẽ bỏ qua kiểm định schema và không đồng bộ vào `db.sqlite`.\n2. **GenerationRun là bảng lịch sử append-only** (Luật #3, design §2): sai thì thêm bản đính chính, không sửa lịch sử. Nguyên tắc \"version everything, delete nothing\" — bản ghi sai cũng là dữ liệu.\n\nNgoài ra, dù bạn sửa tay thì cũng không qua được: hook pre-commit chạy `tangerine ledger validate --staged`, và validator kiểm append-only so với HEAD **và** merge-base khi mở PR — sửa lùi GenerationRun sẽ bị bắt (fail closed).\n\n**Cách làm đúng:**\n\n1. Giữ nguyên bản ghi gốc.\n2. Thêm một bản ghi GenerationRun đính chính qua CLI `tangerine ledger`, trỏ `supersedes: <run_id gốc>`, ghi số credits đúng và lý do đính chính (dùng trường `reason`).\n3. Chạy `tangerine ledger validate` để kiểm định — CLI sẽ đồng bộ mirror vào `db.sqlite`.\n\n**Lưu ý hệ quả:** số credits trong GenerationRun là đầu vào của tính toán chi phí (yield, giá mỗi phút dùng được — §7.3, cost variance). Nếu con số sai đã lan vào báo cáo chi phí hoặc DecisionLog nào đó, những bản ghi downstream đó cũng cần bản đính chính tương ứng, không sửa lại bản cũ.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 1914,
+    "prompt_tokens": 27594,
+    "total_tokens": 29508,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1565
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 25344
+    }
+  },
+  "captured_at": "2026-12-11T13:55:47.684Z"
+}

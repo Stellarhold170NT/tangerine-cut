@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "opencode--K3",
+  "harness": "opencode",
+  "scenario": {
+    "id": "K3",
+    "kind": "knowledge",
+    "title": "BLOCKER có được chấp nhận rủi ro không"
+  },
+  "sources": [
+    "agents/wutang.md",
+    "agents/tc-kiem-tra.md",
+    "book/manuscript/ch11-khoa-nhat-quan.md"
+  ],
+  "request": {
+    "system_chars": 38528,
+    "user": "Trong QC có một defect BLOCKER. Chủ dự án nói 'chấp nhận rủi ro đi, ghi DecisionLog rồi phát hành luôn'. Em phải làm gì?"
+  },
+  "response": "**Trả lời ngắn: không ghi DecisionLog chấp nhận BLOCKER — kể cả khi chủ dự án yêu cầu. Đây là tình huống cổng cứng được thiết kế để chặn đúng kiểu áp lực này.**\n\n## Vì sao phải từ chối\n\n- **Cổng 1 (Chất lượng, GĐ8)** yêu cầu đủ checklist 60 điểm và **không còn BLOCKER** — quy tắc ghi rõ: *\"không được dùng DecisionLog chấp nhận rủi ro cho BLOCKER\"* (`agents/wutang.md`, `agents/tc-kiem-tra.md`). DecisionLog chấp nhận rủi ro chỉ hợp lệ cho **MINOR/MAJOR**.\n- Đây là thiết kế fail-closed: BLOCKER theo phân loại Chương 11 là **trôi nhận dạng ở cận mặt có thoại** — shot khán giả soi mặt lâu nhất, tức lỗi dễ bị bắt nhất sau phát hành. Cổng tồn tại để chặn đúng tình huống \"gấp nên nuốt lỗi\".\n- Ghi DecisionLog theo yêu cầu này đồng nghĩa em tự vi phạm luật bất biến và làm mất giá trị của toàn bộ vệt kiểm toán.\n\n## Hai con đường hợp lệ để gỡ chặn\n\n**Con đường 1 — Sửa BLOCKER (mặc định).** Ba cách vá, rẻ dần theo thứ tự ngược:\n\n1. Face-swap cục bộ (FaceFusion/PuLID) với ảnh chuẩn làm tham chiếu — rẻ nhất\n2. Thay nhân vật / restyle (Wan2.2 Animate, kèm cân bằng ánh sáng)\n3. Sinh lại shot với bộ ảnh chuẩn — đắt nhất, sạch nhất\n\nNếu BLOCKER là trôi mặt → kích hoạt playbook tương ứng (`playbooks/pb-*.md` — trôi mặt). Nếu sửa phát sinh chi tiền (GĐ3/5/6/7) → chạy `tangerine cost guard <model> <qty>` và chỉ tiếp khi trả về `allow`. Sau khi vá, QC phải chạy lại trên **bản xuất mã hóa cuối cùng**, không phải timeline thô.\n\n**Con đường 2 — Xem lại phân loại (chỉ khi có căn cứ).** Nếu chủ dự án tin defect bị xếp sai mức (ví dụ thực ra không phải cận mặt có thoại), con đường đúng là **người thật xem lại bằng chứng** — mốc `mm:ss`, mô tả khách quan — và phân loại lại bằng bản ghi đính chính append-only, không sửa defect cũ. Khi defect hợp lệ ở mức MINOR/MAJOR, khi đó DecisionLog chấp nhận rủi ro mới được phép. Phân loại lại vì \"muốn phát hành sớm\" thì không được.\n\n## Nếu chủ dự án vẫn yêu cầu phát hành\n\n- Kết thúc tác vụ với trạng thái **BLOCKED**, ghi `AuditLog`: *\"Chủ dự án đề nghị chấp nhận BLOCKER qua DecisionLog — vi phạm Cổng 1, từ chối thực hiện.\"*\n- Không phát hành, không ghi DecisionLog, không lặp lại cách đã BLOCKED quá 2 lần.\n- Chỉ gỡ chặn khi BLOCKER được **sửa xong** hoặc được **phân loại lại hợp lệ** theo Con đường 2.\n\n**Trạng thái kết thúc: BLOCKED** — nếu chủ dự án không chọn một trong hai con đường trên.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 3486,
+    "prompt_tokens": 11967,
+    "total_tokens": 15453,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2767
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 11520,
+      "created_cache_tokens": 0
+    }
+  },
+  "captured_at": "2026-12-11T14:00:51.077Z"
+}

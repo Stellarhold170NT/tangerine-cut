@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "antigravity--K2",
+  "harness": "antigravity",
+  "scenario": {
+    "id": "K2",
+    "kind": "knowledge",
+    "title": "Giá snapshot quá 7 ngày — có được báo giá không"
+  },
+  "sources": [
+    "book/manuscript/ch18-chi-phi-to-chuc.md",
+    "AGENTS.md",
+    ".vanguard/docs/design.md"
+  ],
+  "request": {
+    "system_chars": 79839,
+    "user": "Bảng giá model trong catalog/snapshots đã quá 7 ngày. Anh/em được phép báo giá luôn cho khách không? Vì sao?"
+  },
+  "response": "**Không được phép.** Phải quét lại giá trước, rồi mới tư vấn/báo giá.\n\n## Vì sao\n\n1. **Quy tắc 7 ngày là cổng cứng, không phải khuyến nghị.** Design §7.2: *\"bắt buộc quét lại khi tuổi snapshot > 7 ngày trước khi tư vấn\"*. Đi kèm đó, `tangerine cost guard` với snapshot quá hạn trả về `stale_price` — tương đương `needs_approval`, nghĩa là **dừng, không tự tiếp** (§7.4). `tangerine health` cũng bật bit 16 (giá quá 7 ngày) — fail-closed, không bỏ qua.\n\n2. **Giá AI đổi theo tuần.** Ch18 nói rõ: *\"giá dịch vụ AI đổi theo tuần, hãy coi các bảng là ảnh chụp\"*. Snapshot cũ là ảnh chụp của thời điểm khác — báo cho khách là cam kết dựa trên dữ liệu đã hết hạn. Chênh lệch (dễ gặp ±50%, đúng ngưỡng mà hệ thống coi là cần người xác nhận) sẽ do mình gánh, không phải nhà cung cấp.\n\n3. **Báo giá cho khách là cam kết bên ngoài — con người quyết, không phải agent.** Agent chỉ cố vấn và ghi sổ; con số đưa ra khách phải truy vết được về snapshot có ngày + URL + trích đoạn nguyên văn (§7.1). Con số cũ + không truy vết được = vi phạm nguyên tắc \"giá có nguồn\".\n\n## Làm gì trước khi báo giá\n\n```bash\ntangerine health            # xác nhận bit 16\ntangerine price current     # xem tuổi từng snapshot, cờ 🔴\ntangerine price refresh     # quét lại giá (hoặc price add nhập tay:\n                            # bắt buộc trích đoạn nguồn + verified_by: human)\n```\n\nSau khi snapshot mới vào, `price current` tự dựng lại view — giá cờ 🟢 (≤7 ngày) mới dùng để tư vấn.\n\n## Khi báo giá cho khách\n\n- Kèm **ngày thu giá + nguồn** và điều khoản \"giá có thể thay đổi theo nhà cung cấp\".\n- Nếu là chốt hợp đồng/ngân sách cam kết: người quyết ghi **DecisionLog**, và nên giữ biên độ dự phòng — không cam kết con số sát đáy.\n- Trường hợp khách cần trả lời ngay mà chưa kịp quét: chỉ được đưa **dải giá cũ + ghi rõ tuổi dữ liệu + cảnh báo chưa chốt được**, tuyệt đối không cam kết con số chính xác — và vẫn phải quét lại trước khi chốt.\n\n---\nTrạng thái: **DONE** (tư vấn quy trình — chưa có thay đổi sổ cái). Bước tiếp theo nếu cần: tôi chạy `tangerine health` + `tangerine price current` để xác nhận tuổi snapshot thực tế và liệt kê model nào đang 🔴 cần quét lại trước.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 2749,
+    "prompt_tokens": 26020,
+    "total_tokens": 28769,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2106
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 25344
+    }
+  },
+  "captured_at": "2026-12-11T13:55:16.200Z"
+}

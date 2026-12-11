@@ -1,0 +1,33 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K1",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K1",
+    "kind": "knowledge",
+    "title": "PB-01: mở phim mới cần làm gì"
+  },
+  "sources": [
+    "playbooks/pb-01-bat-dau-phim-moi.md",
+    "book/manuscript/ch08-pipeline-so-cai.md"
+  ],
+  "request": {
+    "system_chars": 40361,
+    "user": "Chủ dự án muốn mở một bộ phim AI hoàn toàn mới. Theo playbook PB-01, trước khi mở sổ cần làm những gì? Trả lời theo đúng quy trình trong playbook."
+  },
+  "response": "Theo PB-01, playbook này kích hoạt khi `ledger/projects/` chưa có bản ghi `Project` tương ứng hoặc `tangerine status` chưa ghi nhận dự án đang hoạt động. Trước khi mở sổ gồm đúng **2 bước**; từ bước 3 trở đi mới là hành động mở sổ thực sự.\n\n## Bước 1 — Kiểm tra trạng thái hệ thống\n\n- Chạy `tangerine health` để bảo đảm sổ cái hợp lệ.\n- Bảng giá model trong `catalog/` không quá hạn 7 ngày. Nếu quá hạn → chạy `tangerine price current` để xác định nhà cung cấp cần cập nhật **trước khi lập dự toán**.\n\n## Bước 2 — Thẩm định Go/No-Go (Chương 3 & 21): chấm đủ 4 trục\n\n| Trục | Nội dung |\n|---|---|\n| **1. Quyền và rủi ro** | Xác định nhánh quyền tổng (A — nghiên cứu nội bộ, không dùng làm asset; B — nguồn có quyền; C — nguyên bản/clean-room); kiểm tra rủi ro bản quyền và chính sách quảng cáo theo nhóm thể loại (Bảng 7.1) |\n| **2. Độ khó kỹ thuật** | Tỷ lệ cảnh cận mặt đối thoại so với cảnh đông người, hành động mạnh, trẻ nhỏ/động vật |\n| **3. Dự toán chi phí tập chuẩn** | Công thức `S × T × R × đơn giá/giây` (S = số shot, T = thời lượng trung bình mỗi shot, R = hệ số tạo lại — mặc định khởi điểm bằng 3) |\n| **4. Cảnh chủ lực (hero scene)** | Chọn một cảnh khó nhất của tập 1 (hội tụ cận mặt thoại + tương tác nhân vật + chuyển động) để cấp ngân sách thử riêng theo cảnh trước khi chạy toàn bộ tập |\n\n## Sau 2 bước đó mới được mở sổ (bước 3–6, tóm tắt)\n\n3. **Lập hiến chương + bản ghi `Project`:** mục tiêu, định nghĩa hoàn thành, dải thời lượng mỗi tập, nhánh quyền tổng, phân bổ ngân sách cho GĐ3/GĐ5/GĐ6/GĐ7, thuê bao cố định (nếu có), phạm vi loại trừ, alias kho media ngoài.\n4. **Khởi tạo `Episode` đầu tiên:** số tập, thời lượng mục tiêu, hạn chót, mốc paywall dự kiến (thường tập 8–12).\n5. **Cổng ngân sách:** `tangerine cost guard <model> <qty>` cho cấu hình thử nghiệm GĐ1–GĐ3 — chỉ tiếp tục khi trả về `allow`.\n6. **Mở GĐ1:** tạo `Artifact` trạng thái `draft`, chốt tiêu chí dừng hero scene (tối đa 3 vòng thử; mỗi vòng tối đa 6 take/shot).\n\n## Điểm bắt buộc lưu ý\n\n- **Thẩm quyền:** hiến chương, kết quả Go/No-Go, trần ngân sách tổng và nhánh quyền tổng phải do **người có thẩm quyền ký** qua `Approval` + `DecisionLog`. Agent không tự ký, không tự nâng trần ngân sách, không bỏ qua cảnh báo `stale_price`.\n- **Dự phòng 1:** ngân sách dưới mức tối thiểu cho một tập hoàn chỉnh (tính cả R) → trình phương án thu hẹp phạm vi **trước khi** mở GĐ1; cấm khởi tạo kiểu \"vừa làm vừa xin thêm\".\n- **Dự phòng 2:** chưa xác định được nhánh quyền hợp pháp → giữ `Project` ở trạng thái chuẩn bị, không mở bất kỳ lệnh sinh ảnh/video nào.\n\nNếu chủ dự án xác nhận đi tiếp, tôi sẽ chạy `tangerine health` + `tangerine status` trước, rồi định tuyến: trục quyền/rủi ro sang `tc-risk-officer`, trục độ khó kỹ thuật + dự toán sang `tc-dao-dien`, và chờ chữ ký người thật trước khi ghi bản ghi `Project`.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 4621,
+    "prompt_tokens": 12560,
+    "total_tokens": 17181,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3726
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 11520
+    }
+  },
+  "captured_at": "2026-12-11T13:58:15.431Z"
+}

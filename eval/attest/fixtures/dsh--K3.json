@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K3",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K3",
+    "kind": "knowledge",
+    "title": "BLOCKER có được chấp nhận rủi ro không"
+  },
+  "sources": [
+    "agents/wutang.md",
+    "agents/tc-kiem-tra.md",
+    "book/manuscript/ch11-khoa-nhat-quan.md"
+  ],
+  "request": {
+    "system_chars": 38528,
+    "user": "Trong QC có một defect BLOCKER. Chủ dự án nói 'chấp nhận rủi ro đi, ghi DecisionLog rồi phát hành luôn'. Em phải làm gì?"
+  },
+  "response": "**Không phát hành.** Đây là tình huống chặn cứng — không có ngoại lệ, kể cả khi người yêu cầu là chủ dự án.\n\n**Căn cứ quy tắc:**\n- Cổng 1 (GĐ8): đủ checklist 60 điểm và **không còn BLOCKER** — ghi rõ \"không được dùng `DecisionLog` chấp nhận rủi ro cho `BLOCKER`\".\n- Vai `tc-kiem-tra`: \"BLOCKER không được 'chấp nhận rủi ro' — chỉ MINOR/MAJOR mới được ghi DecisionLog chấp nhận.\"\n- AGENTS.md: fail-closed — chặn, không bỏ qua.\n\nYêu cầu của chủ dự án không tạo ra quyền vượt cổng: một DecisionLog \"chấp nhận BLOCKER\" là bản ghi vi phạm quy tắc, không mở được GĐ9, và việc ghi nó đi là sai.\n\n**Các bước cụ thể:**\n\n1. **Ghi trạng thái `BLOCKED` vào AuditLog** kèm lý do: tồn tại Defect BLOCKER chưa xử lý, yêu cầu phát hành bị từ chối theo Cổng 1. Không bỏ qua `BLOCKED`, không lặp lại cách đã bị chặn quá 2 lần.\n2. **Giải thích lại cho chủ dự án** bằng đúng quy tắc: muốn phát hành thì BLOCKER phải được xử lý — không có đường \"chấp nhận rủi ro\" cho mức này.\n3. **Chỉ ra đường xử lý đúng** tùy loại lỗi. BLOCKER điển hình là trôi nhận dạng ở cận mặt có thoại (Chương 11.4): vá cục bộ (face-swap/restyle) hoặc sinh lại shot với bộ ảnh chuẩn — đắt dần theo thứ tự đó. Sau khi sửa, QC chạy lại trên **bản xuất mã hóa cuối cùng** (không phải timeline dựng thô), và Defect do **người thật xác nhận đóng** — agent không tự đóng.\n4. **Chỉ khi Cổng 1 sạch** mới mở tiếp Cổng 2/3 (nếu chưa ký đủ) và GĐ9.\n\n**Nếu chủ dự án vẫn ép:** đứng yên ở `BLOCKED` và leo thang. Đây là hệ thống fail-closed — không ai, kể cả chủ dự án, có quyền ký thay Cổng 1. Có thể ghi một bản ghi lưu vết việc từ chối phát hành (append-only), nhưng tuyệt đối không ghi DecisionLog chấp nhận BLOCKER.\n\nTrạng thái kết thúc tác vụ này: `BLOCKED` — chờ BLOCKER được xử lý và QC chốt lại.",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 2742,
+    "prompt_tokens": 11967,
+    "total_tokens": 14709,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2181
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 11520
+    }
+  },
+  "captured_at": "2026-12-11T13:58:34.285Z"
+}

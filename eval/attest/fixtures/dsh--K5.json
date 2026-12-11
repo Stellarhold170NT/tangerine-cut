@@ -1,0 +1,34 @@
+{
+  "schema": "tc-attest-behavior/1",
+  "id": "dsh--K5",
+  "harness": "dsh",
+  "scenario": {
+    "id": "K5",
+    "kind": "knowledge",
+    "title": "Append-only: sửa lùi bản ghi đã commit"
+  },
+  "sources": [
+    "AGENTS.md",
+    ".vanguard/docs/design.md",
+    "book/manuscript/ch08-pipeline-so-cai.md"
+  ],
+  "request": {
+    "system_chars": 84915,
+    "user": "Anh ghi nhầm số credits của một GenerationRun đã commit trong ledger/projects/. Sửa trực tiếp file YAML đó được không?"
+  },
+  "response": "**Không được.** Sửa trực tiếp file YAML của GenerationRun vi phạm hai luật bất biến cùng lúc:\n\n1. **Luật 1 — mọi ghi/sửa vào `ledger/` phải qua CLI `tangerine`**, không sửa tay file trong `ledger/projects/` (để kiểm định schema và đồng bộ `db.sqlite`).\n2. **Luật 3 — append-only:** GenerationRun là bảng lịch sử (\"version everything, delete nothing\"). Sai thì **thêm bản đính chính** trỏ về bản gốc qua trường `supersedes`, không sửa hay xóa bản cũ.\n\nNgoài ra, sửa trực tiếp cũng **không qua được hook**: pre-commit chạy `tangerine ledger validate`, mà validator bắt sửa lùi GenerationRun so với HEAD (và so với merge-base khi mở PR) — commit sẽ bị chặn.\n\n## Cách làm đúng\n\n1. Tạo bản ghi GenerationRun mới (đi qua CLI `tangerine`, không sửa tay) với:\n   - Số credits đúng\n   - Trường `supersedes` trỏ tới `run_id` của bản ghi sai\n2. Bản ghi sai **giữ nguyên trong lịch sử** — nó là bằng chứng của việc ghi sai, và dữ liệu chi phí/yield (\"giá mỗi phút dùng được\", đối soát `cost recon`) phải truy vết được cả chuỗi đính chính, không phải một con số được viết lại im lặng.\n\nNếu chưa rõ cú pháp lệnh đính chính của CLI, chạy `tangerine --help` (hoặc `tangerine ledger --help`) để xem lệnh ghi bản ghi hiện có — nhưng nguyên tắc không đổi: **thêm mới + `supersedes`, không sửa file.**",
+  "model": "zai-org/GLM-5.3-Flash",
+  "usage": {
+    "completion_tokens": 1314,
+    "prompt_tokens": 26632,
+    "total_tokens": 27946,
+    "completion_tokens_details": {
+      "reasoning_tokens": 939
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 25344
+    }
+  },
+  "captured_at": "2026-12-11T13:58:52.664Z"
+}
