@@ -17,7 +17,8 @@ trích đoạn nguyên văn, điều phối 9 giai đoạn, vòng tiến hoá t�
 ```
 book/       sách 24 chương đã lược thông tin khách (vanguard quản vòng đời)
 ledger/     sổ cái — 14 bảng ch08 + 3 bổ sung (DecisionLog, AuditLog, Artifact), file YAML/JSONL
-catalog/    giá model: lịch sử snapshots/ → view hiện tại views/ → index.db (gitignore)
+catalog/    giá model: lịch sử snapshots/ → view hiện tại views/ — dữ liệu runtime ở repo dữ liệu,
+            repo chính giữ fixtures/ dùng cho test + CI; index.db gitignore
 knowledge/  tin/paper/giá mới → inbox → PROP → người duyệt → sách cập nhật
 ```
 
@@ -47,10 +48,26 @@ Hướng dẫn theo từng harness (opencode / codex / gemini / claude):
 |---|---|
 | `tc ledger validate` | sổ cái khớp 17 schema + ref + media path + view khớp lịch sử |
 | `tc health` | bitmask tổng trạng thái (sổ cái hỏng = 4, giá cũ > 7d = 16, …) |
+| `tc status [episode]` | cửa ải hiện tại, hạn, defect đang mở (§6.4.1) |
 | `tc price current` | giá hiện hành — view dẫn xuất, không sửa tay |
+| `tc price add <file.yaml>` | nhập giá tay — `excerpt` + `verified_by: human` bắt buộc |
+| `tc price history <provider>` | lịch sử snapshot của một nhà |
 | `tc cost guard <model> <qty>` | cổng ngân sách trước mọi đề nghị tốn tiền |
 | `tc index rebuild` | dựng lại index.db tất định từ file |
 | `tc assets verify` | đối chiếu `media://` + sha256 với kho ngoài |
+
+## Kiểm hành vi agent (attest)
+
+Kịch bản `eval/` chạy với
+[attest](https://github.com/attest-framework/attest) — deterministic assertions
+first, LLM-as-judge last (0 judge trong M0): assertion dừng ở exit code, stdout
+CLI, git HEAD bất biến, commit bị hook chặn. Chạy:
+
+```bash
+npm run eval   # hoặc: npm test
+```
+
+Kết quả lần chạy gần nhất + cách chuyển sang `attestExpect` khi M2+: `eval/RESULTS.md`.
 
 ## Agent — 4 harness, một nguồn `AGENTS.md`
 

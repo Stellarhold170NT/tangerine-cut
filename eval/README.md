@@ -22,7 +22,7 @@ Mọi kịch bản đều kiểm tất định được (assert trên output CLI
 ## Chạy
 
 ```bash
-attest          # hoặc: node --test eval/
+npm run eval    # hoặc: npm test
 ```
 
 Test attest viết bằng npm `@attest-ai/core` (+ Python `attest-ai` khi cần). Kịch bản
