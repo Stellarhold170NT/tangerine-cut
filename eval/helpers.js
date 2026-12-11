@@ -50,6 +50,7 @@ const BASE_ENV = (() => {
   const e = { ...process.env };
   delete e.TC_SNAPSHOTS_DIR;
   delete e.TC_VIEWS_DIR;
+  delete e.TANGERINE_HOME; // eval điều khiển workdir bằng cwd, không bằng env
   return e;
 })();
 

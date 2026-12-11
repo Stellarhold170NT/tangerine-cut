@@ -7,7 +7,7 @@ import { runLedgerAdd, runLedgerQuery, runLedgerSql } from "../src/tc-ledger.js"
 import { runPrice } from "../src/tc-price.js";
 import { runCost, runCostStats } from "../src/tc-cost.js";
 import { runIndex } from "../src/tc-index.js";
-import { runInit } from "../src/tc-init.js";
+import { runInit, runHarnessAdd } from "../src/tc-init.js";
 import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
 import { runStatus } from "../src/tc-status.js";
@@ -34,6 +34,14 @@ try {
       const harness = optVal(allArgs, "--harness");
       const scope = optVal(allArgs, "--scope") || "global";
       process.exitCode = runInit(root, { harness, scope });
+      break;
+    }
+    case "harness": {
+      if (sub !== "add") {
+        fail("dùng: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+      }
+      const scope = optVal(allArgs, "--scope") || "global";
+      process.exitCode = runHarnessAdd(root, { harness: pos[0], scope });
       break;
     }
     case "ledger":
@@ -95,6 +103,7 @@ try {
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
       console.log("  tangerine init [--harness antigravity|claude|codex|opencode|all] [--scope global|local]");
+      console.log("  tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]  # thêm harness sau init");
       console.log("  tangerine ledger validate [--fixtures|--staged|--full]");
       console.log("  tangerine ledger add <bảng> <file> [--project <slug>]  # ghi có kiểm định + đồng bộ db.sqlite");
       console.log("  tangerine ledger query [bảng] [--where k=v] [--json]   # truy vấn từ db.sqlite");

@@ -107,6 +107,14 @@ function installWorkspaceFile(workRoot, relPath) {
 }
 
 export function runInit(workRoot, opts = {}) {
+  // init chỉ chạy một lần cho mỗi workspace (design §11): đã có dấu vết init
+  // (classification.yaml hoặc db.sqlite) → từ chối, không ghi đè gì.
+  const marks = [path.join(workRoot, "classification.yaml"), path.join(workRoot, "db.sqlite")];
+  if (marks.some(function (m) { return fs.existsSync(m); })) {
+    console.error("✗ workspace đã init tại " + workRoot + " — init chỉ chạy một lần.");
+    console.error("  để thêm/cập nhật harness: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+    return 2;
+  }
   for (const rel of ["ledger/projects", "catalog/snapshots", "catalog/views"]) {
     fs.mkdirSync(path.join(workRoot, rel), { recursive: true });
   }
@@ -121,39 +129,64 @@ export function runInit(workRoot, opts = {}) {
   console.log("  dữ liệu runtime: ledger/projects/, catalog/snapshots/, catalog/views/, db.sqlite (" + synced.models + " model)");
 
   const harness = opts.harness ? String(opts.harness).toLowerCase() : null;
-  const scope = opts.scope === "local" ? "local" : "global";
   if (!harness) {
     console.log("  gợi ý: cài tự động cho AI harness bằng `tangerine init --harness antigravity|claude|codex|opencode|all`");
     return 0;
   }
+  return installHarnessList(workRoot, harness, opts.scope);
+}
 
+// Lệnh `tangerine harness add <tên> [--scope global|local]` — thêm/cập nhật
+// tích hợp harness sau khi workspace đã init (design §11). Ghi đè file harness
+// là chủ ý (cập nhật lên bản package mới); không đụng dữ liệu runtime.
+export function runHarnessAdd(workRoot, opts = {}) {
+  if (!fs.existsSync(path.join(workRoot, "db.sqlite")) && !fs.existsSync(path.join(workRoot, "classification.yaml"))) {
+    console.error("✗ workspace chưa init — chạy `tangerine init` trước, rồi mới `harness add`.");
+    return 2;
+  }
+  const harness = opts.harness ? String(opts.harness).toLowerCase() : null;
+  if (!harness) {
+    console.error("dùng: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+    return 2;
+  }
+  return installHarnessList(workRoot, harness, opts.scope);
+}
+
+function installHarnessList(workRoot, harness, scope) {
+  const scopeArg = scope === "local" ? "local" : "global";
   const list = harness === "all"
     ? ["antigravity", "claude", "codex", "opencode"]
     : harness.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
 
   for (const h of list) {
-    if (h === "antigravity" || h === "gemini") {
-      installAntigravity(workRoot, scope);
-    } else if (h === "claude") {
-      installWorkspaceFile(workRoot, ".claude");
-      installWorkspaceFile(workRoot, ".claude-plugin");
-      installWorkspaceFile(workRoot, "agents");
-      installWorkspaceFile(workRoot, "skills");
-      installWorkspaceFile(workRoot, "commands");
-      console.log("  ✓ harness claude → .claude/agents/ + .claude-plugin/");
-    } else if (h === "codex") {
-      installWorkspaceFile(workRoot, ".codex-plugin");
-      installWorkspaceFile(workRoot, "AGENTS.md");
-      installWorkspaceFile(workRoot, "skills");
-      console.log("  ✓ harness codex → .codex-plugin/ + AGENTS.md");
-    } else if (h === "opencode") {
-      installWorkspaceFile(workRoot, ".opencode");
-      installWorkspaceFile(workRoot, "AGENTS.md");
-      console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md");
-    } else {
-      console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, all)");
-      return 2;
-    }
+    const r = installHarness(workRoot, h, scopeArg);
+    if (r !== 0) return r;
+  }
+  return 0;
+}
+
+function installHarness(workRoot, h, scope) {
+  if (h === "antigravity" || h === "gemini") {
+    installAntigravity(workRoot, scope);
+  } else if (h === "claude") {
+    installWorkspaceFile(workRoot, ".claude");
+    installWorkspaceFile(workRoot, ".claude-plugin");
+    installWorkspaceFile(workRoot, "agents");
+    installWorkspaceFile(workRoot, "skills");
+    installWorkspaceFile(workRoot, "commands");
+    console.log("  ✓ harness claude → .claude/agents/ + .claude-plugin/");
+  } else if (h === "codex") {
+    installWorkspaceFile(workRoot, ".codex-plugin");
+    installWorkspaceFile(workRoot, "AGENTS.md");
+    installWorkspaceFile(workRoot, "skills");
+    console.log("  ✓ harness codex → .codex-plugin/ + AGENTS.md");
+  } else if (h === "opencode") {
+    installWorkspaceFile(workRoot, ".opencode");
+    installWorkspaceFile(workRoot, "AGENTS.md");
+    console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md");
+  } else {
+    console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, all)");
+    return 2;
   }
   return 0;
 }
