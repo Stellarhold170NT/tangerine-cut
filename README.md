@@ -6,7 +6,7 @@
 [![npm](https://img.shields.io/npm/v/tangerine-cut)](https://www.npmjs.com/package/tangerine-cut)
 [![node](https://img.shields.io/node/v/tangerine-cut)](package.json)
 
-Hệ thống quản lý sản xuất phim AI gồm cẩm nang quy trình 9 giai đoạn, sổ cái dự án, danh mục giá model và công cụ dòng lệnh `tc`.
+Hệ thống quản lý sản xuất phim AI gồm cẩm nang quy trình 9 giai đoạn, sổ cái dự án, danh mục giá model và công cụ dòng lệnh `tangerine`.
 
 ## Cấu trúc dự án
 
@@ -36,19 +36,19 @@ npm install -g tangerine-cut
 
 Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình hook và các công cụ AI đi kèm.
 
-## Sử dụng CLI `tc`
+## Sử dụng CLI `tangerine`
 
 | Lệnh | Mô tả |
 |---|---|
-| `tc health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
-| `tc status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
-| `tc ledger validate` | Kiểm tra toàn bộ sổ cái theo schema và đối chiếu tham chiếu |
-| `tc price current` | Xem bảng giá model hiện hành |
-| `tc price history <provider>` | Xem lịch sử thay đổi giá của một nhà cung cấp |
-| `tc price add <file.yaml>` | Nhập bản ghi giá thủ công kèm trích đoạn nguồn xác nhận |
-| `tc cost guard <model> <qty>` | Kiểm tra hạn mức ngân sách và độ mới của giá trước khi tạo sinh |
-| `tc index rebuild` | Dựng lại chỉ mục `index.db` từ các file gốc |
-| `tc assets verify` | Đối chiếu đường dẫn `media://` và mã SHA-256 với kho lưu trữ ngoài |
+| `tangerine health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
+| `tangerine status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
+| `tangerine ledger validate` | Kiểm tra toàn bộ sổ cái theo schema và đối chiếu tham chiếu |
+| `tangerine price current` | Xem bảng giá model hiện hành |
+| `tangerine price history <provider>` | Xem lịch sử thay đổi giá của một nhà cung cấp |
+| `tangerine price add <file.yaml>` | Nhập bản ghi giá thủ công kèm trích đoạn nguồn xác nhận |
+| `tangerine cost guard <model> <qty>` | Kiểm tra hạn mức ngân sách và độ mới của giá trước khi tạo sinh |
+| `tangerine index rebuild` | Dựng lại chỉ mục `index.db` từ các file gốc |
+| `tangerine assets verify` | Đối chiếu đường dẫn `media://` và mã SHA-256 với kho lưu trữ ngoài |
 
 Chạy bộ kiểm thử mặc định của dự án:
 
