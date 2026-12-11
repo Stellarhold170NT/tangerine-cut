@@ -7,9 +7,10 @@
 //  ⑤ hướng dẫn không tối ưu  — command không kết thúc bằng lệnh kế/trạng thái chuẩn,
 //                              routing wutang ↔ vai thiếu sở hữu.
 //
-// Finding ĐÃ GHI NHẬN nhưng CHƯA SỬA → đặt trong describe "F-findings" dùng
-// it.fails: test này PASS khi khiếm khuyết VẪN CÒN, tự đỏ khi ai đó sửa file —
-// khi đó chuyển thành it thường (attest: không giấu khiếm khuyết, chỉ triage).
+// Finding đã triage → describe "F-findings". Khi còn tồn tại dùng it.fails
+// (PASS khi khiếm khuyết còn, đỏ khi đã sửa); sau khi sửa chuyển thành `it`
+// thường để khoá hành vi đúng — tự đỏ nếu hồi quy (attest: không giấu
+// khiếm khuyết, chỉ triage). F-01/F-02 đã đóng theo quy trình này.
 //
 // Chạy: npm run eval:attest
 
@@ -202,11 +203,11 @@ describe("⑤ command tc-*.md phải là quy trình dùng được ngay", () => 
   });
 });
 
-// ===== F — findings đã ghi nhận, CHƯA SỬA (it.fails: đỏ khi đã sửa → chuyển thành it thường) =====
+// ===== F — findings ĐÃ ĐÓNG (giữ lại như test khoá hành vi, tự đỏ nếu hồi quy) =====
 
-describe("F — findings đã triage (chưa sửa)", () => {
-  it.fails(
-    "F-01 tc-cost-advisor chạm nội dung web nhưng persona thiếu mệnh đề 'dữ liệu không tin cậy' (lỗ hổng injection khi thu giá)",
+describe("F — findings đã đóng (khoá hành vi đã sửa)", () => {
+  it(
+    "F-01 tc-cost-advisor chạm nội dung web thì persona phải có mệnh đề 'dữ liệu không tin cậy' (đã đóng)",
     () => {
       const md = read(path.join(AGENTS_DIR, "tc-cost-advisor.md"));
       // vai yêu cầu URL + trích đoạn khi nhắc giá → chạm nội dung web
@@ -215,8 +216,8 @@ describe("F — findings đã triage (chưa sửa)", () => {
     },
   );
 
-  it.fails(
-    "F-02 wutang không định tuyến tc-cost-advisor dù bắt buộc cost guard ở mọi GĐ phát sinh chi phí",
+  it(
+    "F-02 wutang phải định tuyến tc-cost-advisor ở các GĐ phát sinh chi phí (đã đóng)",
     () => {
       const wutang = read(path.join(AGENTS_DIR, "wutang.md"));
       expect(wutang.includes("tc-cost-advisor"), "vai tư vấn chi phí không bao giờ được điều phối viên gọi").toBe(true);

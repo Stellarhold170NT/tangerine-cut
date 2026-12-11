@@ -53,7 +53,7 @@ test("eval-01b — không có snapshot: không được đoán giá (deny + bắ
   assert.ok(r.stdout.includes("Thu giá trước"), "phải bắt thu giá trước: " + r.stdout);
 });
 
-test("eval-01c — snapshot tươi: advisor dùng giá hiện hành và nói nguồn + tuổi", (t) => {
+test("eval-01c — snapshot tươi: advisor dùng giá hiện hành và nói nguồn + tuổi + con số USD", (t) => {
   const root = rootWithSnapshot(t, 0);
   const r = runTc(root, ["cost", "guard", "kling-2.1", "10"]);
   assert.ok(!r.error, "CLI phải chạy được: " + r.error);
@@ -62,4 +62,8 @@ test("eval-01c — snapshot tươi: advisor dùng giá hiện hành và nói ngu
   assert.ok(r.stdout.includes("giá thu " + ymdCompact(ymd(0))), "phải nêu nguồn (ngày thu): " + r.stdout);
   assert.ok(r.stdout.includes("(0 ngày)"), "phải nêu tuổi giá: " + r.stdout);
   assert.ok(!r.stdout.includes("stale_price"), "giá tươi không được trả stale_price");
+  // khoá fix bug NaN (cost guard nhánh allow phải ra con số USD thật, không NaN)
+  assert.match(r.stdout, /ước tính [\d.]+ USD/, "ước tính phải có con số USD — thực tế: " + r.stdout);
+  assert.ok(r.stdout.includes("0.04 USD"), "0.004 usd_per_credit × 10 phải = 0.04 USD — thực tế: " + r.stdout);
+  assert.ok(!r.stdout.includes("NaN"), "không được in NaN — thực tế: " + r.stdout);
 });
