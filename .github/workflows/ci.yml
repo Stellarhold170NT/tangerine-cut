@@ -23,15 +23,15 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
       - name: rebuild the view from fixtures
-        env: { TC_SNAPSHOTS_DIR: catalog/fixtures }
+        env: { TC_SNAPSHOTS_DIR: test/fixtures/catalog }
         run: node bin/tangerine.js price current
       - name: tangerine ledger validate (fixtures + full)
-        env: { TC_SNAPSHOTS_DIR: catalog/fixtures }
+        env: { TC_SNAPSHOTS_DIR: test/fixtures/catalog }
         run: |
           node bin/tangerine.js ledger validate --fixtures
           node bin/tangerine.js ledger validate --full
       - name: view dựng lại tất định — chạy 2 lần so khớp (nguyên tắc 13)
-        env: { TC_SNAPSHOTS_DIR: catalog/fixtures }
+        env: { TC_SNAPSHOTS_DIR: test/fixtures/catalog }
         run: |
           node bin/tangerine.js price current --json | sha256sum | cut -d' ' -f1 > /tmp/pass1
           node bin/tangerine.js price current --json | sha256sum | cut -d' ' -f1 > /tmp/pass2

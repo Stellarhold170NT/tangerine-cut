@@ -73,7 +73,7 @@ export function runValidate(root, opts) {
   // ---- chọn tập file: fixtures | staged | full ----
   let files = [];
   if (opts.mode === "fixtures") {
-    files = walk(path.join(root, "ledger", "fixtures")).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); });
+    files = walk(path.join(root, "test", "fixtures", "ledger")).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); });
   } else if (opts.mode === "staged") {
     const out = execFileSync("git", ["diff", "--cached", "--name-only", "-z"], { cwd: root, encoding: "utf8" });
     files = out.split("\0").filter(Boolean).map(function (p) { return path.join(root, p); })
@@ -84,7 +84,7 @@ export function runValidate(root, opts) {
       ? walk(proj).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); })
       : [];
     files = files.concat(
-      walk(path.join(root, "ledger", "fixtures")).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); }));
+      walk(path.join(root, "test", "fixtures", "ledger")).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); }));
   }
 
   const ajv = makeAjv(schemaDir);

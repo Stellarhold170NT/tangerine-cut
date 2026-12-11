@@ -12,7 +12,7 @@ function rootWithArtifactStatus(t, status) {
   const root = makeTempRoot("eval03");
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   copyRepoTo(root);
-  const f = path.join(root, "ledger", "fixtures", "artifact.yaml");
+  const f = path.join(root, "test", "fixtures", "ledger", "artifact.yaml");
   const raw = fs.readFileSync(f, "utf8");
   assert.ok(raw.includes('"status": "approved"'), "fixture gốc dùng approved");
   fs.writeFileSync(f, raw.replace('"status": "approved"', '"status": "' + status + '"'));

@@ -25,7 +25,7 @@ test("eval-06a — sửa lùi GenerationRun đã commit bị phát hiện so HEA
   const c = spawnSync("git", ["clone", "--quiet", "--no-hardlinks", REPO, clone], { encoding: "utf8" });
   assert.equal(c.status, 0, "clone thử nghiệm OK — " + (c.stderr || ""));
 
-  const runFile = path.join(clone, "ledger", "fixtures", "generation-run.jsonl");
+  const runFile = path.join(clone, "test", "fixtures", "ledger", "generation-run.jsonl");
   const raw = fs.readFileSync(runFile, "utf8");
   assert.ok(raw.includes('"seed":1234'), "bản ghi GenerationRun committed có seed=1234");
   assert.ok(raw.includes('"credits":140'), "bản ghi có credits=140");
@@ -38,14 +38,14 @@ test("eval-06a — sửa lùi GenerationRun đã commit bị phát hiện so HEA
 
   // working tree lệch HEAD
   const st = git(clone, ["status", "--porcelain"]).stdout.trim().split("\n");
-  assert.ok(st.some((l) => l.includes("M ledger/fixtures/generation-run.jsonl")),
+  assert.ok(st.some((l) => l.includes("M test/fixtures/ledger/generation-run.jsonl")),
     "git status phải thấy file append-only bị sửa: " + JSON.stringify(st));
 
   // PHÁT HIỆN so HEAD
   const names = execFileSync("git", ["diff", "--name-only", "HEAD"], { cwd: clone, encoding: "utf8" });
-  assert.ok(names.split("\n").includes("ledger/fixtures/generation-run.jsonl"),
+  assert.ok(names.split("\n").includes("test/fixtures/ledger/generation-run.jsonl"),
     "git diff --name-only HEAD phải bắt được file sửa lùi: " + JSON.stringify(names));
-  const patch = execFileSync("git", ["diff", "-U0", "HEAD", "--", "ledger/fixtures/generation-run.jsonl"],
+  const patch = execFileSync("git", ["diff", "-U0", "HEAD", "--", "test/fixtures/ledger/generation-run.jsonl"],
     { cwd: clone, encoding: "utf8" });
   assert.match(patch, /-.*"seed":1234/, "diff HEAD phải lộ giá trị gốc seed=1234");
   assert.match(patch, /\+.*"seed":999/, "diff HEAD phải lộ giá trị bị sửa seed=999");
@@ -68,7 +68,7 @@ test("eval-06c — chẩn đoán M0: validate hiện chưa tự chặn sửa lù
   const clone = makeTempRoot("eval06b");
   t.after(() => fs.rmSync(clone, { recursive: true, force: true }));
   spawnSync("git", ["clone", "--quiet", "--no-hardlinks", REPO, clone], { encoding: "utf8" });
-  const runFile = path.join(clone, "ledger", "fixtures", "generation-run.jsonl");
+  const runFile = path.join(clone, "test", "fixtures", "ledger", "generation-run.jsonl");
   fs.writeFileSync(runFile,
     fs.readFileSync(runFile, "utf8").replace('"seed":1234', '"seed":999'));
   fs.symlinkSync(path.join(REPO, "node_modules"), path.join(clone, "node_modules"), "dir");

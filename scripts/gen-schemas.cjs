@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SCHEMA_DIR = path.join(ROOT, "ledger", "schema");
-const FIXTURE_DIR = path.join(ROOT, "ledger", "fixtures");
+const FIXTURE_DIR = path.join(ROOT, "test", "fixtures", "ledger");
 fs.mkdirSync(SCHEMA_DIR, { recursive: true });
 fs.mkdirSync(FIXTURE_DIR, { recursive: true });
 

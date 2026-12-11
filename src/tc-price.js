@@ -22,7 +22,7 @@ function addSnapshot(root, file) {
   const raw = fs.readFileSync(file, "utf8");
   const doc = YAML.parse(raw.replace(/^#[^\n]*\n/gm, ""));
   if (!doc || !doc.provider || !doc.captured || !Array.isArray(doc.models)) {
-    console.error("✗ file thiếu provider/captured/models — xem catalog/fixtures mẫu");
+    console.error("✗ file thiếu provider/captured/models — xem test/fixtures/catalog mẫu");
     return 2;
   }
   for (const m of doc.models) {
