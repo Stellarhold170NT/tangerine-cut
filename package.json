@@ -20,6 +20,10 @@
     "skills/",
     "agents/",
     "commands/",
+    ".claude/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".opencode/",
     "AGENTS.md",
     "README.md"
   ],

@@ -2,46 +2,40 @@
 // tangerine — CLI sổ cái tangerine-cut. Cài: npm install -g tangerine-cut
 // Lệnh: ledger validate | health | price current|history|add | cost guard|variance
 //       status | index rebuild | assets verify
-import fs from "node:fs";
-import path from "node:path";
 import { runValidate } from "../src/tc-validate.js";
 import { runLedgerAdd, runLedgerQuery, runLedgerSql } from "../src/tc-ledger.js";
 import { runPrice } from "../src/tc-price.js";
 import { runCost, runCostStats } from "../src/tc-cost.js";
-import { runIndex, syncMirror } from "../src/tc-index.js";
+import { runIndex } from "../src/tc-index.js";
+import { runInit } from "../src/tc-init.js";
 import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
 import { runStatus } from "../src/tc-status.js";
-import { fail, PKG_ROOT, resolveWorkRoot } from "../src/util.js";
+import { fail, resolveWorkRoot } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
+const allArgs = [sub, ...rest].filter(Boolean);
 const args = rest.filter(function (a) { return a.startsWith("--"); });
 const pos = rest.filter(function (a) { return !a.startsWith("--"); });
-const has = function (name) { return args.includes(name); };
+const has = function (name) { return args.includes("--" + name) || args.includes(name); };
+function optVal(list, flag) {
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === flag && i + 1 < list.length) return list[i + 1];
+    if (list[i].startsWith(flag + "=")) return list[i].slice(flag.length + 1);
+  }
+  return null;
+}
 
 const root = resolveWorkRoot();
 
-function runInit(workRoot) {
-  for (const rel of ["ledger/projects", "catalog/snapshots", "catalog/views"]) {
-    fs.mkdirSync(path.join(workRoot, rel), { recursive: true });
-  }
-  const cls = path.join(workRoot, "classification.yaml");
-  if (!fs.existsSync(cls)) {
-    fs.writeFileSync(cls, "# classification.yaml — denylist cục bộ (gitignore, không commit)\nclient_patterns:\n  - \"<ten-don-vi-khach-1>\"\nclient_domains:\n  - \"<mien-khach.vn>\"\n");
-  }
-  const synced = syncMirror(workRoot, { quiet: true });
-  const mode = path.resolve(workRoot) === PKG_ROOT ? "dev-in-repo" : "end-user";
-  console.log("✓ khởi tạo workspace tangerine (" + mode + ") tại " + workRoot);
-  console.log("  tài sản gói (schema/book/playbooks/legal): " + PKG_ROOT);
-  console.log("  dữ liệu runtime: ledger/projects/, catalog/snapshots/, catalog/views/, db.sqlite (" + synced.models + " model)");
-  return 0;
-}
-
 try {
   switch (cmd) {
-    case "init":
-      process.exitCode = runInit(root);
+    case "init": {
+      const harness = optVal(allArgs, "--harness");
+      const scope = optVal(allArgs, "--scope") || "global";
+      process.exitCode = runInit(root, { harness, scope });
       break;
+    }
     case "ledger":
       if (sub === "validate") {
         process.exitCode = runValidate(root, { mode: has("fixtures") ? "fixtures" : has("staged") ? "staged" : "full" });
@@ -100,7 +94,7 @@ try {
       break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
-      console.log("  tangerine init                                         # khởi tạo workspace làm phim (end-user hoặc dev)");
+      console.log("  tangerine init [--harness antigravity|claude|codex|opencode|all] [--scope global|local]");
       console.log("  tangerine ledger validate [--fixtures|--staged|--full]");
       console.log("  tangerine ledger add <bảng> <file> [--project <slug>]  # ghi có kiểm định + đồng bộ db.sqlite");
       console.log("  tangerine ledger query [bảng] [--where k=v] [--json]   # truy vấn từ db.sqlite");
