@@ -34,6 +34,8 @@
   "scripts": {
     "test": "node --test",
     "eval": "node --test \"eval/**/*.test.js\"",
+    "eval:attest": "vitest run --config eval/attest/vitest.config.mjs",
+    "eval:attest:capture": "node eval/attest/capture.mjs",
     "gen": "node scripts/gen-schemas.js",
     "validate": "node bin/tangerine.js ledger validate --fixtures"
   },
@@ -50,5 +52,10 @@
     "ledger",
     "cost-advisor",
     "vanguard-spec"
-  ]
+  ],
+  "devDependencies": {
+    "@attest-ai/core": "^1.1.1",
+    "@attest-ai/vitest": "^1.1.1",
+    "vitest": "^4.1.12"
+  }
 }
