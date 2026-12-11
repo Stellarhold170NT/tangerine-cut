@@ -1,7 +1,28 @@
-# Danh mục dịch vụ AI hiện hành trên Dreamina (dreamina-canvas)
+# Danh mục dịch vụ và bảng giá AI hiện hành trên Dreamina (`dreamina-canvas`)
 
-Trích xuất trực tiếp từ dreamina-canvas model list (v1.4.0, vùng global, ngày 2026-12-11).
-Mức tiêu tốn credit cụ thể theo từng tổ hợp (model × mode × resolution × quality × duration × count) được báo giá trước khi chạy bằng dreamina-canvas workflow quote (không trừ credit).
+Trích xuất danh mục model trực tiếp từ `dreamina-canvas model list` (v1.4.0, vùng `global`, ngày `2026-12-11`).
+Mức tiêu tốn credit chính xác cho từng tổ hợp `(model × mode × resolution × quality × duration × count)` theo tài khoản vùng của bạn lấy trực tiếp không trừ tiền qua `dreamina-canvas workflow quote`.
+
+## Bảng gói credit Dreamina (tham chiếu vùng US — kiểm tra ngày 2026-12-11)
+
+| Gói | Giá/tháng (USD) | Credit/tháng | Tỷ giá hiệu dụng (USD/credit) | Ghi chú |
+|---|---|---|---|---|
+| Free | $0 | ~120 credit/ngày (reset 24h) | — | Có watermark; khóa model cao cấp (như Seedance 2.5) |
+| Basic | ~$15 | 1.575 | ~$0,00952 | Bỏ watermark; mở khóa model trả phí |
+| Standard | ~$36 | 3.885 | ~$0,00927 | Mức chuẩn cho sản xuất cá nhân / đội nhỏ |
+| Advanced / Ultra | ~$79–$520 | 8.645–59.000 | ~$0,00881–$0,00914 | Hàng đợi ưu tiên, sản lượng lớn |
+
+## Mức tiêu tốn credit tham chiếu theo model (tính theo gói Standard ~$0,00927/credit)
+
+| Model | Cấu hình tham chiếu | Credit/lượt | Credit/đơn vị | Ước tính USD/lượt | Ước tính USD/đơn vị |
+|---|---|---|---|---|---|
+| `seedance_2.5` | 720p, 5 giây | ~185 credit | ~37 credit/giây | ~$1,71 | ~$0,343/giây |
+| `seedance_2.0` | 720p, 5 giây | ~85 credit | ~17 credit/giây | ~$0,79 | ~$0,158/giây |
+| `seedance_2.0_fast` | 720p, 5 giây | ~40 credit | ~8 credit/giây | ~$0,37 | ~$0,074/giây |
+| `seedance_2.0_mini` | 720p, 5 giây | ~25 credit | ~5 credit/giây | ~$0,23 | ~$0,046/giây |
+| `seedream_*` (ảnh) | 1K–2K / Pro | ~6–10+ credit | ~6–10+ credit/ảnh | ~$0,056–$0,093 | ~$0,056–$0,093/ảnh |
+
+> Lưu ý: Nâng từ 720p lên 1080p/4K hoặc tăng thời lượng lên 10–15 giây sẽ nhân hệ số credit tương ứng (thường gấp 2–3 lần). Giá thực tế theo vùng VN/App Store có thể khác giá web US — cập nhật vào `catalog/snapshots/` bằng `tangerine price add` kèm `excerpt` khi chốt gói tài khoản.
 
 ## Video (24 model)
 
