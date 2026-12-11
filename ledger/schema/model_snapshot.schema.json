@@ -27,6 +27,11 @@
           "type": "string",
           "enum": [
             "usd_per_credit",
+            "usd_per_token",
+            "tokens_per_sec",
+            "tokens_per_image",
+            "tokens_per_generation",
+            "credits_per_sec",
             "usd_per_sec",
             "usd_per_image",
             "usd_per_1k_chars",
@@ -73,11 +78,18 @@
           "with_audio": { "type": "boolean" },
           "billing_basis": {
             "type": "string",
-            "enum": ["per_second", "per_image", "per_1k_chars", "per_generation", "per_credit"]
+            "enum": ["per_second", "per_image", "per_1k_chars", "per_generation", "per_credit", "per_token"]
           },
+          "unit_currency": {
+            "type": "string",
+            "enum": ["token", "credit", "usd", "vnd"]
+          },
+          "tokens_per_unit": { "type": "number", "minimum": 0 },
           "credits_per_unit": { "type": "number", "minimum": 0 },
           "usd_per_unit": { "type": "number", "minimum": 0 },
+          "aspect_ratio": { "type": "string" },
           "duration_range_sec": { "type": "string" },
+          "sample_total_cost": { "type": "number", "minimum": 0 },
           "max_batch_count": { "type": "integer", "minimum": 1 }
         },
         "required": ["billing_basis"]

@@ -95,12 +95,14 @@ export function runPrice(root, sub, arg) {
     const ruleLines = [];
     for (const m of rebuilt.models) {
       for (const r of (Array.isArray(m.pricing_rules) ? m.pricing_rules : [])) {
+        const amt = typeof r.tokens_per_unit === "number" ? r.tokens_per_unit + " token"
+          : (typeof r.credits_per_unit === "number" ? r.credits_per_unit + " credit" : "-");
         ruleLines.push(
           "| " + (m.provider || "-") + " | " + m.model + " | " + (r.mode || "-")
           + " | " + (r.resolution || "-") + " | " + (r.quality || "-")
           + " | " + (r.with_audio ? "Có" : "Không")
           + " | " + (r.billing_basis || "-")
-          + " | " + (r.credits_per_unit ?? "-")
+          + " | " + amt
           + " | " + (r.usd_per_unit ?? "-")
           + " | " + (r.duration_range_sec || "-")
           + " | " + (r.max_batch_count ?? "-") + " |"
@@ -110,9 +112,9 @@ export function runPrice(root, sub, arg) {
     if (ruleLines.length) {
       lines.push(
         "",
-        "## Ma trận tính credit và USD theo cấu hình (`pricing_rules`)",
+        "## Ma trận tính token/credit và USD theo cấu hình (`pricing_rules`)",
         "",
-        "| Nhà cung cấp | Model | Chế độ | Độ phân giải | Chất lượng | Âm thanh | Cách tính | Credit/đơn vị | USD/đơn vị | Thời lượng (s) | Lô tối đa |",
+        "| Nhà cung cấp | Model | Chế độ | Độ phân giải | Chất lượng | Âm thanh | Cách tính | Token/Credit mỗi đơn vị | USD/đơn vị | Thời lượng (s) | Lô tối đa |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
         ...ruleLines
       );

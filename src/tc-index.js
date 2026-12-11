@@ -66,7 +66,8 @@ export function syncMirror(root, opts = {}) {
       quality TEXT,
       with_audio INTEGER,
       billing_basis TEXT,
-      credits_per_unit REAL,
+      unit_currency TEXT,
+      units_per_item REAL,
       usd_per_unit REAL,
       duration_range_sec TEXT,
       max_batch_count INTEGER
@@ -120,7 +121,7 @@ export function syncMirror(root, opts = {}) {
 
   // 3. Full time-series price snapshots + multi-param pricing_rules
   const insPrice = db.prepare("INSERT INTO price_snapshots VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-  const insRule = db.prepare("INSERT INTO price_rules VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  const insRule = db.prepare("INSERT INTO price_rules VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
   const snaps = collectAllSnapshots(root);
   let ruleCount = 0;
   for (const s of snaps) {
@@ -142,6 +143,9 @@ export function syncMirror(root, opts = {}) {
       s.source_path || ""
     );
     for (const r of (Array.isArray(s.pricing_rules) ? s.pricing_rules : [])) {
+      const units = typeof r.tokens_per_unit === "number" ? r.tokens_per_unit
+        : (typeof r.credits_per_unit === "number" ? r.credits_per_unit : null);
+      const curr = r.unit_currency || (typeof r.tokens_per_unit === "number" ? "token" : (typeof r.credits_per_unit === "number" ? "credit" : "usd"));
       insRule.run(
         s.captured_dir,
         s.provider || "",
@@ -151,7 +155,8 @@ export function syncMirror(root, opts = {}) {
         r.quality || "",
         r.with_audio ? 1 : 0,
         r.billing_basis || "",
-        typeof r.credits_per_unit === "number" ? r.credits_per_unit : null,
+        curr,
+        units,
         typeof r.usd_per_unit === "number" ? r.usd_per_unit : null,
         r.duration_range_sec || "",
         typeof r.max_batch_count === "number" ? r.max_batch_count : null
