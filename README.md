@@ -65,7 +65,7 @@ Chạy `tangerine init --harness <tên>` để cài tự động cho công cụ 
 - **Codex:** Nạp `.codex-plugin/` và `AGENTS.md`.
 - **OpenCode:** Nạp `.opencode/opencode.json` + `AGENTS.md`; `wutang` hiện trong Select agent, các vai `tc-*` là subagent (@mention), skill `tangerine-cut`, `viet-prompt` và các lệnh `/tc-*` nạp tự động.
 - **DeepSeek Harness (DSH):** `tangerine init --harness dsh` cài skill/lệnh vào `.dsh/skills/` (local) hoặc `$DSH_HOME/skills/` (global) kèm `AGENTS.md`; bundle Cordis `.dsh-plugin/` đăng ký toàn bộ skill + lệnh + vai vào registry `ctx.skills` của DSH (xem [.dsh-plugin/README.md](.dsh-plugin/README.md)).
-- **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả năm công cụ.
+- **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả năm công cụ. Mọi kênh đều cài kèm `playbooks/` (11 runbook) và `knowledge/` (watchlist + bộ khung vòng tiến hoá) vào workspace — không cài thì các tham chiếu `playbooks/pb-*.md`, `knowledge/*` trong vai agent thành tham chiếu treo.
 
 ## Tài liệu tham khảo
 

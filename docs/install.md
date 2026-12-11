@@ -50,7 +50,7 @@ Skill trùng tên giữa các lớp: DSH tự phân xử theo rank — project (
 
 ## claude
 
-- **Subagent:** `.claude/agents/` (`wutang.md` và `tc-*.md`) — Claude Code nạp đủ 11 agent; mỗi file trỏ về `agents/` (nguồn sự thật) để không trùng lặp luật.
+- **Subagent:** `.claude/agents/` (`wutang.md` và `tc-*.md`) — Claude Code nạp đủ 11 agent; mỗi file trỏ về `agents/` (nguồn sự thật) để không trùng lặp luật. `harness add` cài kèm `playbooks/` + `knowledge/` vào workspace để mọi tham chiếu playbook/knowledge trong vai agent đều có file thật.
 - **Plugin (M6):** `/plugin marketplace add Stellarhold170NT/tangerine-cut` →
   `/plugin install tangerine-cut`.
 - Không có CLAUDE.md ở root **theo chủ ý** — Claude Code đọc AGENTS.md không tự động;
