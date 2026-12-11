@@ -1,0 +1,8 @@
+# classification.sample.yaml — MẪU DENYLIST CỤC BỘ (sao chép thành classification.yaml)
+# classification.yaml là gitignore — KHÔNG BAO GIỜ commit.
+# pre-commit fail-closed: thiếu file này → chặn commit + in hướng dẫn tạo (§12).
+client_patterns:
+  - "<ten-don-vi-khach-1>"
+  - "<ten-du-an-khach-2>"
+client_domains:
+  - "<mien-khach.vn>"
