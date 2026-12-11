@@ -12,21 +12,27 @@ chưa có adapter thì không phát hành trên kênh đó).
 git clone https://github.com/Stellarhold170NT/tangerine-cut && cd tangerine-cut
 git config core.hooksPath .githooks     # bật hook fail-closed
 npm install -g .                        # cài CLI `tangerine`
-tangerine init                          # khởi tạo workspace và classification.yaml cục bộ (gitignore)
+tangerine init --harness antigravity    # chọn: antigravity | claude | codex | opencode | all
 tangerine ledger validate --fixtures && tangerine health
 ```
 
+Lệnh `tangerine init` khởi tạo thư mục dữ liệu cục bộ (`ledger/projects/`, `catalog/snapshots/`, `catalog/views/`, `db.sqlite`, `classification.yaml`) và tự động cài cấu hình cho harness đã chọn.
+
+## antigravity / gemini
+
+Chạy `tangerine init --harness antigravity` (mặc định `--scope global`):
+
+- Cài plugin `tangerine-cut` tại `~/.gemini/config/plugins/tangerine-cut/` gồm `plugin.json`, `rules/AGENTS.md` (gộp luật bất biến + vai `tc-orchestrator`), 10 subagent chuyên môn `agents/tc-*.md` và kỹ năng `skills/viet-prompt/`.
+- Truyền `--scope local` nếu chỉ muốn cài cục bộ vào `.agents/` của thư mục dự án hiện tại.
+- Với Gemini CLI ở thư mục gốc repo, `.gemini/settings.json` cũng đặt sẵn `"contextFileName": "AGENTS.md"`.
+
 ## opencode
 
-Đọc `AGENTS.md` tự động qua `.opencode/opencode.json`. Không cần cấu hình thêm.
+Chạy `tangerine init --harness opencode` để tạo `.opencode/opencode.json` và `AGENTS.md` (ở thư mục dự án mới) hoặc đọc trực tiếp khi mở repo.
 
 ## codex
 
-Đọc `AGENTS.md` và `.codex-plugin/plugin.json` tự động.
-
-## gemini
-
-`.gemini/settings.json` đã đặt `"contextFileName": "AGENTS.md"` — Gemini đọc cùng file đó.
+Chạy `tangerine init --harness codex` để nạp `.codex-plugin/plugin.json`, `AGENTS.md` và `skills/`.
 
 ## claude
 

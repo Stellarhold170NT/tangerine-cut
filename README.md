@@ -24,7 +24,7 @@ Yêu cầu Node.js phiên bản 20 trở lên.
 git clone https://github.com/Stellarhold170NT/tangerine-cut
 cd tangerine-cut
 npm install -g .
-tangerine init
+tangerine init --harness antigravity   # hoặc: claude | codex | opencode | all
 ```
 
 Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình hook và các công cụ AI đi kèm.
@@ -33,7 +33,7 @@ Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình h
 
 | Lệnh | Mô tả |
 |---|---|
-| `tangerine init` | Khởi tạo thư mục dữ liệu làm phim và `db.sqlite` |
+| `tangerine init [--harness <tên>]` | Khởi tạo dữ liệu làm phim, `db.sqlite` và tự động cài tích hợp cho AI harness |
 | `tangerine health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
 | `tangerine status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
 | `tangerine ledger add <bảng> <file>` | Ghi bản ghi có kiểm định schema và đồng bộ `db.sqlite` |
@@ -57,11 +57,13 @@ npm test
 
 ## Dùng với AI Agent
 
-Dự án dùng chung một file chỉ dẫn ở thư mục gốc là [`AGENTS.md`](AGENTS.md):
+Chạy `tangerine init --harness <tên>` để cài tự động cho công cụ bạn dùng (thêm `--scope local` nếu muốn cài cục bộ trong thư mục dự án thay vì plugin toàn cục):
 
-- **Codex và OpenCode:** Tự động đọc `AGENTS.md` khi mở dự án.
-- **Gemini:** Cấu hình sẵn qua `.gemini/settings.json` để đọc `AGENTS.md`.
-- **Claude Code:** Dùng bộ subagent khai báo trong `.claude/agents/`.
+- **Antigravity / Gemini:** Cài plugin `tangerine-cut` vào `~/.gemini/config/plugins/tangerine-cut/` (gồm `rules/AGENTS.md` tích hợp vai điều phối, 10 subagent chuyên môn và skill `viet-prompt`), hoặc `.agents/` khi truyền `--scope local`.
+- **Claude Code:** Nạp bộ subagent `.claude/agents/` và manifest `.claude-plugin/`.
+- **Codex:** Nạp `.codex-plugin/` và `AGENTS.md`.
+- **OpenCode:** Nạp `.opencode/opencode.json` và `AGENTS.md`.
+- **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả bốn công cụ.
 
 ## Tài liệu tham khảo
 
