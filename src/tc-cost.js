@@ -47,7 +47,7 @@ export function runCost(root, opts) {
   const m = prices.models.find(function (x) { return x.model === model; });
   if (!m) {
     console.log("deny — không có snapshot giá cho model " + model
-      + ". Thu giá trước (tangerine price refresh / price add), không đoán (§7.1)");
+      + ". Thu giá trước: `tangerine price add` (collector `tangerine price refresh` — M4, chưa có), không đoán (§7.1)");
     return 1;
   }
   const age = Math.floor((Date.now() - new Date(m.captured_dir.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3") + "T00:00:00Z").getTime()) / 86400000);
