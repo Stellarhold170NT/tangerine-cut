@@ -1,29 +1,36 @@
-# book/00-index.md — bản đồ chuẩn hoá (M1)
+---
+review_after: 60d
+---
 
-`book/manuscript/` được điền theo đúng quy trình §8.2 của
-`.vanguard/docs/design.md`: bản gốc ngoài git (`archive/`) → tách đơn vị có ID →
-phân loại `classification.yaml` (anh duyệt) → rút bài học ẩn danh → viết lại →
-quét denylist cục bộ → agent kiểm tra độc lập đọc chéo → anh duyệt + observe.
-Khung repo (M0) phải sẵn trước khi chuẩn hoá sách — hook và vanguard cần có
-trước khi commit sách.
+# book/00-index.md — bản đồ chuẩn hoá
 
-## Chương 24 chương (dự kiến)
+`book/manuscript/` điền theo quy trình §8.2 của `.vanguard/docs/design.md`:
+bản gốc ngoài git (`archive/`) → tách đơn vị có ID → phân loại `classification.yaml`
+(anh duyệt) → rút bài học ẩn danh → viết lại → quét denylist cục bộ → agent kiểm
+tra độc lập đọc chéo → anh duyệt + observe.
 
-| Chương | Chủ đề (từ mục lục bản gốc) | Skill xuất ra |
+## Chương đã chuẩn hoá trong repo
+
+| Chương | Nội dung | Neo |
 |---|---|---|
-| ch00 | Tổng quan sản xuất phim AI | — |
-| ch02 | Kịch bản | `skills/viet-kich-ban.md` |
-| ch03 | Tiến độ & khối lượng | `skills/quan-ly-tien-do.md` |
-| ch05 | Shot: nhân vật / ảnh / không lời thoại | `skills/thiet-ke-shot.md` |
-| ch07 | Quyền & pháp lý | `skills/kiem-tra-quyen.md` |
-| ch08 | Pipeline 9 GĐ + sổ cái 14 bảng | `skills/dieu-phoi-pipeline.md` |
-| ch12 | Prompt & giá trị xấu | `skills/viet-prompt.md` |
-| ch14 | Continuity | `skills/kiem-tra-continuity.md` |
-| ch15 | Review 60 điểm | `skills/review-chat-luong.md` |
-| ch17–18 | Chi phí & yield | `skills/tinh-chi-phi.md` |
-| … | (điền đủ khi chuẩn hoá M1) | |
+| [ch02](manuscript/ch02-kich-ban.md) | Kịch bản: đánh số cảnh, bẫy cảnh, tốc độ nói | [S2] |
+| [ch03](manuscript/ch03-tien-do-va-moc.md) | Tiến độ, mốc paywall, checkpoint, trễ hạn | [S3] |
+| [ch07](manuscript/ch07-quyen-va-phap-ly.md) | Nhánh quyền A/B/C, LicenseRecord, thu hồi | [S7] |
+| [ch08](manuscript/ch08-pipeline-so-cai.md) | Pipeline 9 GĐ + sổ cái 14 bảng + 3 trạng thái + trần take | [S8] |
+| [ch13](manuscript/ch13-chat-luong-va-reshoot.md) | Thang giảm chất lượng, trần take reshoot | [S13] |
+| [ch15](manuscript/ch15-qc-60-diem.md) | QC 60 điểm (17B/31M/12m), ba cổng ký riêng | [S15] |
+| [ch17](manuscript/ch17-gia-moi-phut-dung-duoc.md) | Giá mỗi phút dùng được, yield, proxy trước chi | [S17] |
+| [ch19](manuscript/ch19-orchestrator.md) | Orchestrator 4 cơ chế, vai, cấu trúc tư vấn | [S19] |
+
+## Chương còn lại
+
+Các chương còn lại của mục lục 24 chương chờ **bản gốc sách** (`archive/`, ngoài
+git): bản gốc có sẵn tri thức lõi → chuẩn hoá theo §8.2 và bổ sung vào bảng trên;
+bản gốc chưa có → không bịa nội dung. Dữ kiện dễ đổi (model, giá) thuộc `catalog/`,
+không nằm trong sách.
 
 ## Neo nguồn [S#]
 
-Danh sách neo S1–S24 (nguồn giữ nguyên vị trí khi chuẩn hoá) + trích dẫn được phép
-giữ lại — điền ở M1, file này là nơi duy nhất ghi.
+Neo `Sn` trỏ về vị trí trong bản gốc sách (S1–S24), giữ nguyên số khi chuẩn hoá.
+Bản gốc nằm ngoài git; danh sách đối chiếu đầy đủ cập nhật dần theo từng chương
+được duyệt — file này là nơi duy nhất ghi.
