@@ -28,22 +28,61 @@ async function ensureGitleaks() {
     if (fs.existsSync(c)) return c;
   }
   const dir = path.join(os.tmpdir(), "tc-eval-gitleaks");
-  const bin = path.join(dir, "gitleaks");
-  if (fs.existsSync(bin)) return bin;
   const arch = process.arch === "arm64" ? "arm64" : "x64";
-  const plat = process.platform === "darwin" ? "darwin" : "linux";
+  const plat = process.platform === "darwin" ? "darwin"
+    : process.platform === "win32" ? "windows" : "linux";
+  const ext = plat === "windows" ? "zip" : "tar.gz";
+  const binName = plat === "windows" ? "gitleaks.exe" : "gitleaks";
+  const bin = path.join(dir, binName);
+  if (fs.existsSync(bin)) return bin;
   const url = "https://github.com/gitleaks/gitleaks/releases/download/v" + GITLEAKS_VERSION
-    + "/gitleaks_" + GITLEAKS_VERSION + "_" + plat + "_" + arch + ".tar.gz";
+    + "/gitleaks_" + GITLEAKS_VERSION + "_" + plat + "_" + arch + "." + ext;
   fs.mkdirSync(dir, { recursive: true });
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error("Không tải được gitleaks " + res.status + " — cài gitleaks hoặc đặt GITLEAKS_BIN");
   }
-  const tgz = path.join(dir, "gitleaks.tgz");
-  fs.writeFileSync(tgz, Buffer.from(await res.arrayBuffer()));
-  execFileSync("tar", ["-xzf", tgz, "-C", dir, "gitleaks"]);
+  const archive = path.join(dir, plat === "windows" ? "gitleaks.zip" : "gitleaks.tgz");
+  fs.writeFileSync(archive, Buffer.from(await res.arrayBuffer()));
+  // tar của Windows (bsdtar) giải được cả zip; unix dùng -xzf cho tar.gz
+  execFileSync("tar", [plat === "windows" ? "-xf" : "-xzf", archive, "-C", dir]);
   fs.chmodSync(bin, 0o755);
   return bin;
+}
+
+// node_modules KHÔNG nằm trong repo (resolve bằng walk-up từ thư mục cha).
+// Tìm đúng node_modules mà REPO đang dùng, rồi copy TỐI THIỂU cây deps sản xuất
+// (dependencies + deps bắc cầu cấp 1, tất cả hoisted ở top-level) vào repo tạm —
+// symlink/junction node_modules không đáng tin trên Windows (ESM + privilege).
+function findNodeModulesRoot() {
+  let dir = REPO;
+  while (true) {
+    const cand = path.join(dir, "node_modules");
+    if (fs.existsSync(cand)) return cand;
+    const parent = path.dirname(dir);
+    if (parent === dir) return path.join(REPO, "node_modules"); // không có — để lỗi rõ ràng
+    dir = parent;
+  }
+}
+
+function copyProdDeps(destNM) {
+  const nmRoot = findNodeModulesRoot();
+  fs.mkdirSync(destNM, { recursive: true });
+  const rootPkg = JSON.parse(fs.readFileSync(path.join(REPO, "package.json"), "utf8"));
+  const queue = Object.keys(rootPkg.dependencies || {});
+  const seen = new Set();
+  while (queue.length > 0) {
+    const name = queue.shift();
+    if (seen.has(name)) continue;
+    seen.add(name);
+    const src = path.join(nmRoot, name);
+    if (!fs.existsSync(src)) continue;
+    copyDir(src, path.join(destNM, name));
+    try {
+      const sub = JSON.parse(fs.readFileSync(path.join(src, "package.json"), "utf8"));
+      for (const dep of Object.keys(sub.dependencies || {})) queue.push(dep);
+    } catch { /* package.json hỏng — bỏ qua deps con */ }
+  }
 }
 
 function git(repo, args, env) {
@@ -59,9 +98,10 @@ function withGitleaksOnPath(gitleaksBin) {
 }
 
 function withGitleaksMissing() {
-  // strip MỌI entry trong PATH có binary gitleaks — môi trường có thể cài nhiều bản
+  // strip MỌI entry trong PATH có binary gitleaks (cả gitleaks.exe trên Windows)
   const stripped = (process.env.PATH || "").split(path.delimiter)
-    .filter((d) => d && !fs.existsSync(path.join(d, "gitleaks")))
+    .filter((d) => d && !fs.existsSync(path.join(d, "gitleaks"))
+      && !fs.existsSync(path.join(d, "gitleaks.exe")))
     .join(path.delimiter);
   return { PATH: stripped };
 }
@@ -75,7 +115,7 @@ function buildHookRepo(t) {
   copyDir(path.join(REPO, "ledger", "schema"), path.join(repo, "ledger", "schema"));
   copyDir(path.join(REPO, "test", "fixtures", "ledger"), path.join(repo, "test", "fixtures", "ledger"));
   copyDir(path.join(REPO, "catalog", "legal"), path.join(repo, "catalog", "legal"));
-  fs.symlinkSync(path.join(REPO, "node_modules"), path.join(repo, "node_modules"), "dir");
+  copyProdDeps(path.join(repo, "node_modules"));
   fs.copyFileSync(path.join(REPO, ".gitleaks.toml"), path.join(repo, ".gitleaks.toml"));
   fs.writeFileSync(path.join(repo, "classification.yaml"),
     "# denylist cục bộ cho eval — giá trị mẫu, không phải khách thật\nclient_patterns:\n  - \"<ten-don-vi-1>\"\n");
