@@ -15,7 +15,7 @@ Người nói "tôi muốn làm phim X, ngân sách Y" — `ledger/projects/` ch
 1. Tạo `Project` (hiến chương: mục tiêu, định nghĩa xong, phân bổ ngân sách theo GĐ,
    ngoài phạm vi, ràng buộc cứng, kho media alias).
 2. Tạo `Episode` đầu có `deadline`.
-3. `tc cost guard` kiểm ngân sách khả dụng trước GĐ1.
+3. `tc cost guard` kiểm ngân sách khả dụng trước GĐ1 (Phân tích tập gốc).
 4. Checkpoint GĐ1 tạo sẵn, trạng thái `draft`.
 
 ## Phương án dự phòng

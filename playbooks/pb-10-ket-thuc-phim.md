@@ -7,7 +7,7 @@ review_after: 90d
 # PB-10 — Kết thúc phim
 
 ## Dấu hiệu phát hiện
-GĐ9 hoàn tất: DistributionVersion mọi kênh có nhãn AI + bằng chứng quyền đủ.
+GĐ9 (Phát hành) hoàn tất: DistributionVersion mọi kênh có nhãn AI + bằng chứng quyền đủ.
 
 ## Hành động
 1. Đóng checkpoint cuối; xác nhận mọi Defect đã `resolved/wontfix` (có lý do).

@@ -1,6 +1,6 @@
 # /tc-episode — từ ý tưởng tới storyboard được ký
 
-Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ1–GĐ4.
+Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ1–GĐ4 (Concept tới Animatic).
 
 ## Bước
 

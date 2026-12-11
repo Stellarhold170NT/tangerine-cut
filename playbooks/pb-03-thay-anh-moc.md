@@ -15,7 +15,7 @@ Defect nhất quán lặp lại dù restyle; hoặc ảnh mốc bị phát hiệ
 3. Cập nhật `canonical_sheet_ref` của Character — chỉ chấp nhận `approved`.
 
 ## Phương án dự phòng
-Không kịp duyệt ảnh mới → tạm dừng GĐ6 cho shot liên quan (đầu vào không đạt →
+Không kịp duyệt ảnh mới → tạm dừng GĐ6 (Sinh shot) cho shot liên quan (đầu vào không đạt →
 trả về giai đoạn trước, không "vá chéo").
 
 ## Khi nào leo thang lên người
@@ -25,4 +25,4 @@ trả về giai đoạn trước, không "vá chéo").
 Character mới / Character.updated; Approval (human); AuditLog.
 
 ## Bài học cập nhật
-Nguyên nhân đổi mốc (quyền? chất lượng?) → kiểm tra sớm hơn ở GĐ3.
+Nguyên nhân đổi mốc (quyền? chất lượng?) → kiểm tra sớm hơn ở GĐ3 (ảnh mốc).

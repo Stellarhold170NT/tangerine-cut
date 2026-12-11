@@ -19,7 +19,7 @@ mức MAJOR+ theo shot.
 Nhân vật phụ → đơn giản hoá (ít frame gần, giảm thời lượng trên màn hình).
 
 ## Khi nào leo thang lên người
-Trôi trên nhân vật chính trong BLOCKER → chặn GĐ8, người quyết tiếp tục hay đổi phương án.
+Trôi trên nhân vật chính trong BLOCKER → chặn GĐ8 (QC ba cổng), người quyết tiếp tục hay đổi phương án.
 
 ## Ghi sổ cái
 Defect + GenerationRun các take xử lý + Defect.resolved (người ghi xác nhận).

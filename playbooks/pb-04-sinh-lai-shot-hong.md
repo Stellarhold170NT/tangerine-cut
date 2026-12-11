@@ -11,7 +11,7 @@ Defect BLOCKER/MAJOR trên shot đã có take duyệt; hoặc take `reject` kèm
 (face drift, artefact, sai continuity).
 
 ## Hành động
-1. Chọn biện pháp theo thang giảm ch13: restyle → đổi ảnh mốc → đổi prompt → đơn
+1. Chọn biện pháp theo thang giảm trong `book/manuscript/ch13-chat-luong-va-reshoot.md`: restyle → đổi ảnh mốc → đổi prompt → đơn
    giản hoá.
 2. Sinh lại với PromptVersion **mới** (append-only — không sửa prompt cũ).
 3. Ghi mọi take mới vào GenerationRun — kể cả hỏng.
@@ -26,4 +26,4 @@ Chi phí take mới vượt phân bổ GĐ hiện tại → cost guard `needs_ap
 PromptVersion mới + GenerationRun + Defect (đóng khi take duyệt).
 
 ## Bài học cập nhật
-Reason lặp trên cùng loại cảnh → cập nhật prompt skill / bẫy cảnh ở GĐ1.
+Reason lặp trên cùng loại cảnh → cập nhật prompt skill / bẫy cảnh ở GĐ1 (Phân tích tập gốc).
