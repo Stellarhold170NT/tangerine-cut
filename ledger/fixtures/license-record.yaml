@@ -11,5 +11,8 @@
     "until": "2027-12-31"
   },
   "source_ref": "hop-dong-001",
+  "rights_branch": "B",
+  "legal_ref": "catalog/legal/vn-ai-and-platform-rules.md",
+  "model_snapshot_id": "ms-2026-12-05",
   "recorded_by": "ky-su:NVH"
 }

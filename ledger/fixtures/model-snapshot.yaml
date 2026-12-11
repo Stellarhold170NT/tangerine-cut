@@ -2,11 +2,15 @@
 {
   "snapshot_id": "ms-2026-12-05",
   "model": "kling-2.1",
+  "provider": "kuaishou",
+  "tier": "standard_5s",
   "model_version": "2026-11",
   "price": {
     "value": 0.004,
     "unit": "usd_per_credit"
   },
+  "normalized_usd": 0.008,
+  "normalized_unit": "usd_per_sec",
   "captured_on": "2026-12-05",
   "source_url": "https://example.com/pricing",
   "excerpt": "\"Standard: 10 credits per 5s video\"",

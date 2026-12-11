@@ -27,7 +27,11 @@
           "type": "string",
           "enum": [
             "usd_per_credit",
+            "usd_per_sec",
+            "usd_per_image",
+            "usd_per_1k_chars",
             "usd_month",
+            "vnd_month",
             "usd_per_video",
             "vnd_per_video"
           ]
@@ -36,6 +40,25 @@
       "required": [
         "value",
         "unit"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "normalized_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "normalized_unit": {
+      "type": "string",
+      "enum": [
+        "usd_per_sec",
+        "usd_per_image",
+        "usd_per_1k_chars",
+        "usd_month"
       ]
     },
     "captured_on": {

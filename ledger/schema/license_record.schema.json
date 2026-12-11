@@ -43,6 +43,22 @@
     "source_ref": {
       "type": "string"
     },
+    "rights_branch": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "legal_ref": {
+      "type": "string",
+      "pattern": "^catalog/legal/[a-z0-9._-]+\\.md$"
+    },
+    "model_snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
     "recorded_by": {
       "type": "string"
     },
