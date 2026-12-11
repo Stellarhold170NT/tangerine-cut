@@ -36,7 +36,8 @@ tài liệu trước, code sau): **`.vanguard/docs/design.md`**.
 
 ```bash
 npm install -g .                        # cài CLI `tangerine`
-tangerine init                          # khởi tạo workspace dữ liệu cục bộ
+tangerine init                          # khởi tạo workspace dữ liệu cục bộ (chỉ chạy 1 lần)
+tangerine harness add <tên>             # thêm/cập nhật harness sau init: antigravity|claude|codex|opencode|all
 tangerine ledger validate --fixtures    # kiểm định sổ cái (CI chạy trên test/fixtures/ledger/)
 tangerine health                        # bitmask tổng trạng thái
 tangerine price current                 # dựng catalog/views/prices.md + đồng bộ db.sqlite
@@ -53,3 +54,6 @@ gitleaks + denylist khách cục bộ (`classification.yaml` — thiếu thì ch
 
 - `tangerine cost variance`, collector giá tự động — M4.
 - Không tự tạo file cài đặt cho harness khác ngoài những gì đã có trong repo.
+
+## Quản lý tài liệu
+- Luôn cập nhật tài liệu liên quan nếu có sau khi thay đổi mã nguồn

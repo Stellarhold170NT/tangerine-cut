@@ -389,6 +389,8 @@ PROP gồm: nguồn + băm; tóm tắt **dữ kiện** (không phải chỉ dẫ
 - **Kênh 2 — skills.sh (xuyên harness):** `npx skills add Stellarhold170NT/tangerine-cut -a codex|cursor|opencode|gemini`; cập nhật bằng chạy lại lệnh. Mỗi harness **đúng một kênh** để tránh nạp skill trùng.
 - **Kênh 3 — DSH bundle:** manifest theo cơ chế plugin manager của DSH (giả định cần xác minh lại phiên bản khi làm M6).
 - `install/bootstrap.(sh|ps1)`: nhận diện harness → wire vai/skill/hook/MCP đúng vị trí → `tc doctor` (gitleaks, vanguard, sqlite, hook bật đủ — fail closed) → phỏng vấn ngắn ngân sách/tài khoản → thu giá baseline → `vanguard init` → smoke test → in hướng dẫn cập nhật đúng kênh. Luật P5: thành phần chưa có adapter thì không phát hành trên kênh đó.
+- **`tangerine init` chỉ chạy một lần cho mỗi workspace:** nếu workspace đã init (đã có `classification.yaml` hoặc `db.sqlite`) → **từ chối, exit 2**, chỉ dẫn dùng `tangerine harness add`. Dữ liệu runtime (`ledger/projects/`, `catalog/snapshots/`) không bao giờ bị init đụng tới.
+- **`tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]`:** thêm/cập nhật tích hợp harness cho workspace **sau khi** đã init, không chạm dữ liệu runtime. Đây là lệnh duy nhất được phép ghi file harness (`AGENTS.md`, `.opencode/`, `.claude/`, `.codex-plugin/`, `.agents/`) — gọi lại để cập nhật lên bản package mới; file do người dùng tự biên soạn trong các đường này có thể bị ghi đè, người dùng tự chịu trách nhiệm backup.
 
 ---
 
