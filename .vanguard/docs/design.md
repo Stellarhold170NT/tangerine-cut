@@ -11,8 +11,9 @@ watches:
 
 # tangerine-cut — Thiết kế hệ thống
 
-> Trạng thái: **nháp v0.3 để duyệt** (2026-12-11). Tài liệu này là hợp đồng thiết kế: sửa tài liệu trước, code sau.
-> v0.3 = vá theo hội đồng CLI lần 1 (14 MAJOR confirmed) + một review độc lập. Xương sống quy trình và mô hình dữ liệu lấy từ **Chương 8 của chính cuốn sách** (pipeline 9 giai đoạn, sổ cái 14 bảng, 3 trạng thái tài sản). Mọi phần mở rộng ngoài sách đều được đánh dấu và ghi lý do.
+Tài liệu này là hợp đồng thiết kế: sửa tài liệu trước, code sau. Xương sống quy trình
+và mô hình dữ liệu lấy từ **Chương 8 của chính cuốn sách** (pipeline 9 giai đoạn,
+sổ cái 14 bảng, 3 trạng thái tài sản). Phần mở rộng ngoài sách được đánh dấu và ghi lý do.
 
 ## 0. Tóm tắt
 
