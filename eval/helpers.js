@@ -43,11 +43,21 @@ export function copyDir(src, dest) {
   copyTree(src, dest);
 }
 
-// chạy CLI tc THẬT: node <repo>/bin/tc.js <args> với cwd = thư mục thử nghiệm
+// chạy CLI tc THẬT: node <repo>/bin/tc.js <args> với cwd = thư mục thử nghiệm.
+// Bỏ TC_SNAPSHOTS_DIR/TC_VIEWS_DIR kế thừa — eval tự soát dữ liệu của nó,
+// không phụ thuộc env của người chạy.
+const BASE_ENV = (() => {
+  const e = { ...process.env };
+  delete e.TC_SNAPSHOTS_DIR;
+  delete e.TC_VIEWS_DIR;
+  return e;
+})();
+
 export function runTc(cwd, args) {
   return spawnSync(process.execPath, [path.join(REPO, "bin", "tc.js"), ...args], {
     cwd,
     encoding: "utf8",
+    env: BASE_ENV,
   });
 }
 

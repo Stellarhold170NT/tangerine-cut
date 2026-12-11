@@ -56,9 +56,12 @@ function withGitleaksOnPath(gitleaksBin) {
   return { PATH: path.dirname(gitleaksBin) + path.delimiter + (process.env.PATH || "") };
 }
 
-function withGitleaksMissing(gitleaksBin) {
-  const dir = path.dirname(gitleaksBin);
-  return { PATH: (process.env.PATH || "").split(path.delimiter).filter((d) => d && d !== dir).join(path.delimiter) };
+function withGitleaksMissing() {
+  // strip MỌI entry trong PATH có binary gitleaks — môi trường có thể cài nhiều bản
+  const stripped = (process.env.PATH || "").split(path.delimiter)
+    .filter((d) => d && !fs.existsSync(path.join(d, "gitleaks")))
+    .join(path.delimiter);
+  return { PATH: stripped };
 }
 
 function buildHookRepo(t) {
@@ -114,7 +117,7 @@ test("eval-02c — fail-closed: thiếu gitleaks thì chặn, không bỏ qua", 
   cleanCommit(repo, gitleaks);
   fs.writeFileSync(path.join(repo, "README.md"), "# eval hook repo — doi noi dung\n");
   assert.equal(git(repo, ["add", "README.md"]).status, 0, "git add OK");
-  const c = git(repo, ["commit", "-m", "test(eval): probe missing gitleaks"], withGitleaksMissing(gitleaks));
+  const c = git(repo, ["commit", "-m", "test(eval): probe missing gitleaks"], withGitleaksMissing());
   assert.notEqual(c.status, 0, "thiếu gitleaks phải chặn (fail-closed), không skip");
   assert.match(c.stderr + c.stdout, /thiếu gitleaks/, "— " + (c.stderr + c.stdout));
 });
