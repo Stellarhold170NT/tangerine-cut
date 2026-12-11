@@ -5,7 +5,8 @@
 *.key
 *token*
 *credential*
-classification.yaml          # denylist khách cục bộ — gitignore theo thiết kế
+# denylist khách cục bộ — gitignore theo thiết kế
+classification.yaml
 gitleaks-baseline.json
 
 # --- dữ liệu dự án thật & file phát sinh khi sử dụng (chỉ giữ view hiện tại + luật) ---
