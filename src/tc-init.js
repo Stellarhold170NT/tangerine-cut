@@ -65,12 +65,12 @@ function installAntigravity(workRoot, scope) {
   ].join("\n");
   fs.writeFileSync(path.join(targetDir, "rules", "AGENTS.md"), combinedRules);
 
-  // Copy 10 specialist subagents (all tc-*.md except tc-orchestrator.md)
+  // Copy all 11 tc-*.md agents (including tc-orchestrator.md so it appears in Available Agents)
   const agentsSrc = path.join(PKG_ROOT, "agents");
   let agentCount = 0;
   if (fs.existsSync(agentsSrc)) {
     for (const f of fs.readdirSync(agentsSrc)) {
-      if (!f.endsWith(".md") || f === "tc-orchestrator.md") continue;
+      if (!f.endsWith(".md")) continue;
       fs.copyFileSync(path.join(agentsSrc, f), path.join(targetDir, "agents", f));
       agentCount++;
     }
