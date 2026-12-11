@@ -6,96 +6,66 @@
 [![npm](https://img.shields.io/npm/v/tangerine-cut)](https://www.npmjs.com/package/tangerine-cut)
 [![node](https://img.shields.io/node/v/tangerine-cut)](package.json)
 
-**Kho năng lực sản xuất phim AI**: sách chuẩn hoá, sổ cái 17 bảng, danh mục giá có
-trích đoạn nguyên văn, điều phối 9 giai đoạn, vòng tiến hoá tự cập nhật.
+Hệ thống quản lý sản xuất phim AI gồm cẩm nang quy trình 9 giai đoạn, sổ cái dự án, danh mục giá model và công cụ dòng lệnh `tc`.
 
-> Hợp đồng thiết kế (sửa tài liệu trước, code sau):
-> [`.vanguard/docs/design.md`](.vanguard/docs/design.md)
+## Cấu trúc dự án
 
-## Bốn lớp dữ liệu
+- `book/` — Cẩm nang 24 chương về quy trình sản xuất phim AI.
+- `ledger/` — Sổ cái dự án lưu bằng YAML và JSONL theo 17 schema.
+- `catalog/` — Bảng giá model kèm nguồn trích dẫn gốc và lịch sử cập nhật.
+- `agents/` — Định nghĩa vai trò cho các AI agent điều phối, sản xuất và kiểm tra.
+- `skills/`, `playbooks/`, `commands/` — Kỹ năng chuyên môn, quy trình xử lý sự cố và bộ lệnh cho agent.
 
-```
-book/       sách 24 chương đã lược thông tin khách (vanguard quản vòng đời)
-ledger/     sổ cái — 14 bảng ch08 + 3 bổ sung (DecisionLog, AuditLog, Artifact), file YAML/JSONL
-catalog/    giá model: lịch sử snapshots/ → view hiện tại views/ — dữ liệu runtime ở repo dữ liệu,
-            repo chính giữ fixtures/ dùng cho test + CI; index.db gitignore
-knowledge/  tin/paper/giá mới → inbox → PROP → người duyệt → sách cập nhật
-```
-
-Nguyên tắc cốt lõi — đầy đủ 13 nguyên tắc nằm trong design §2:
-
-- File là nguồn sự thật; `index.db` và các view chỉ là bản chiếu dựng lại được.
-- Append-only: sai thì đính chính qua `supersedes`, không sửa lịch sử.
-- Media không vào git: `media://alias/…` + sha256.
-- Fail closed: thiếu gitleaks/denylist/validator → chặn.
-- Con người quyết, agent ghi sổ; agent không tự chi tiền.
+Mọi dữ liệu gốc đều lưu dưới dạng file văn bản thuần. Các file media được tham chiếu qua giao thức `media://` kèm mã băm SHA-256 thay vì đưa trực tiếp vào Git.
 
 ## Cài đặt
+
+Yêu cầu Node.js phiên bản 20 trở lên.
 
 ```bash
 git clone https://github.com/Stellarhold170NT/tangerine-cut
 cd tangerine-cut
-git config core.hooksPath .githooks     # hook fail-closed + commit-msg
-npm install -g .                        # CLI `tc` (Node >= 20)
+npm install -g .
 ```
 
-Hướng dẫn theo từng harness (opencode / codex / gemini / claude):
-[docs/install.md](docs/install.md)
-
-## CLI `tc`
-
-| Lệnh | Làm gì |
-|---|---|
-| `tc ledger validate` | sổ cái khớp 17 schema + ref + media path + view khớp lịch sử |
-| `tc health` | bitmask tổng trạng thái (sổ cái hỏng = 4, giá cũ > 7d = 16, …) |
-| `tc status [episode]` | cửa ải hiện tại, hạn, defect đang mở (§6.4.1) |
-| `tc price current` | giá hiện hành — view dẫn xuất, không sửa tay |
-| `tc price add <file.yaml>` | nhập giá tay — `excerpt` + `verified_by: human` bắt buộc |
-| `tc price history <provider>` | lịch sử snapshot của một nhà |
-| `tc cost guard <model> <qty>` | cổng ngân sách trước mọi đề nghị tốn tiền |
-| `tc index rebuild` | dựng lại index.db tất định từ file |
-| `tc assets verify` | đối chiếu `media://` + sha256 với kho ngoài |
-
-## Kiểm hành vi agent (attest)
-
-Kịch bản `eval/` chạy với
-[attest](https://github.com/attest-framework/attest) — deterministic assertions
-first, LLM-as-judge last (0 judge trong M0): assertion dừng ở exit code, stdout
-CLI, git HEAD bất biến, commit bị hook chặn. Chạy:
+Hoặc cài trực tiếp từ npm:
 
 ```bash
-npm run eval   # hoặc: npm test
+npm install -g tangerine-cut
 ```
 
-Kết quả lần chạy gần nhất + cách chuyển sang `attestExpect` khi M2+: `eval/RESULTS.md`.
+Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình hook và các công cụ AI đi kèm.
 
-## Agent — 4 harness, một nguồn `AGENTS.md`
+## Sử dụng CLI `tc`
 
-Vai trong `agents/tc-*.md`. Orchestrator chỉ điều phối; ba vai chủ trì (đạo diễn,
-kỹ sư, biên tập) giữ đúng Bảng 8.2 của sách; bốn vai hỗ trợ; hội đồng tài liệu
-8 ghế lens + judge ẩn danh theo vanguard-scout.
+| Lệnh | Mô tả |
+|---|---|
+| `tc health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
+| `tc status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
+| `tc ledger validate` | Kiểm tra toàn bộ sổ cái theo schema và đối chiếu tham chiếu |
+| `tc price current` | Xem bảng giá model hiện hành |
+| `tc price history <provider>` | Xem lịch sử thay đổi giá của một nhà cung cấp |
+| `tc price add <file.yaml>` | Nhập bản ghi giá thủ công kèm trích đoạn nguồn xác nhận |
+| `tc cost guard <model> <qty>` | Kiểm tra hạn mức ngân sách và độ mới của giá trước khi tạo sinh |
+| `tc index rebuild` | Dựng lại chỉ mục `index.db` từ các file gốc |
+| `tc assets verify` | Đối chiếu đường dẫn `media://` và mã SHA-256 với kho lưu trữ ngoài |
 
-- **Codex / OpenCode:** đọc `AGENTS.md` ở root tự động.
-- **Gemini:** `.gemini/settings.json` trỏ `contextFileName: AGENTS.md`.
-- **Claude Code:** `.claude/agents/*.md` (subagent) + plugin marketplace `.claude-plugin/`.
+Chạy bộ kiểm thử mặc định của dự án:
 
-## Commit message
+```bash
+npm test
+```
 
-Quy ước `<type>(<scope>)?: <subject>` enforced bởi hook `.githooks/commit-msg` +
-CI `commit-lint` — chi tiết ở [`.vanguard/rules/git-commit-message.md`](.vanguard/rules/git-commit-message.md).
+## Dùng với AI Agent
 
-## An toàn
+Dự án dùng chung một file chỉ dẫn ở thư mục gốc là [`AGENTS.md`](AGENTS.md):
 
-- `.gitleaks.toml` chặn secret và IP (mẫu theo
-  [vanguard-spec](https://github.com/vanguard-lint/vanguard-spec/blob/main/.gitleaks.toml)) —
-  pre-commit + CI.
-- `classification.yaml` (denylist khách) gitignore — thiếu thì hook chặn và in mẫu.
-- Agent không tự chi tiền, không chạy `vanguard observe`, không sửa `vanguard.lock`.
+- **Codex và OpenCode:** Tự động đọc `AGENTS.md` khi mở dự án.
+- **Gemini:** Cấu hình sẵn qua `.gemini/settings.json` để đọc `AGENTS.md`.
+- **Claude Code:** Dùng bộ subagent khai báo trong `.claude/agents/`.
 
-## Release
+## Tài liệu tham khảo
 
-Quy trình theo [vanguard-spec](https://github.com/vanguard-lint/vanguard-spec):
-CI xanh → tag annotated (annotation là release notes; không annotation → từ chối
-phát hành) → GitHub Release → npm publish. Chi tiết: [docs/release.md](docs/release.md).
-
-Lộ trình mốc M0–M7 và tiêu chí nghiệm thu: design §13.
+- [Tài liệu thiết kế hệ thống](.vanguard/docs/design.md)
+- [Hướng dẫn cài đặt theo công cụ AI](docs/install.md)
+- [Quy trình phát hành phiên bản](docs/release.md)
