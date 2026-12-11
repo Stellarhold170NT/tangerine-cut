@@ -22,7 +22,7 @@ Lệnh `tangerine init` khởi tạo thư mục dữ liệu cục bộ (`ledger/
 
 Chạy `tangerine init --harness antigravity` (mặc định `--scope global`):
 
-- Cài plugin `tangerine-cut` tại `~/.gemini/config/plugins/tangerine-cut/` gồm `plugin.json`, `rules/AGENTS.md` (gộp luật bất biến + vai `tc-orchestrator`), 10 subagent chuyên môn `agents/tc-*.md` và kỹ năng `skills/viet-prompt/`.
+- Cài plugin `tangerine-cut` tại `~/.gemini/config/plugins/tangerine-cut/` gồm `plugin.json`, `rules/AGENTS.md` (gộp luật bất biến + vai `wutang`), 11 agent (`wutang.md` + 10 vai chuyên môn `tc-*.md`) và kỹ năng `skills/viet-prompt/`.
 - Truyền `--scope local` nếu chỉ muốn cài cục bộ vào `.agents/` của thư mục dự án hiện tại.
 - Với Gemini CLI ở thư mục gốc repo, `.gemini/settings.json` cũng đặt sẵn `"contextFileName": "AGENTS.md"`.
 
@@ -36,7 +36,7 @@ Chạy `tangerine init --harness codex` để nạp `.codex-plugin/plugin.json`,
 
 ## claude
 
-- **Subagent:** `.claude/agents/tc-*.md` — Claude Code nạp đủ 11 subagent; mỗi file trỏ về `agents/tc-*.md` (nguồn sự thật) để không trùng lặp luật.
+- **Subagent:** `.claude/agents/` (`wutang.md` và `tc-*.md`) — Claude Code nạp đủ 11 agent; mỗi file trỏ về `agents/` (nguồn sự thật) để không trùng lặp luật.
 - **Plugin (M6):** `/plugin marketplace add Stellarhold170NT/tangerine-cut` →
   `/plugin install tangerine-cut`.
 - Không có CLAUDE.md ở root **theo chủ ý** — Claude Code đọc AGENTS.md không tự động;

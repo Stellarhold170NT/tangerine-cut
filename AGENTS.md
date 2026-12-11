@@ -26,8 +26,8 @@ tài liệu trước, code sau): **`.vanguard/docs/design.md`**.
 
 ## Vai và cách chạy
 
-- Vai nằm trong `agents/tc-*.md` — orchestrator (`agents/tc-orchestrator.md`) điều
-  phối, **không tự làm việc chuyên môn**; đọc sổ cái (`tangerine health`, `tangerine status`)
+- Vai nằm trong `agents/` — điều phối viên `wutang` (`agents/wutang.md`) điều
+  phối các vai chuyên môn `agents/tc-*.md`, **không tự làm việc chuyên môn**; đọc sổ cái (`tangerine health`, `tangerine status`)
   trước khi định tuyến.
 - Quy trình 9 GĐ + cổng cứng: design.md §6. Sổ cái: §5. Chi phí: §7.
 - Lệnh slash: `commands/` (mô tả quy trình, không phải code).

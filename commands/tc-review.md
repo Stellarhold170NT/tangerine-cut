@@ -1,6 +1,6 @@
 # /tc-review — kiểm trước khi phát
 
-Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ8; dùng lại cho mọi văn bản người nộp (hội đồng §6.6).
+Vai điều phối: `wutang`. Phạm vi: GĐ8; dùng lại cho mọi văn bản người nộp (hội đồng §6.6).
 
 ## Bước
 

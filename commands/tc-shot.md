@@ -1,6 +1,6 @@
 # /tc-shot — GĐ5 đến GĐ7 (Giọng, Sinh shot và Dựng)
 
-Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ5 (Giọng & thoại), GĐ6 (Sinh shot) và GĐ7 (Dựng & hậu kỳ).
+Vai điều phối: `wutang`. Phạm vi: GĐ5 (Giọng & thoại), GĐ6 (Sinh shot) và GĐ7 (Dựng & hậu kỳ).
 
 ## Các bước thực hiện
 

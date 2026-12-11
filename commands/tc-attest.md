@@ -1,10 +1,10 @@
 # /tc-attest — chốt bằng chứng
 
-Vai điều phối: `tc-orchestrator`. Lệnh này **chỉ in** lệnh observe — người chạy, agent không chạy thay (G5).
+Vai điều phối: `wutang`. Lệnh này **chỉ in** lệnh observe — người chạy, agent không chạy thay (G5).
 
 ## Bước
 
-1. `tc-orchestrator` thu gom: các `approval` của cổng, `tangerine ledger validate --full` exit 0, `tangerine assets verify` sạch.
+1. `wutang` thu gom: các `approval` của cổng, `tangerine ledger validate --full` exit 0, `tangerine assets verify` sạch.
 2. In đúng một lệnh cho người:
 
    ```bash

@@ -1,6 +1,6 @@
 # /tc-episode — GĐ1 đến GĐ4 (Phân tích đến Animatic được ký)
 
-Vai điều phối: `tc-orchestrator`. Phạm vi: GĐ1 (Phân tích tập gốc) đến GĐ4 (Animatic & khóa nhịp).
+Vai điều phối: `wutang`. Phạm vi: GĐ1 (Phân tích tập gốc) đến GĐ4 (Animatic & khóa nhịp).
 
 ## Các bước thực hiện
 

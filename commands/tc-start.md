@@ -1,6 +1,6 @@
 # /tc-start — khởi tạo dự án
 
-Vai điều phối: `tc-orchestrator`. Không thuộc GĐ nào — chạy trước GĐ1, một lần cho mỗi phim.
+Vai điều phối: `wutang`. Không thuộc GĐ nào — chạy trước GĐ1, một lần cho mỗi phim.
 
 ## Bước
 

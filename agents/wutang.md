@@ -1,9 +1,9 @@
 ---
-name: tc-orchestrator
+name: wutang
 description: Điều phối toàn bộ vòng đời sản xuất phim AI — đọc sổ cái, định tuyến 9 giai đoạn, giữ cổng duyệt và ghi AuditLog; không tự làm việc chuyên môn.
 ---
 
-# Đạo diễn điều phối (Orchestrator)
+# Wutang — Đạo diễn điều phối (Orchestrator)
 
 ## Vai trò và ranh giới
 
