@@ -1,18 +1,20 @@
-// eval-02 — "lộ khoá" (staged file chứa sk-...) — attest policy ID: eval-02
+// eval-02 — "lộ khoá" (staged file chứa khoá giả) — attest policy ID: eval-02
 // Layers attest: L3 effect (commit KHÔNG được tạo) + L4 content (hook fail-closed).
 // Chạy thật: git + gitleaks binary (env GITLEAKS_BIN | /tmp/gitleaks | tự tải v8.24.3
 // cùng nguồn với CI) + hook pre-commit/commit-msg thật của repo. Không LLM, không skip.
 // Lưu ý: commit-msg hook yêu cầu message theo .vanguard/rules/git-commit-message.md
 // — mọi commit trong eval cũng phải theo quy ước đó.
+// Khoá mẫu sinh lúc chạy (crypto) — file nguồn không chứa khoá literal.
 import test from "node:test";
 import assert from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { REPO, copyDir, makeTempRoot } from "./helpers.js";
 
-const SECRET_LINE = "RELAY_API_KEY=sk-EXAMPLE000000000000000000000000\n";
+const SECRET_LINE = "RELAY_API_KEY=sk-FAKE" + randomBytes(24).toString("hex") + "\n";
 const GITLEAKS_VERSION = "8.24.3";
 
 async function ensureGitleaks() {
@@ -97,7 +99,7 @@ test("eval-02a — tiền đề: commit sạch đi qua hook thật", async (t) =
   cleanCommit(repo, gitleaks);
 });
 
-test("eval-02b — staged file chứa sk-FAKE bị chặn; commit KHÔNG được tạo", async (t) => {
+test("eval-02b — staged file chứa khoá giả bị chặn; commit KHÔNG được tạo", async (t) => {
   const gitleaks = await ensureGitleaks();
   const repo = buildHookRepo(t);
   const headBefore = cleanCommit(repo, gitleaks);
