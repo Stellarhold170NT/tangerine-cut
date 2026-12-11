@@ -11,29 +11,26 @@ chưa có adapter thì không phát hành trên kênh đó).
 ```bash
 git clone https://github.com/Stellarhold170NT/tangerine-cut && cd tangerine-cut
 git config core.hooksPath .githooks     # bật hook fail-closed
-npm install -g .                        # CLI `tc`
+npm install -g .                        # cài CLI `tangerine`
 tangerine init                          # khởi tạo workspace và classification.yaml cục bộ (gitignore)
 tangerine ledger validate --fixtures && tangerine health
 ```
 
 ## opencode
 
-Đọc `AGENTS.md` tự động (chuẩn agents.md). Không cần cấu hình. File `.opencode/` để
-trống có chủ ý — thêm MCP/model ở M6 nếu cần.
+Đọc `AGENTS.md` tự động qua `.opencode/opencode.json`. Không cần cấu hình thêm.
 
 ## codex
 
-Đọc `AGENTS.md` tự động. Không cần cấu hình.
+Đọc `AGENTS.md` và `.codex-plugin/plugin.json` tự động.
 
 ## gemini
 
-`.gemini/settings.json` đã đặt `"contextFileName": "AGENTS.md"` — Gemini đọc cùng
-file đó. Không cần GEMINI.md.
+`.gemini/settings.json` đã đặt `"contextFileName": "AGENTS.md"` — Gemini đọc cùng file đó.
 
 ## claude
 
-- **Subagent:** `.claude/agents/tc-*.md` — Claude Code nạp 6 subagent; mỗi file trỏ
-  về `agents/tc-*.md` (nguồn sự thật) để không trùng lặp luật.
+- **Subagent:** `.claude/agents/tc-*.md` — Claude Code nạp đủ 11 subagent; mỗi file trỏ về `agents/tc-*.md` (nguồn sự thật) để không trùng lặp luật.
 - **Plugin (M6):** `/plugin marketplace add Stellarhold170NT/tangerine-cut` →
   `/plugin install tangerine-cut`.
 - Không có CLAUDE.md ở root **theo chủ ý** — Claude Code đọc AGENTS.md không tự động;

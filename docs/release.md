@@ -4,12 +4,12 @@ Nguồn mẫu: `vanguard-lint/vanguard-spec` `.github/workflows/release.yml` + `
 
 ## Trình tự bắt buộc
 
-1. **CI xanh trên `main`** (gitleaks toàn lịch sử + `tc ledger validate` + view khớp
+1. **CI xanh trên `main`** (gitleaks toàn lịch sử + `tangerine ledger validate` + view khớp
    lịch sử + test + vanguard check). CI đỏ → không release.
 2. **Tag annotated** — annotation chính là **release notes**:
 
    ```bash
-   git tag -a v0.1.0 -m "v0.1.0 — khung repo M0: 17 schema, CLI tc, hook fail-closed"
+   git tag -a v0.1.0 -m "v0.1.0 — 24 chương sách, 17 schema, CLI tangerine, hook fail-closed"
    git push origin v0.1.0
    ```
 

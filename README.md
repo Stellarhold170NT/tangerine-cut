@@ -3,8 +3,6 @@
 [![ci](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/ci.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/ci.yml)
 [![commit-lint](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/commit-lint.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/commit-lint.yml)
 [![release](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/release.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/release.yml)
-[![npm](https://img.shields.io/npm/v/tangerine-cut)](https://www.npmjs.com/package/tangerine-cut)
-[![node](https://img.shields.io/node/v/tangerine-cut)](package.json)
 
 Hệ thống quản lý sản xuất phim AI gồm cẩm nang quy trình 9 giai đoạn, sổ cái dự án, danh mục giá model và công cụ dòng lệnh `tangerine`.
 
@@ -26,12 +24,7 @@ Yêu cầu Node.js phiên bản 20 trở lên.
 git clone https://github.com/Stellarhold170NT/tangerine-cut
 cd tangerine-cut
 npm install -g .
-```
-
-Hoặc cài trực tiếp từ npm:
-
-```bash
-npm install -g tangerine-cut
+tangerine init
 ```
 
 Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình hook và các công cụ AI đi kèm.
@@ -40,14 +33,20 @@ Xem [hướng dẫn cài đặt chi tiết](docs/install.md) để cấu hình h
 
 | Lệnh | Mô tả |
 |---|---|
+| `tangerine init` | Khởi tạo thư mục dữ liệu làm phim và `db.sqlite` |
 | `tangerine health` | Kiểm tra trạng thái tổng thể của sổ cái và bảng giá |
 | `tangerine status [episode]` | Xem giai đoạn hiện tại, hạn chót và các lỗi đang mở |
+| `tangerine ledger add <bảng> <file>` | Ghi bản ghi có kiểm định schema và đồng bộ `db.sqlite` |
+| `tangerine ledger query [bảng]` | Truy vấn sổ cái từ `db.sqlite` |
+| `tangerine ledger sql "<SELECT ...>"` | Chạy truy vấn SQL chỉ đọc trên `db.sqlite` |
 | `tangerine ledger validate` | Kiểm tra toàn bộ sổ cái theo schema và đối chiếu tham chiếu |
-| `tangerine price current` | Xem bảng giá model hiện hành |
+| `tangerine price current` | Dựng lại bảng giá `catalog/views/prices.md` và đồng bộ `db.sqlite` |
+| `tangerine price compare [nhóm]` | So sánh giá quy đổi USD giữa các model |
 | `tangerine price history <provider>` | Xem lịch sử thay đổi giá của một nhà cung cấp |
 | `tangerine price add <file.yaml>` | Nhập bản ghi giá thủ công kèm trích đoạn nguồn xác nhận |
 | `tangerine cost guard <model> <qty>` | Kiểm tra hạn mức ngân sách và độ mới của giá trước khi tạo sinh |
-| `tangerine index rebuild` | Dựng lại chỉ mục `index.db` từ các file gốc |
+| `tangerine cost stats` | Thống kê tỷ lệ `keep`, chi phí và lãng phí theo từng model |
+| `tangerine index rebuild` | Đồng bộ lại `db.sqlite` từ `ledger/` và `catalog/` |
 | `tangerine assets verify` | Đối chiếu đường dẫn `media://` và mã SHA-256 với kho lưu trữ ngoài |
 
 Chạy bộ kiểm thử mặc định của dự án:
