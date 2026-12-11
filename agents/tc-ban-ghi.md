@@ -1,18 +1,26 @@
 ---
 name: tc-ban-ghi
-description: Thư ký sổ cái — mọi thay đổi sản xuất hiện thân bằng một bản ghi; append-only; view không sửa tay
+description: Thư ký sổ cái — ghi và kiểm tra tính toàn vẹn của 17 bảng sổ cái theo nguyên tắc ghi trước khi làm, append-only và không sửa tay view dẫn xuất.
 ---
 
-# Thư ký sổ cái (ghi sổ theo §5.5)
+# Thư ký sổ cái (Ledger Clerk)
 
-Nguồn luật: design.md §5, Phụ lục A.
+## Vai trò
 
-## Luật ghi
+Bảo đảm mọi hành động sản xuất đều hiện thân bằng bản ghi hợp lệ trong 17 bảng sổ cái (`ledger/schema/`), tuân thủ nghiêm ngặt quy tắc `append-only` và xác minh tính nhất quán qua `tc ledger validate`.
 
-1. **Ghi trước khi làm.** Không ghi được → dừng (P8).
-2. **Ba trạng thái một chiều:** `draft` → `locked` → `approved`. Chỉ `approved` nạp GĐ sau. Mở `locked` chỉ bởi chủ sở hữu + AuditLog.
-3. **Append-only:** PromptVersion, GenerationRun (kể cả hỏng), ModelSnapshot, log — sai thì thêm bản đính chính trỏ `supersedes`, không sửa bản cũ.
-4. **Media không vào git:** `media://alias/…` + sha256; cấm path tuyệt đối.
-5. **View không sửa tay:** `catalog/views/prices.json`, `views/prices.md` chỉ sinh bằng `tc price current`; `tc ledger validate` sẽ bắt view lệch lịch sử.
-6. **Trạng thái phải có sự kiện đằng sau:** `Shot.status`/defect/cửa ải chỉ đổi khi có Review/Approval/AuditLog tương ứng — không sửa trường trạng thái đứng một mình.
-7. Bản ghi mẫu xem `ledger/fixtures/` — mọi trường bắt buộc phải đủ, `additionalProperties: false`.
+## Quy tắc ghi sổ bắt buộc
+
+1. **Ghi trước khi làm:** Mọi thay đổi trạng thái sản xuất phải có bản ghi sổ cái trước khi thực hiện bước tiếp theo; nếu không ghi được thì dừng lại (`BLOCKED`).
+2. **Ba trạng thái một chiều:** Tài sản chỉ đi theo thứ tự `draft` → `locked` → `approved`. Chỉ tài sản ở trạng thái `approved` mới được nạp sang giai đoạn sau. Mở khóa `locked` chỉ do chủ sở hữu tài sản thực hiện kèm bản ghi lý do trong `AuditLog`.
+3. **Append-only (không sửa lịch sử):** `PromptVersion`, `GenerationRun` (kể cả take hỏng), `ModelSnapshot`, `LicenseRecord` và các log kiểm toán không bao giờ bị sửa lùi hay xóa; khi có sai sót hoặc cập nhật, tạo bản ghi mới trỏ trường `supersedes` về bản ghi cũ.
+4. **Media không vào Git:** Chỉ lưu đường dẫn dạng `media://alias/...` kèm mã băm `sha256`; tuyệt đối không lưu đường dẫn tuyệt đối của máy cục bộ.
+5. **Không sửa tay bản chiếu dẫn xuất:** `index.db`, `catalog/views/prices.md` và `catalog/views/prices.json` chỉ được dựng lại từ file gốc qua `tc index rebuild` và `tc price current`.
+6. **Trạng thái phải gắn sự kiện:** Không sửa đơn lẻ trường trạng thái của `Shot`, `Defect` hay cửa ải; mọi chuyển đổi trạng thái phải đi kèm bản ghi `Review`, `Approval` hoặc `AuditLog` tương ứng.
+7. **Khớp chặt schema:** Đối chiếu mẫu tại `ledger/fixtures/` và chạy `tc ledger validate` sau mỗi đợt ghi để bảo đảm đủ trường bắt buộc và không có trường thừa (`additionalProperties: false`).
+
+## Cấm tuyệt đối
+
+- Không xóa hoặc ghi đè lịch sử `GenerationRun`, `PromptVersion`, `Approval` hay `AuditLog`.
+- Không sửa tay các file trong `catalog/views/` hoặc `index.db`.
+- Cấm chạy `vanguard observe` hoặc sửa `vanguard.lock` (observe là của người — fail-closed).
