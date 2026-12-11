@@ -1,16 +1,118 @@
-# catalog/models.yaml — năng lực model (M4 điền đầy đủ)
-# Ai cũng tra cứu được: model nào làm i2v/t2v/audio/lip-sync, output quyền gì.
+# catalog/models.yaml — năng lực và giới hạn các nhóm model (đối chiếu từ ch06, ch10, ch12, ch13, ch20)
+# Giá thực tế sống trong snapshot có ngày + trích đoạn nguyên văn (tangerine price current).
+verified_on: 2026-11-29
 models:
-  - id: kling-2.1
+  - id: kling-3.0
     provider: kuaishou
-    can: [i2v, t2v]
-    output_rights: commercial-with-attribution
-  - id: veo-3
-    provider: google
-    can: [t2v, i2v, audio]
+    category: video
+    can: [i2v, t2v, elements, first_last_frame, native_audio, lip_sync]
+    native_audio_langs: [zh, en, ja, ko, es]
+    vietnamese_native: false
+    max_refs: 4
     output_rights: commercial
+    notes: "Elements 2–4 ảnh; 720p 6/9 credit/s, 1080p 8/12 credit/s; Voice Control +2 credit/s."
+
+  - id: kling-4.0
+    provider: kuaishou
+    category: video
+    can: [i2v, t2v, elements, first_last_frame, keyframes, native_audio, lip_sync]
+    native_audio_langs: [zh, en, ja, ko, es, pt, de, fr, hi]
+    vietnamese_native: false
+    max_refs: 15
+    output_rights: commercial
+    notes: "Hỗ trợ tới 15 tài sản và 10 keyframe; cần khai báo vai trò @Image trong prompt."
+
+  - id: veo-3.1
+    provider: google
+    category: video
+    can: [i2v, t2v, ingredients, first_last_frame, scene_extension, native_audio]
+    vietnamese_native: false
+    max_refs: 3
+    output_rights: commercial
+    notes: "Ingredients 3 ảnh tham chiếu; bản Lite tạo clip 4/6/8s ở 720p."
+
+  - id: seedance-2.0
+    provider: bytedance
+    category: video
+    can: [i2v, t2v, multi_ref, first_last_frame, native_audio]
+    vietnamese_native: false
+    max_refs: 9
+    output_rights: commercial
+    notes: "Native audio bật mặc định (tắt được khi đi đường TTS); nhận tối đa 9 ảnh, 3 video, 3 audio."
+
+  - id: runway-gen4
+    provider: runway
+    category: video
+    can: [i2v, t2v, camera_control, aleph_edit, act_two]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Prompt câu tự nhiên; phủ định xử lý ngược (viết static camera thay no shake)."
+
+  - id: hailuo-2.3
+    provider: minimax
+    category: video
+    can: [i2v, t2v]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Mạnh về chuyển động và vật lý; không native audio; bản 02 có khung kết."
+
+  - id: vidu-q1
+    provider: shengshu
+    category: video
+    can: [i2v, t2v, ref2video]
+    vietnamese_native: false
+    max_refs: 7
+    output_rights: commercial
+    notes: "Reference to Video đánh dấu @Tên trong prompt; khuyến nghị gọn 3–5 ảnh cùng phong cách."
+
+  - id: luma-ray
+    provider: luma
+    category: video
+    can: [i2v, t2v, first_last_frame, camera_control]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Phù hợp chu trình 5-10-1: thử biến thể ở bản Fast, chốt bản cuối ở 1080p."
+
+  - id: wan-2.2
+    provider: alibaba-open
+    category: video
+    can: [i2v, t2v, lora, animate_restyle]
+    vietnamese_native: false
+    output_rights: open-weights
+    notes: "Model mở tự host; hỗ trợ LoRA nhân vật (15–30 ảnh) và Wan2.2 Animate restyle theo đoạn 77 khung."
+
+  - id: nano-banana-2
+    provider: google
+    category: image
+    can: [t2i, instruction_edit, multi_turn_edit]
+    output_rights: commercial
+    notes: "Gắn dấu nước ẩn SynthID mặc định; sinh qua AI Studio/API để tránh watermark hiển thị."
+
+  - id: nano-banana-pro
+    provider: google
+    category: image
+    can: [t2i, instruction_edit, multi_turn_edit, turnaround]
+    output_rights: commercial
+    notes: "Giữ độ giống tới 5 nhân vật và 14 vật thể; phù hợp character sheet và plate 2K/4K."
+
+  - id: seedream-4.0
+    provider: bytedance
+    category: image
+    can: [t2i, instruction_edit, outfit_swap]
+    output_rights: commercial
+    notes: "Ưu tiên tiếng Anh; giữ denoise dưới 0,6 và cố định seed; hỗ trợ tráo trang phục giữa hai ảnh."
+
   - id: elevenlabs-tts
     provider: elevenlabs
-    can: [audio]
+    category: audio
+    can: [tts, voice_cloning, voice_changer]
+    vietnamese_native: true
     output_rights: commercial
-# Quy tắc: chỉ thêm model khi có snapshot giá (§7.2) — không có giá thì không đưa vào tư vấn.
+    notes: "Tiếng Việt hỗ trợ trên Eleven v3, v4, v4 Turbo, Flash v2.5 và Turbo v2.5 (không có trên Multilingual v2)."
+
+  - id: hedra-character-3
+    provider: hedra
+    category: lip_sync
+    can: [lip_sync]
+    output_rights: commercial
+    notes: "Nhận 1–4 track audio; chất lượng phụ thuộc trực tiếp vào bản ghi TTS đầu vào."
