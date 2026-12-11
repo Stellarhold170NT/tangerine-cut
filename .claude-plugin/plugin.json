@@ -1,7 +1,8 @@
 {
   "name": "tangerine-cut",
-  "description": "Kho năng lực sản xuất phim AI: sách + sổ cái + giá + điều phối 9 GĐ",
+  "description": "Kho năng lực sản xuất phim AI: sách 24 chương, sổ cái 17 bảng, danh mục giá, 11 playbook và điều phối 9 giai đoạn",
   "version": "0.1.0",
+  "skills": "./skills",
   "commands": "./commands",
   "agents": "./agents"
 }

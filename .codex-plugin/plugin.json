@@ -1,0 +1,9 @@
+{
+  "name": "tangerine-cut",
+  "version": "0.1.0",
+  "description": "AI short-film production capability kit: 24-chapter handbook, 17-table ledger, model catalog, 11 playbooks, and 9-stage agent orchestration.",
+  "repository": "https://github.com/Stellarhold170NT/tangerine-cut",
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
