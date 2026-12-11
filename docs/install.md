@@ -22,13 +22,16 @@ Lệnh `tangerine init` khởi tạo thư mục dữ liệu cục bộ (`ledger/
 
 Chạy `tangerine init --harness antigravity` (mặc định `--scope global`):
 
-- Cài plugin `tangerine-cut` tại `~/.gemini/config/plugins/tangerine-cut/` gồm `plugin.json`, `rules/AGENTS.md` (gộp luật bất biến + vai `wutang`), 11 agent (`wutang.md` + 10 vai chuyên môn `tc-*.md`) và kỹ năng `skills/viet-prompt/`.
+- Cài plugin `tangerine-cut` tại `~/.gemini/config/plugins/tangerine-cut/` gồm `plugin.json`, `rules/AGENTS.md` (gộp luật bất biến + vai `wutang`), 11 agent (`wutang.md` + 10 vai chuyên môn `tc-*.md`) và 6 skill trong `skills/` (`viet-prompt` cùng các file `commands/tc-*.md` được đóng gói tự động thành `skills/tc-*/SKILL.md` để gọi trực tiếp qua slash command `/tc-start`, `/tc-episode`, `/tc-shot`, `/tc-review`, `/tc-attest`).
 - Truyền `--scope local` nếu chỉ muốn cài cục bộ vào `.agents/` của thư mục dự án hiện tại.
 - Với Gemini CLI ở thư mục gốc repo, `.gemini/settings.json` cũng đặt sẵn `"contextFileName": "AGENTS.md"`.
 
 ## opencode
 
-Chạy `tangerine init --harness opencode` để tạo `.opencode/opencode.json` và `AGENTS.md` (ở thư mục dự án mới) hoặc đọc trực tiếp khi mở repo.
+Chạy `tangerine init --harness opencode` để tạo `.opencode/opencode.json` và `AGENTS.md` (ở thư mục dự án mới) hoặc đọc trực tiếp khi mở repo. Kèm theo đó `harness add opencode` cài:
+- `.opencode/agent/` — `wutang` (primary, chọn trong Select agent/Tab) + 10 vai `tc-*` (subagent, gọi bằng @mention).
+- `.opencode/skill/viet-prompt/` — skill chuẩn Agent Skills, nạp tự động.
+- `.opencode/command/` — lệnh slash `/tc-start`, `/tc-episode`, `/tc-shot`, `/tc-review`, `/tc-attest`.
 
 ## codex
 

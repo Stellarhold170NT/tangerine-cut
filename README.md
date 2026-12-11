@@ -60,10 +60,10 @@ npm test
 
 Chạy `tangerine init --harness <tên>` để cài tự động cho công cụ bạn dùng (thêm `--scope local` nếu muốn cài cục bộ trong thư mục dự án thay vì plugin toàn cục). Sau khi init, thêm hoặc cập nhật harness bằng `tangerine harness add <tên>`:
 
-- **Antigravity / Gemini:** Cài plugin `tangerine-cut` vào `~/.gemini/config/plugins/tangerine-cut/` (gồm `rules/AGENTS.md` tích hợp vai điều phối `wutang`, 11 agent trong `agents/` và skill `viet-prompt`), hoặc `.agents/` khi truyền `--scope local`.
+- **Antigravity / Gemini:** Cài plugin `tangerine-cut` vào `~/.gemini/config/plugins/tangerine-cut/` (gồm `rules/AGENTS.md` tích hợp vai điều phối `wutang`, 11 agent trong `agents/` và 6 skill/lệnh slash `/viet-prompt`, `/tc-start`, `/tc-episode`, `/tc-shot`, `/tc-review`, `/tc-attest`), hoặc `.agents/` khi truyền `--scope local`.
 - **Claude Code:** Nạp bộ subagent `.claude/agents/` và manifest `.claude-plugin/`.
 - **Codex:** Nạp `.codex-plugin/` và `AGENTS.md`.
-- **OpenCode:** Nạp `.opencode/opencode.json` và `AGENTS.md`.
+- **OpenCode:** Nạp `.opencode/opencode.json` + `AGENTS.md`; `wutang` hiện trong Select agent, các vai `tc-*` là subagent (@mention), skill `viet-prompt` và lệnh `/tc-*` nạp tự động.
 - **Tất cả:** Dùng `--harness all` để cấu hình đồng thời cả bốn công cụ.
 
 ## Tài liệu tham khảo

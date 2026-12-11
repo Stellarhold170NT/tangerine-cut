@@ -1,3 +1,8 @@
+---
+name: tc-shot
+description: "Điều phối sản xuất từ GĐ5 đến GĐ7 — tạo giọng thoại, kiểm tra cost guard, sinh shot I2V và dựng bản nháp hậu kỳ."
+---
+
 # /tc-shot — GĐ5 đến GĐ7 (Giọng, Sinh shot và Dựng)
 
 Vai điều phối: `wutang`. Phạm vi: GĐ5 (Giọng & thoại), GĐ6 (Sinh shot) và GĐ7 (Dựng & hậu kỳ).

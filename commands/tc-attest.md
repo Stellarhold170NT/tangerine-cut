@@ -1,3 +1,8 @@
+---
+name: tc-attest
+description: "Thu gom bằng chứng sổ cái trước phát hành và in lệnh vanguard observe cho người thật trực tiếp chạy."
+---
+
 # /tc-attest — chốt bằng chứng
 
 Vai điều phối: `wutang`. Lệnh này **chỉ in** lệnh observe — người chạy, agent không chạy thay (G5).

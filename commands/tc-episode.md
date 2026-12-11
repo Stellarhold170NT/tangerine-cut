@@ -1,3 +1,8 @@
+---
+name: tc-episode
+description: "Điều phối tập phim từ GĐ1 đến GĐ4 — phân tích tập gốc, viết kịch bản mới, sinh ảnh mốc và khóa nhịp animatic qua Cổng 2."
+---
+
 # /tc-episode — GĐ1 đến GĐ4 (Phân tích đến Animatic được ký)
 
 Vai điều phối: `wutang`. Phạm vi: GĐ1 (Phân tích tập gốc) đến GĐ4 (Animatic & khóa nhịp).
