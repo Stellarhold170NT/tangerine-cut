@@ -1,6 +1,5 @@
-// tangerine index rebuild — index.db là chỉ mục SQLite dựng lại tất định từ file gốc (nguyên tắc 1)
-// Nạp đủ 3 lớp quan hệ: ledger (record + generation_runs), catalog/models.yaml (models),
-// và toàn bộ lịch sử giá (price_snapshots) để truy vấn SQL & thống kê.
+// tangerine index rebuild — db.sqlite là bản mirror SQLite dựng lại tất định từ file gốc (ledger/ + catalog/)
+// Mọi thao tác ghi qua CLI tự động đồng bộ lại db.sqlite để phản ánh chính xác 100% file gốc.
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
@@ -8,20 +7,31 @@ import { createRequire } from "node:module";
 import { collectRecords } from "./util.js";
 import { collectAllSnapshots } from "./tc-validate.js";
 
-export function runIndex(root) {
-  const dbPath = path.join(root, "index.db");
-  let DatabaseSync;
-  try { ({ DatabaseSync } = createRequire(import.meta.url)("node:sqlite")); }
-  catch {
-    console.error("node:sqlite không khả dụng trên Node này — bỏ qua index (file vẫn là nguồn sự thật)");
-    return 0;
+export function mirrorPath(root) {
+  return path.join(root, "db.sqlite");
+}
+
+function loadSqlite() {
+  try {
+    return createRequire(import.meta.url)("node:sqlite").DatabaseSync;
+  } catch {
+    return null;
+  }
+}
+
+export function syncMirror(root, opts = {}) {
+  const DatabaseSync = loadSqlite();
+  if (!DatabaseSync) {
+    if (!opts.quiet) console.error("node:sqlite không khả dụng trên Node này — bỏ qua db.sqlite mirror");
+    return { ok: false, records: 0, models: 0, snapshots: 0, rules: 0 };
   }
 
-  const db = new DatabaseSync(dbPath);
+  const db = new DatabaseSync(mirrorPath(root));
   db.exec(`
     DROP TABLE IF EXISTS record;
     DROP TABLE IF EXISTS models;
     DROP TABLE IF EXISTS price_snapshots;
+    DROP TABLE IF EXISTS price_rules;
     DROP TABLE IF EXISTS generation_runs;
 
     CREATE TABLE record (table_name TEXT, id TEXT, file TEXT, json TEXT);
@@ -46,6 +56,20 @@ export function runIndex(root) {
       output_rights TEXT,
       source_url TEXT,
       source_path TEXT
+    );
+    CREATE TABLE price_rules (
+      captured_date TEXT,
+      provider TEXT,
+      model TEXT,
+      mode TEXT,
+      resolution TEXT,
+      quality TEXT,
+      with_audio INTEGER,
+      billing_basis TEXT,
+      credits_per_unit REAL,
+      usd_per_unit REAL,
+      duration_range_sec TEXT,
+      max_batch_count INTEGER
     );
     CREATE TABLE generation_runs (
       run_id TEXT PRIMARY KEY,
@@ -94,9 +118,11 @@ export function runIndex(root) {
     }
   }
 
-  // 3. Full time-series price snapshots
+  // 3. Full time-series price snapshots + multi-param pricing_rules
   const insPrice = db.prepare("INSERT INTO price_snapshots VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  const insRule = db.prepare("INSERT INTO price_rules VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
   const snaps = collectAllSnapshots(root);
+  let ruleCount = 0;
   for (const s of snaps) {
     const price = Number(typeof s.price === "object" ? s.price.value : s.price);
     const unit = typeof s.price === "object" ? s.price.unit : (s.unit || "");
@@ -115,16 +141,57 @@ export function runIndex(root) {
       s.source_url || "",
       s.source_path || ""
     );
+    for (const r of (Array.isArray(s.pricing_rules) ? s.pricing_rules : [])) {
+      insRule.run(
+        s.captured_dir,
+        s.provider || "",
+        s.model || "",
+        r.mode || "",
+        r.resolution || "",
+        r.quality || "",
+        r.with_audio ? 1 : 0,
+        r.billing_basis || "",
+        typeof r.credits_per_unit === "number" ? r.credits_per_unit : null,
+        typeof r.usd_per_unit === "number" ? r.usd_per_unit : null,
+        r.duration_range_sec || "",
+        typeof r.max_batch_count === "number" ? r.max_batch_count : null
+      );
+      ruleCount++;
+    }
   }
 
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_record_id ON record (table_name, id);
     CREATE INDEX IF NOT EXISTS idx_price_model_date ON price_snapshots (model, captured_date);
+    CREATE INDEX IF NOT EXISTS idx_price_rules_lookup ON price_rules (provider, model, mode, resolution);
     CREATE INDEX IF NOT EXISTS idx_runs_snapshot ON generation_runs (model_snapshot_id, verdict);
   `);
 
   const nRec = db.prepare("SELECT COUNT(*) AS n FROM record").get().n;
   db.close();
-  console.log("index.db dựng lại: " + nRec + " bản ghi sổ cái, " + modelCount + " model, " + snaps.length + " snapshot giá");
+  if (!opts.quiet) {
+    console.log("db.sqlite đồng bộ: " + nRec + " bản ghi sổ cái, " + modelCount + " model, " + snaps.length + " snapshot giá, " + ruleCount + " quy tắc tính giá");
+  }
+  return { ok: true, records: nRec, models: modelCount, snapshots: snaps.length, rules: ruleCount };
+}
+
+export function runIndex(root) {
+  syncMirror(root, { quiet: false });
   return 0;
+}
+
+export function querySql(root, sql) {
+  const trimmed = String(sql || "").trim();
+  if (!/^(SELECT|WITH|PRAGMA)\b/i.test(trimmed)) {
+    throw new Error("Chỉ cho phép câu lệnh đọc (SELECT / WITH / PRAGMA) trên db.sqlite — mọi thao tác ghi phải đi qua CLI tangerine");
+  }
+  const DatabaseSync = loadSqlite();
+  if (!DatabaseSync) throw new Error("node:sqlite không khả dụng trên phiên bản Node này");
+  if (!fs.existsSync(mirrorPath(root))) syncMirror(root, { quiet: true });
+  const db = new DatabaseSync(mirrorPath(root), { readOnly: true });
+  try {
+    return db.prepare(trimmed).all();
+  } finally {
+    db.close();
+  }
 }

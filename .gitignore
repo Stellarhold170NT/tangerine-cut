@@ -8,16 +8,22 @@
 classification.yaml          # denylist khách cục bộ — gitignore theo thiết kế
 gitleaks-baseline.json
 
-# --- dữ liệu dự án thật: repo chính chỉ giữ fixtures (source of truth = code + schema + docs) ---
+# --- dữ liệu dự án thật & file phát sinh khi sử dụng (chỉ giữ view hiện tại + luật) ---
 ledger/projects/
 knowledge/inbox/
 archive/
 index.db
+db.sqlite
+db.sqlite-wal
+db.sqlite-shm
 *.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+tmp/
+*.log
 catalog/snapshots/
 catalog/views/*
 !catalog/views/prices.md
-!catalog/views/dreamina-models.md
 
 # --- media không vào git (D2) ---
 .media-root/

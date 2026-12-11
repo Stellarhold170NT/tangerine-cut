@@ -3,6 +3,7 @@
 // Lệnh: ledger validate | health | price current|history|add | cost guard|variance
 //       status | index rebuild | assets verify
 import { runValidate } from "../src/tc-validate.js";
+import { runLedgerAdd, runLedgerQuery, runLedgerSql } from "../src/tc-ledger.js";
 import { runPrice } from "../src/tc-price.js";
 import { runCost, runCostStats } from "../src/tc-cost.js";
 import { runIndex } from "../src/tc-index.js";
@@ -21,8 +22,21 @@ const root = process.cwd();
 try {
   switch (cmd) {
     case "ledger":
-      if (sub !== "validate") fail("dùng: tangerine ledger validate [--fixtures|--staged|--full]");
-      process.exitCode = runValidate(root, { mode: has("fixtures") ? "fixtures" : has("staged") ? "staged" : "full" });
+      if (sub === "validate") {
+        process.exitCode = runValidate(root, { mode: has("fixtures") ? "fixtures" : has("staged") ? "staged" : "full" });
+      } else if (sub === "add") {
+        const projIdx = rest.indexOf("--project");
+        const projSlug = projIdx !== -1 ? rest[projIdx + 1] : null;
+        process.exitCode = runLedgerAdd(root, pos[0], pos[1], projSlug);
+      } else if (sub === "query") {
+        const whereIdx = rest.indexOf("--where");
+        const whereExpr = whereIdx !== -1 ? rest[whereIdx + 1] : null;
+        process.exitCode = runLedgerQuery(root, pos[0], whereExpr, has("json"));
+      } else if (sub === "sql") {
+        process.exitCode = runLedgerSql(root, pos[0], has("json"));
+      } else {
+        fail("dùng: tangerine ledger validate [--fixtures|--staged|--full] | add <bảng> <file> [--project <slug>] | query [bảng] [--where k=v] [--json] | sql \"<SELECT ...>\"");
+      }
       break;
     case "health": {
       const r = runHealth(root);
@@ -62,14 +76,19 @@ try {
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
       console.log("  tangerine ledger validate [--fixtures|--staged|--full]");
-      console.log("  tangerine health                      # bitmask tổng trạng thái");
-      console.log("  tangerine price current [--json]      # xem giá hiện hành (view dẫn xuất)");
-      console.log("  tangerine price history <provider>    # lịch sử snapshot của một nhà");
-      console.log("  tangerine price add <file.yaml>       # nhập giá tay — excerpt + verified_by: human bắt buộc");
-      console.log("  tangerine status [episode]            # cửa ải hiện tại, hạn, defect mở");
-      console.log("  tangerine cost guard <model> <qty>    # cổng ngân sách trước khi đề nghị chi tiền");
-      console.log("  tangerine index rebuild               # dựng lại index.db từ file");
-      console.log("  tangerine assets verify               # đối chiếu media:// + sha256");
+      console.log("  tangerine ledger add <bảng> <file> [--project <slug>]  # ghi có kiểm định + đồng bộ db.sqlite");
+      console.log("  tangerine ledger query [bảng] [--where k=v] [--json]   # truy vấn từ db.sqlite");
+      console.log("  tangerine ledger sql \"<SELECT ...>\" [--json]           # truy vấn SQL chỉ đọc trên db.sqlite");
+      console.log("  tangerine health                                       # bitmask tổng trạng thái");
+      console.log("  tangerine price current [--json]                       # dựng catalog/views/prices.md + đồng bộ db.sqlite");
+      console.log("  tangerine price compare [nhóm]                         # so sánh giá quy đổi USD");
+      console.log("  tangerine price history <provider>                     # lịch sử snapshot của một nhà");
+      console.log("  tangerine price add <file.yaml>                        # nhập giá tay + dựng view + đồng bộ db.sqlite");
+      console.log("  tangerine status [episode]                             # cửa ải hiện tại, hạn, defect mở");
+      console.log("  tangerine cost guard <model> <qty>                     # cổng ngân sách trước khi đề nghị chi tiền");
+      console.log("  tangerine cost stats                                   # thống kê yield và chi phí lãng phí theo model");
+      console.log("  tangerine index rebuild                                # đồng bộ lại db.sqlite từ ledger/ và catalog/");
+      console.log("  tangerine assets verify                                # đối chiếu media:// + sha256");
       process.exitCode = cmd ? 2 : 0;
   }
 } catch (e) {

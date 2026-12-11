@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { collectAllSnapshots, rebuildPrices, snapshotsDir, snapshotsRel, viewsDir } from "./tc-validate.js";
+import { syncMirror } from "./tc-index.js";
 
 const AGE = { green: 7, yellow: 14 };
 
@@ -36,7 +37,9 @@ function addSnapshot(root, file) {
   const viewDir = viewsDir(root);
   fs.mkdirSync(viewDir, { recursive: true });
   fs.writeFileSync(path.join(viewDir, "prices.json"), JSON.stringify(rebuilt, null, 2) + "\n");
-  console.log("✓ snapshot vào " + path.relative(root, dest) + " — view dựng lại từ " + rebuilt.models.length + " model");
+  runPrice(root, "current");
+  syncMirror(root, { quiet: true });
+  console.log("✓ snapshot vào " + path.relative(root, dest) + " — view và db.sqlite đã đồng bộ (" + rebuilt.models.length + " model)");
   return 0;
 }
 
@@ -88,8 +91,34 @@ export function runPrice(root, sub, arg) {
         + " | " + m.captured_dir + " | " + age + " ngày | " + (m.source_path || "") + " |"
       );
     }
+    const ruleLines = [];
+    for (const m of rebuilt.models) {
+      for (const r of (Array.isArray(m.pricing_rules) ? m.pricing_rules : [])) {
+        ruleLines.push(
+          "| " + (m.provider || "-") + " | " + m.model + " | " + (r.mode || "-")
+          + " | " + (r.resolution || "-") + " | " + (r.quality || "-")
+          + " | " + (r.with_audio ? "Có" : "Không")
+          + " | " + (r.billing_basis || "-")
+          + " | " + (r.credits_per_unit ?? "-")
+          + " | " + (r.usd_per_unit ?? "-")
+          + " | " + (r.duration_range_sec || "-")
+          + " | " + (r.max_batch_count ?? "-") + " |"
+        );
+      }
+    }
+    if (ruleLines.length) {
+      lines.push(
+        "",
+        "## Ma trận tính credit và USD theo cấu hình (`pricing_rules`)",
+        "",
+        "| Nhà cung cấp | Model | Chế độ | Độ phân giải | Chất lượng | Âm thanh | Cách tính | Credit/đơn vị | USD/đơn vị | Thời lượng (s) | Lô tối đa |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+        ...ruleLines
+      );
+    }
     lines.push("", "Cờ tuổi giá: `🟢` ≤ 7 ngày · `🟡` 8–14 ngày (`stale_price`) · `🔴` > 14 ngày — chạy `tangerine price refresh` hoặc `tangerine price add` trước khi tư vấn.");
     fs.writeFileSync(path.join(viewDir, "prices.md"), lines.join("\n") + "\n");
+    syncMirror(root, { quiet: true });
     if (process.argv.includes("--json")) console.log(JSON.stringify(rebuilt, null, 2));
     else console.log("✓ prices.json + prices.md dựng lại từ " + rebuilt.models.length + " model → " + path.relative(root, viewDir));
     return 0;

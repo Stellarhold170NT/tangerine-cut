@@ -1,41 +1,146 @@
-# Fixture giá mẫu — CapCut AI & Dreamina (ByteDance), đối chiếu từ ch10 & ch14.
+# Fixture giá chuẩn hóa — CapCut AI & Dreamina (ByteDance)
+# Mọi con số là kiểu số thuần để nạp vào index.db (bảng price_snapshots + price_rules) và dựng catalog/views/prices.md.
 captured: "20261210"
-provider: capcut-dreamina
-source_url: "https://www.capcut.com/pricing"
+provider: dreamina
+source_url: "https://dreamina.capcut.com/"
 models:
+  - model: dreamina-plan-basic
+    tier: basic_us_monthly
+    price: 15
+    unit: usd_month
+    normalized_usd: 0.00952
+    normalized_unit: usd_per_credit
+    excerpt: "Basic plan $15/month for 1,575 credits"
+    verified_by: human
+    output_rights: commercial
+  - model: dreamina-plan-standard
+    tier: standard_us_monthly
+    price: 36
+    unit: usd_month
+    normalized_usd: 0.00927
+    normalized_unit: usd_per_credit
+    excerpt: "Standard plan $36/month for 3,885 credits"
+    verified_by: human
+    output_rights: commercial
   - model: capcut-pro
-    tier: pro_monthly_us
+    tier: pro_us_monthly
     price: 19.99
     unit: usd_month
     normalized_usd: 19.99
     normalized_unit: usd_month
-    excerpt: "\"CapCut Pro $19.99/month including 1,200 AI credits/month\""
+    excerpt: "CapCut Pro $19.99/month including 1,200 AI credits/month"
     verified_by: human
     output_rights: commercial
+  - model: seedance_2.5
+    tier: 720p_5s
+    price: 37
+    unit: credits_per_sec
+    normalized_usd: 0.343
+    normalized_unit: usd_per_sec
+    excerpt: "Seedance 2.5 720p 5s ~185 credits (~37 credits/sec)"
+    verified_by: human
+    output_rights: commercial
+    pricing_rules:
+      - mode: i2v
+        resolution: 720p
+        quality: standard
+        with_audio: true
+        billing_basis: per_second
+        credits_per_unit: 37
+        usd_per_unit: 0.343
+        duration_range_sec: "4-30"
+        max_batch_count: 4
+  - model: seedance_2.0
+    tier: 720p_5s
+    price: 17
+    unit: credits_per_sec
+    normalized_usd: 0.158
+    normalized_unit: usd_per_sec
+    excerpt: "Seedance 2.0 720p 5s ~85 credits (~17 credits/sec)"
+    verified_by: human
+    output_rights: commercial
+    pricing_rules:
+      - mode: i2v
+        resolution: 720p
+        quality: standard
+        with_audio: true
+        billing_basis: per_second
+        credits_per_unit: 17
+        usd_per_unit: 0.158
+        duration_range_sec: "4-15"
+        max_batch_count: 4
+  - model: seedance_2.0_fast
+    tier: 720p_5s
+    price: 8
+    unit: credits_per_sec
+    normalized_usd: 0.074
+    normalized_unit: usd_per_sec
+    excerpt: "Seedance 2.0 Fast 720p 5s ~40 credits (~8 credits/sec)"
+    verified_by: human
+    output_rights: commercial
+    pricing_rules:
+      - mode: i2v
+        resolution: 720p
+        quality: fast
+        with_audio: true
+        billing_basis: per_second
+        credits_per_unit: 8
+        usd_per_unit: 0.074
+        duration_range_sec: "4-15"
+        max_batch_count: 4
+  - model: seedance_2.0_mini
+    tier: 720p_5s
+    price: 5
+    unit: credits_per_sec
+    normalized_usd: 0.046
+    normalized_unit: usd_per_sec
+    excerpt: "Seedance 2.0 Mini 720p 5s ~25 credits (~5 credits/sec)"
+    verified_by: human
+    output_rights: commercial
+    pricing_rules:
+      - mode: i2v
+        resolution: 720p
+        quality: mini
+        with_audio: true
+        billing_basis: per_second
+        credits_per_unit: 5
+        usd_per_unit: 0.046
+        duration_range_sec: "4-15"
+        max_batch_count: 4
   - model: seedance-2.0-mini-capcut
     tier: 480p
     price: 0.007
     unit: usd_per_sec
     normalized_usd: 0.007
     normalized_unit: usd_per_sec
-    excerpt: "\"Seedance 2.0 Mini 480p inside CapCut Pro from $0.007/sec\""
+    excerpt: "Seedance 2.0 Mini 480p inside CapCut Pro from $0.007/sec"
     verified_by: human
     output_rights: commercial
-  - model: dreamina-image
-    tier: seedream_4_0_flat
-    price: 0.03
-    unit: usd_per_image
-    normalized_usd: 0.03
+    pricing_rules:
+      - mode: i2v
+        resolution: 480p
+        quality: mini
+        with_audio: false
+        billing_basis: per_second
+        credits_per_unit: 1
+        usd_per_unit: 0.007
+        duration_range_sec: "4-15"
+        max_batch_count: 4
+  - model: seedream_5.0_pro
+    tier: 2k_standard
+    price: 10
+    unit: credits_per_image
+    normalized_usd: 0.0927
     normalized_unit: usd_per_image
-    excerpt: "\"Seedream 4.0 flat $0.03 per image across 1K-4K\""
+    excerpt: "Seedream 1K-2K/Pro ~6-10 credits per image"
     verified_by: human
     output_rights: commercial
-  - model: dreamina-video
-    tier: seedance_1_0_pro_720p
-    price: 0.0243
-    unit: usd_per_sec
-    normalized_usd: 0.0243
-    normalized_unit: usd_per_sec
-    excerpt: "\"Seedance 1.0 Pro 720p $0.0243 per second\""
-    verified_by: human
-    output_rights: commercial
+    pricing_rules:
+      - mode: t2i
+        resolution: 2K
+        quality: pro
+        with_audio: false
+        billing_basis: per_image
+        credits_per_unit: 10
+        usd_per_unit: 0.0927
+        max_batch_count: 4
