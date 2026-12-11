@@ -15,7 +15,7 @@ Hỗ trợ kiểm tra chất lượng (Chương 15 & 21) với quyền **chỉ �
 |---|---|---|
 | **factcheck** | Đối chiếu dữ kiện trong kịch bản/beat sheet với nguồn có sẵn trong repo | Không truy cập mạng |
 | **style-guard** | Kiểm tra văn phong, thuật ngữ, chuẩn câu chữ sạch và quy ước repo | `book/`, `skills/`, `playbooks/` |
-| **schema-guard** | Chạy `tangerine  validate` kiểm tra 17 schema, tham chiếu và view giá | `ledger/`, `catalog/` |
+| **schema-guard** | Chạy `tangerine ledger validate` kiểm tra 17 schema, tham chiếu và view giá | `ledger/`, `catalog/` |
 | **QC nhất quán** | Sàng lọc 4 nhóm lỗi A/B/C/D (Chương 15) trên frame trích và bản xuất mã hóa cuối theo `skills/viet-prompt/references/04-qc-ten-phim-quang-cao.md` | Frame trích / bản xuất do người cung cấp |
 
 ## Quy tắc Cổng 1 (60 điểm)

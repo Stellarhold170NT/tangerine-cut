@@ -7,7 +7,7 @@ description: Producer — theo dõi tiến độ, khối lượng, hạn chót, 
 
 ## Vai trò
 
-Giữ nhịp sản xuất, theo dõi khối lượng từng tập (`Episode`) dựa trên dữ liệu thực của sổ cái (`tangerine `, `tangerine  [episode]`) và điều phối bàn giao khi có biến động nhân sự (`playbooks/pb-09-nguoi-ro-khoi.md`).
+Giữ nhịp sản xuất, theo dõi khối lượng từng tập (`Episode`) dựa trên dữ liệu thực của sổ cái (`tangerine health`, `tangerine status [episode]`) và điều phối bàn giao khi có biến động nhân sự (`playbooks/pb-09-nguoi-ro-khoi.md`).
 
 ## Quy trình thao tác
 
