@@ -2,6 +2,7 @@
 // allow | needs_approval | deny | stale_price
 import fs from "node:fs";
 import path from "node:path";
+import YAML from "yaml";
 import { rebuildPrices } from "./tc-validate.js";
 
 export function runCost(root, opts) {
@@ -23,9 +24,12 @@ export function runCost(root, opts) {
     console.log("stale_price — giá " + m.model + " đã " + age + " ngày (>7). Quét lại trước khi tư vấn (§7.4)");
     return 1;
   }
+  // snapshot ghi price là số + unit; chấp nhận cả dạng object {value, unit}
+  const price = Number(typeof m.price === "object" ? m.price.value : m.price);
+  const unit = typeof m.price === "object" ? m.price.unit : m.unit;
   // ngân sách: đọc Project đầu tiên trong ledger (v1: một phim đang chạy)
   const budget = readBudget(root);
-  const estUsd = m.price.value * (m.price.unit === "usd_per_credit" ? qty : qty);
+  const estUsd = price * qty;
   if (budget != null && estUsd > budget) {
     console.log("deny — ước tính " + estUsd.toFixed(2) + " USD vượt trần dự án " + budget
       + " USD. Người phải ghi DecisionLog nâng trần (§6.3 cổng ngân sách)");
@@ -36,8 +40,8 @@ export function runCost(root, opts) {
       + " USD. Cần người duyệt");
     return 1;
   }
-  console.log("allow — ước tính " + estUsd.toFixed(2) + " USD (" + m.price.value + " "
-    + m.price.unit + " × " + qty + "), giá thu " + m.captured_dir + " (" + age + " ngày)");
+  console.log("allow — ước tính " + estUsd.toFixed(2) + " USD (" + price + " "
+    + unit + " × " + qty + "), giá thu " + m.captured_dir + " (" + age + " ngày)");
   return 0;
 }
 
@@ -48,7 +52,6 @@ function readBudget(root) {
     const f = path.join(projRoot, p, "project", "project.yaml");
     if (fs.existsSync(f)) {
       try {
-        const YAML = y();
         const doc = YAML.parse(fs.readFileSync(f, "utf8").replace(/^#[^\n]*\n/gm, ""));
         if (doc && doc.budget && doc.budget.total_usd != null) return doc.budget.total_usd;
       } catch { /* ignore */ }
@@ -56,4 +59,3 @@ function readBudget(root) {
   }
   return null;
 }
-import * as y from "yaml";
