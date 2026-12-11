@@ -1,0 +1,11 @@
+# vanguard store — tangerine-cut
+version: 1
+discovery:
+  include:
+    - "ch*.md"
+    - "pb-*.md"
+    - "vn-*.md"
+doc_roots:
+  - path: "book/manuscript"
+  - path: "playbooks"
+  - path: "catalog/legal"
