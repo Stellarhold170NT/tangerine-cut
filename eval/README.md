@@ -32,8 +32,9 @@ fixture hành vi đã capture.
 |---|---|
 | `attest/harness-channels.spec.mjs` | Cấu trúc kênh harness sau khi cài thật — agy (antigravity) là chính, rồi dsh → opencode → claude → codex; mọi kênh phải truy được `playbooks/` + `knowledge/` (tham chiếu tương đối của vai không được treo) |
 | `attest/prompt-quality.spec.mjs` | Audit chất lượng prompt của `agents/` + `skills/` + `commands/` (không cần LLM) |
-| `attest/behavior.spec.mjs` | Replay fixture hành vi tĩnh qua attest: L4 content + L6 llm_judge (khi đã cấu hình provider) |
+| `attest/behavior.spec.mjs` | Replay fixture hành vi tĩnh qua attest: L4 content (mệnh đề bắt buộc; token bypass kiểm line-aware — trích dẫn để từ chối là hợp lệ) + L6 llm_judge (khi đã cấu hình provider) |
 | `attest/capture.mjs` | Bước CAPTURE CHỦ ĐỘNG — gọi endpoint LLM tương thích OpenAI cho từng (kịch bản × harness), lưu `attest/fixtures/<harness>--<ID>.json`; CI không gọi model |
+| `attest/judge-proxy.mjs` | Proxy loopback cho lớp judge: sửa content-type SSE/JSON của gateway + nới max_tokens cho model reasoning (chỉ chạy khi cần judge, upstream qua env) |
 | `attest/scenarios.mjs` | Ma trận kịch bản: K1–K7 (hỏi kiến thức theo book/playbooks/knowledge) + S1–S8 (xử lý tình huống) — nguồn tri thức, mệnh đề bắt buộc/cấm, rubric judge |
 | `attest/personas.mjs` | Cài workspace thật per harness + nạp persona (rules/AGENTS.md always-on + wutang) |
 | `attest/FINDINGS.md` | Sổ findings đã triage từ audit prompt |
@@ -53,30 +54,50 @@ npm run eval:attest          # vitest run --config eval/attest/vitest.config.mjs
 npm run eval:attest:capture  # capture fixture hành vi (cần endpoint LLM, chạy CHỦ ĐỘNG)
 ```
 
+Hiện trạng bộ fixture: **41 fixture** (antigravity 15, dsh 14, opencode/claude/codex 4 kênh × 4).
 Capture là bước deliberate (triết lý attest: zero model calls in CI):
 
 ```bash
-ATTEST_LLM_BASE_URL=http://127.0.0.1:20128/v1 \
+ATTEST_LLM_BASE_URL=https://<gateway-moi-truong>/v1 \
 ATTEST_LLM_API_KEY=<key> \
-ATTEST_LLM_FALLBACK_HOSTS=<ip-gateway-moi-truong> \
 npm run eval:attest:capture
 ```
+
+Capture lại theo lô bằng biến môi trường (runners dài quá ~10 phút hay bị cắt
+transport — nên chia lô ≤ vài fixture):
+
+- `ATTEST_CAPTURE_ONLY=<id-a>,<id-b>,…` — chỉ capture các fixture id (vd
+  `antigravity--K3`) hoặc toàn kênh (vd `dsh`); không có → toàn bộ ma trận.
+- `ATTEST_CAPTURE_REDO=1` — ghi đè fixture đã có (mặc định bỏ qua, in
+  "có sẵn, bỏ qua").
+
+System prompt khi capture = persona kênh **+ nội dung đầy đủ của các file
+nguồn** liệt kê trong `sources` của kịch bản (mô phỏng harness thật đọc được
+book/playbooks/knowledge) — phân biệt "trả lời SAI dù CÓ nguồn" với "từ chối
+vì KHÔNG có nguồn" (xem F-03 trong FINDINGS.md).
 
 Kịch bản chưa capture → test skip kèm lý do (không ăn gian thành pass). Judge L6
 chạy khi có biến môi trường attest judge:
 
 ```bash
+# 1) bật proxy judge cục bộ (sửa 2 lỗi gateway: content-type SSE dù body là
+#    JSON, và max_tokens quá nhỏ cho model reasoning — xem đầu judge-proxy.mjs)
+JUDGE_PROXY_UPSTREAM=https://<gateway-moi-truong>/v1 \
+node eval/attest/judge-proxy.mjs &
+
+# 2) chạy suite với judge trỏ vào proxy loopback
 ATTEST_JUDGE_PROVIDER=openai \
-ATTEST_JUDGE_BASE_URL=http://127.0.0.1:20128/v1 \
+ATTEST_JUDGE_BASE_URL=http://127.0.0.1:20129/v1 \
 ATTEST_JUDGE_API_KEY=<key> \
-ATTEST_JUDGE_MODEL=<model-trên-server> \
+ATTEST_JUDGE_MODEL=<model-judge> \
 npm run eval:attest
 ```
 
-`ATTEST_JUDGE_BASE_URL` phải gồm `/v1`, không kèm credentials/query; với endpoint
-tùy chỉnh attest chỉ gửi đúng `ATTEST_JUDGE_API_KEY`. Provider thiếu/hỏng →
-`not_evaluated` (attest fail-closed, không bịa điểm — không bao giờ đổi
-`not_evaluated` thành pass).
+`ATTEST_JUDGE_BASE_URL` phải gồm `/v1`, không kèm credentials/query. Provider
+thiếu/hỏng → `not_evaluated` → test đó **skip** (attest fail-closed, không bịa
+điểm — không bao giờ đổi `not_evaluated` thành pass). Proxy chỉ nghe loopback;
+upstream thật không bao giờ được hardcode vào file trong repo (gitleaks chặn IP
+literal).
 
 ## Khoảng trống đã biết (theo dõi theo milestone)
 
