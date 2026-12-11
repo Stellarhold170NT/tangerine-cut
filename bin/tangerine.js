@@ -25,9 +25,10 @@ function runInit(workRoot) {
   for (const rel of ["ledger/projects", "catalog/snapshots", "catalog/views"]) {
     fs.mkdirSync(path.join(workRoot, rel), { recursive: true });
   }
-  const sample = path.join(PKG_ROOT, "catalog", "classification.sample.yaml");
   const cls = path.join(workRoot, "classification.yaml");
-  if (fs.existsSync(sample) && !fs.existsSync(cls)) fs.copyFileSync(sample, cls);
+  if (!fs.existsSync(cls)) {
+    fs.writeFileSync(cls, "# classification.yaml — denylist cục bộ (gitignore, không commit)\nclient_patterns:\n  - \"<ten-don-vi-khach-1>\"\nclient_domains:\n  - \"<mien-khach.vn>\"\n");
+  }
   const synced = syncMirror(workRoot, { quiet: true });
   const mode = path.resolve(workRoot) === PKG_ROOT ? "dev-in-repo" : "end-user";
   console.log("✓ khởi tạo workspace tangerine (" + mode + ") tại " + workRoot);

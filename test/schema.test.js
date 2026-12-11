@@ -34,7 +34,7 @@ test("đúng 17 schema (14 bảng ch08 + 3 bổ sung)", () => {
 function stripComments(raw) { return raw.replace(/^#[^\n]*\n/gm, ""); }
 
 test("mọi fixture khớp schema", () => {
-  const dir = path.join(ROOT, "ledger/fixtures");
+  const dir = path.join(ROOT, "test/fixtures/ledger");
   for (const [fname, table] of Object.entries(TABLE_BY_FILE)) {
     const validate = ajv.getSchema(table + ".schema.json");
     assert.ok(validate, "schema tồn tại: " + table);
@@ -50,7 +50,7 @@ test("mọi fixture khớp schema", () => {
 });
 
 test("generation_run khớp chéo shot/prompt/model_snapshot", () => {
-  const dir = path.join(ROOT, "ledger/fixtures");
+  const dir = path.join(ROOT, "test/fixtures/ledger");
   const run = JSON.parse(fs.readFileSync(path.join(dir, "generation-run.jsonl"), "utf8"));
   const shot = parseYAML(stripComments(fs.readFileSync(path.join(dir, "shot.yaml"), "utf8")));
   const ms = parseYAML(stripComments(fs.readFileSync(path.join(dir, "model-snapshot.yaml"), "utf8")));
@@ -60,7 +60,7 @@ test("generation_run khớp chéo shot/prompt/model_snapshot", () => {
 });
 
 test("media path chỉ media://alias — cấm path tuyệt đối", () => {
-  const dir = path.join(ROOT, "ledger/fixtures");
+  const dir = path.join(ROOT, "test/fixtures/ledger");
   const gen = JSON.parse(fs.readFileSync(path.join(dir, "generation-run.jsonl"), "utf8"));
   assert.ok(gen.result.path.startsWith("media://"));
   assert.doesNotMatch(gen.result.path, /^\//);
