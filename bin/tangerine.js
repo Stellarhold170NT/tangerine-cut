@@ -79,12 +79,16 @@ try {
       if (sub === "guard") {
         const model = pos[0];
         const qty = Number(pos[1] || "0");
-        process.exitCode = runCost(root, { model, qty });
+        const modeIdx = rest.indexOf("--mode");
+        const resIdx = rest.indexOf("--resolution");
+        const mode = modeIdx !== -1 ? rest[modeIdx + 1] : null;
+        const resolution = resIdx !== -1 ? rest[resIdx + 1] : null;
+        process.exitCode = runCost(root, { model, qty, mode, resolution });
       } else if (sub === "stats") {
         process.exitCode = runCostStats(root);
       } else if (sub === "variance") {
         fail("tangerine cost variance: M4 — so hiến chương với GenerationRun");
-      } else fail("dùng: tangerine cost guard <model> <qty> | stats | variance");
+      } else fail("dùng: tangerine cost guard <model> <qty> [--mode <m>] [--resolution <r>] | stats | variance");
       break;
     case "index":
       if (sub !== "rebuild") fail("dùng: tangerine index rebuild");

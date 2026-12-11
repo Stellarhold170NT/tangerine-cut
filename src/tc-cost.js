@@ -37,8 +37,10 @@ export function runCostStats(root) {
 export function runCost(root, opts) {
   const model = opts.model;
   const qty = Number(opts.qty || "0");
+  const mode = opts.mode || null;
+  const resolution = opts.resolution || null;
   if (!model || !qty) {
-    console.error("dùng: tangerine cost guard <model> <số-lượng>");
+    console.error("dùng: tangerine cost guard <model> <số-lượng> [--mode <chế-độ>] [--resolution <độ-phân-giải>]");
     return 2;
   }
   const prices = rebuildPrices(root);
@@ -53,12 +55,63 @@ export function runCost(root, opts) {
     console.log("stale_price — giá " + m.model + " đã " + age + " ngày (>7). Quét lại trước khi tư vấn (§7.4)");
     return 1;
   }
-  // snapshot ghi price là số + unit; chấp nhận cả dạng object {value, unit}
-  const price = Number(typeof m.price === "object" ? m.price.value : m.price);
-  const unit = typeof m.price === "object" ? m.price.unit : m.unit;
-  // ngân sách: đọc Project đầu tiên trong ledger (v1: một phim đang chạy)
+
+  let unitPrice = Number(typeof m.price === "object" ? m.price.value : m.price);
+  let unit = typeof m.price === "object" ? m.price.unit : (m.unit || "");
+  let isUsd = /^usd/i.test(unit) || typeof m.normalized_usd === "number";
+  let usdRate = /^usd/i.test(unit) ? unitPrice : (typeof m.normalized_usd === "number" ? m.normalized_usd : null);
+  let nonUsdCurrency = /token/i.test(unit) ? "token" : (/credit/i.test(unit) && !/^usd/i.test(unit) ? "credit" : null);
+
+  if (mode || resolution) {
+    const rules = Array.isArray(m.pricing_rules) ? m.pricing_rules : [];
+    const matched = rules.find(function (r) {
+      const okMode = !mode || String(r.mode || "").toLowerCase() === mode.toLowerCase();
+      const okRes = !resolution || String(r.resolution || "").toLowerCase() === resolution.toLowerCase();
+      return okMode && okRes;
+    });
+    if (!matched) {
+      console.log("deny — chưa có quy tắc giá cho cấu hình " + model
+        + " (mode=" + (mode || "*") + ", resolution=" + (resolution || "*")
+        + "). Đo giá thật và nhập qua tangerine price add trước (fail closed)");
+      return 1;
+    }
+    if (typeof matched.usd_per_unit === "number") {
+      unitPrice = matched.usd_per_unit;
+      usdRate = matched.usd_per_unit;
+      unit = "usd_" + (matched.billing_basis || "unit");
+      isUsd = true;
+      nonUsdCurrency = null;
+    } else if (typeof matched.tokens_per_unit === "number") {
+      unitPrice = matched.tokens_per_unit;
+      usdRate = null;
+      unit = "tokens_" + (matched.billing_basis || "unit");
+      isUsd = false;
+      nonUsdCurrency = "token";
+    } else if (typeof matched.credits_per_unit === "number") {
+      unitPrice = matched.credits_per_unit;
+      usdRate = null;
+      unit = "credits_" + (matched.billing_basis || "unit");
+      isUsd = false;
+      nonUsdCurrency = "credit";
+    }
+  }
+
   const budget = readBudget(root);
-  const estUsd = price * qty;
+  if (!isUsd || usdRate == null) {
+    const estUnits = unitPrice * qty;
+    const label = nonUsdCurrency || unit || "unit";
+    if (budget != null) {
+      console.log("needs_approval — ước tính " + estUnits + " " + label + " (" + unitPrice + " "
+        + unit + " × " + qty + ") nhưng thiếu tỷ giá quy đổi sang USD để kiểm trần dự án "
+        + budget + " USD. Bổ sung usd_per_unit / normalized_usd qua tangerine price add");
+      return 1;
+    }
+    console.log("allow — ước tính " + estUnits + " " + label + " (" + unitPrice + " "
+      + unit + " × " + qty + ", chưa có tỷ giá USD), giá thu " + m.captured_dir + " (" + age + " ngày)");
+    return 0;
+  }
+
+  const estUsd = usdRate * qty;
   if (budget != null && estUsd > budget) {
     console.log("deny — ước tính " + estUsd.toFixed(2) + " USD vượt trần dự án " + budget
       + " USD. Người phải ghi DecisionLog nâng trần (§6.3 cổng ngân sách)");
@@ -69,7 +122,7 @@ export function runCost(root, opts) {
       + " USD. Cần người duyệt");
     return 1;
   }
-  console.log("allow — ước tính " + estUsd.toFixed(2) + " USD (" + price + " "
+  console.log("allow — ước tính " + estUsd.toFixed(2) + " USD (" + usdRate + " "
     + unit + " × " + qty + "), giá thu " + m.captured_dir + " (" + age + " ngày)");
   return 0;
 }
