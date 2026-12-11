@@ -1,4 +1,4 @@
-// tangerine init [--harness antigravity|claude|codex|opencode|all] [--scope global|local]
+// tangerine init [--harness antigravity|claude|codex|opencode|dsh|all] [--scope global|local]
 // Tự động khởi tạo workspace dữ liệu cục bộ VÀ cài đặt tích hợp cho harness đã chọn.
 import fs from "node:fs";
 import os from "node:os";
@@ -225,6 +225,62 @@ function installOpencodeSkillCommands(workRoot) {
   return count;
 }
 
+// DSH home (design §11 kênh 3): `$DSH_HOME` nếu đặt (hỗ trợ tiền tố `~`),
+// mặc định `~/.dsh` — khớp resolveDshHome của @deepseek-ai/dsh-home-paths.
+function dshHomeDir() {
+  const envHome = process.env.DSH_HOME;
+  if (envHome && envHome.trim()) {
+    const expanded = envHome.startsWith("~")
+      ? path.join(os.homedir(), envHome.slice(1))
+      : envHome;
+    return path.resolve(expanded);
+  }
+  return path.join(os.homedir(), ".dsh");
+}
+
+// Cài tích hợp DeepSeek Harness (DSH). DSH nạp skill tự động từ hai gốc qua
+// provider filesystem (`dsh-skill-filesystem`):
+//   - local:  <workspace>/.dsh/skills/   (rank 100 — cao nhất)
+//   - global: $DSH_HOME/skills/          (rank 400)
+// Kèm AGENTS.md ở root workspace — DSH đọc AGENTS.md làm chỉ dẫn agent mặc định
+// (agent-instructions), và `agents/` để vai `tc-*` truy được khi điều phối.
+// Không đụng `~/.dsh/AGENTS.md` (chỉ dẫn toàn cục của người dùng).
+function installDsh(workRoot, scope) {
+  const skillsDir = scope === "local"
+    ? path.join(workRoot, ".dsh", "skills")
+    : path.join(dshHomeDir(), "skills");
+  fs.mkdirSync(skillsDir, { recursive: true });
+
+  // Copy skills/ (bundle thư mục SKILL.md — format gốc DSH).
+  const skillsSrc = path.join(PKG_ROOT, "skills");
+  let skillCount = 0;
+  if (fs.existsSync(skillsSrc)) {
+    for (const e of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      copyTree(path.join(skillsSrc, e.name), path.join(skillsDir, e.name));
+      skillCount++;
+    }
+  }
+  // Compile commands/tc-*.md → skills/tc-*/SKILL.md (slash-command của DSH).
+  const cmdSkillCount = installCommandSkills(skillsDir);
+
+  let agentCount = 0;
+  if (scope === "local") {
+    installWorkspaceFile(workRoot, "AGENTS.md");
+    installWorkspaceFile(workRoot, "agents");
+    const agentsSrc = path.join(workRoot, "agents");
+    if (fs.existsSync(agentsSrc)) {
+      agentCount = fs.readdirSync(agentsSrc).filter((f) => f.endsWith(".md")).length;
+    }
+  }
+
+  const target = scope === "local" ? ".dsh/skills/ + AGENTS.md + agents/" : skillsDir;
+  console.log("  ✓ harness dsh (" + scope + ") → " + target + " (" + (skillCount + cmdSkillCount) + " skill/slash-command" + (scope === "local" ? ", " + agentCount + " agent" : "") + ")");
+  if (scope !== "local") {
+    console.log("    vai chuyên môn + slash-command sẵn sàng thêm qua bundle .dsh-plugin/ (xem .dsh-plugin/README.md)");
+  }
+}
+
 function installWorkspaceFile(workRoot, relPath) {
   if (path.resolve(workRoot) === PKG_ROOT) return;
   const src = path.join(PKG_ROOT, relPath);
@@ -243,7 +299,7 @@ export function runInit(workRoot, opts = {}) {
   const marks = [path.join(workRoot, "classification.yaml"), path.join(workRoot, "db.sqlite")];
   if (marks.some(function (m) { return fs.existsSync(m); })) {
     console.error("✗ workspace đã init tại " + workRoot + " — init chỉ chạy một lần.");
-    console.error("  để thêm/cập nhật harness: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+    console.error("  để thêm/cập nhật harness: tangerine harness add <antigravity|claude|codex|opencode|dsh|all> [--scope global|local]");
     return 2;
   }
   for (const rel of ["ledger/projects", "catalog/snapshots", "catalog/views"]) {
@@ -261,7 +317,7 @@ export function runInit(workRoot, opts = {}) {
 
   const harness = opts.harness ? String(opts.harness).toLowerCase() : null;
   if (!harness) {
-    console.log("  gợi ý: cài tự động cho AI harness bằng `tangerine init --harness antigravity|claude|codex|opencode|all`");
+    console.log("  gợi ý: cài tự động cho AI harness bằng `tangerine init --harness antigravity|claude|codex|opencode|dsh|all`");
     return 0;
   }
   return installHarnessList(workRoot, harness, opts.scope);
@@ -277,7 +333,7 @@ export function runHarnessAdd(workRoot, opts = {}) {
   }
   const harness = opts.harness ? String(opts.harness).toLowerCase() : null;
   if (!harness) {
-    console.error("dùng: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+    console.error("dùng: tangerine harness add <antigravity|claude|codex|opencode|dsh|all> [--scope global|local]");
     return 2;
   }
   return installHarnessList(workRoot, harness, opts.scope);
@@ -286,7 +342,7 @@ export function runHarnessAdd(workRoot, opts = {}) {
 function installHarnessList(workRoot, harness, scope) {
   const scopeArg = scope === "local" ? "local" : "global";
   const list = harness === "all"
-    ? ["antigravity", "claude", "codex", "opencode"]
+    ? ["antigravity", "claude", "codex", "opencode", "dsh"]
     : harness.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
 
   for (const h of list) {
@@ -321,8 +377,10 @@ function installHarness(workRoot, h, scope) {
     const skillCount = installOpencodeSkills(workRoot);
     const cmdCount = installOpencodeCommands(workRoot) + installOpencodeSkillCommands(workRoot);
     console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md + .opencode/agent/ (" + agentCount + " agent, " + skillCount + " skill, " + cmdCount + " command)");
+  } else if (h === "dsh" || h === "deepseek-harness") {
+    installDsh(workRoot, scope);
   } else {
-    console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, all)");
+    console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, dsh, all)");
     return 2;
   }
   return 0;

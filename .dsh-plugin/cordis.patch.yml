@@ -1,0 +1,5 @@
+# Patch layer của bundle tangerine-cut-dsh — cài kèm bundle (package.json →
+# dsh.bundle.patch). id khớp tên plugin trong index.js.
+- insert:
+    - id: tangerine-cut
+      name: 'tangerine-cut-dsh'

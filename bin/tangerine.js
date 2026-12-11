@@ -38,7 +38,7 @@ try {
     }
     case "harness": {
       if (sub !== "add") {
-        fail("dùng: tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]");
+        fail("dùng: tangerine harness add <antigravity|claude|codex|opencode|dsh|all> [--scope global|local]");
       }
       const scope = optVal(allArgs, "--scope") || "global";
       process.exitCode = runHarnessAdd(root, { harness: pos[0], scope });
@@ -102,8 +102,8 @@ try {
       break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
-      console.log("  tangerine init [--harness antigravity|claude|codex|opencode|all] [--scope global|local]");
-      console.log("  tangerine harness add <antigravity|claude|codex|opencode|all> [--scope global|local]  # thêm harness sau init");
+      console.log("  tangerine init [--harness antigravity|claude|codex|opencode|dsh|all] [--scope global|local]");
+      console.log("  tangerine harness add <antigravity|claude|codex|opencode|dsh|all> [--scope global|local]  # thêm harness sau init");
       console.log("  tangerine ledger validate [--fixtures|--staged|--full]");
       console.log("  tangerine ledger add <bảng> <file> [--project <slug>]  # ghi có kiểm định + đồng bộ db.sqlite");
       console.log("  tangerine ledger query [bảng] [--where k=v] [--json]   # truy vấn từ db.sqlite");

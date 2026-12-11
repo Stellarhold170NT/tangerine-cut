@@ -1,0 +1,30 @@
+{
+  "name": "tangerine-cut-dsh",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (DSH) bundle cho tangerine-cut — đăng ký 6 skill/slash-command và 11 vai sản xuất phim AI vào ctx.skills của DSH",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "tangerine-cut",
+    "ai-video",
+    "film-production"
+  ],
+  "author": "Stellarhold170NT",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
