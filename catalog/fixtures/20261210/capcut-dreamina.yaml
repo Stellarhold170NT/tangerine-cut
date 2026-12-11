@@ -1,0 +1,41 @@
+# Fixture giá mẫu — CapCut AI & Dreamina (ByteDance), đối chiếu từ ch10 & ch14.
+captured: "20261210"
+provider: capcut-dreamina
+source_url: "https://www.capcut.com/pricing"
+models:
+  - model: capcut-pro
+    tier: pro_monthly_us
+    price: 19.99
+    unit: usd_month
+    normalized_usd: 19.99
+    normalized_unit: usd_month
+    excerpt: "\"CapCut Pro $19.99/month including 1,200 AI credits/month\""
+    verified_by: human
+    output_rights: commercial
+  - model: seedance-2.0-mini-capcut
+    tier: 480p
+    price: 0.007
+    unit: usd_per_sec
+    normalized_usd: 0.007
+    normalized_unit: usd_per_sec
+    excerpt: "\"Seedance 2.0 Mini 480p inside CapCut Pro from $0.007/sec\""
+    verified_by: human
+    output_rights: commercial
+  - model: dreamina-image
+    tier: seedream_4_0_flat
+    price: 0.03
+    unit: usd_per_image
+    normalized_usd: 0.03
+    normalized_unit: usd_per_image
+    excerpt: "\"Seedream 4.0 flat $0.03 per image across 1K-4K\""
+    verified_by: human
+    output_rights: commercial
+  - model: dreamina-video
+    tier: seedance_1_0_pro_720p
+    price: 0.0243
+    unit: usd_per_sec
+    normalized_usd: 0.0243
+    normalized_unit: usd_per_sec
+    excerpt: "\"Seedance 1.0 Pro 720p $0.0243 per second\""
+    verified_by: human
+    output_rights: commercial

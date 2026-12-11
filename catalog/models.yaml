@@ -116,3 +116,42 @@ models:
     can: [lip_sync]
     output_rights: commercial
     notes: "Nhận 1–4 track audio; chất lượng phụ thuộc trực tiếp vào bản ghi TTS đầu vào."
+
+  - id: capcut-pro
+    provider: capcut
+    category: suite
+    can: [editing, auto_caption, i2v, t2i, ai_credits]
+    vietnamese_native: true
+    output_rights: commercial
+    notes: "Gói Pro kèm 1.200 tín dụng AI/tháng; hỗ trợ phụ đề tự động tiếng Việt và sinh shot phụ trong app."
+
+  - id: seedance-2.0-mini-capcut
+    provider: capcut
+    category: video
+    can: [i2v, t2v]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Chạy trong CapCut AI ở 480p từ 0,007 USD/giây; phù hợp shot nền hoặc thử nhanh."
+
+  - id: dreamina-video
+    provider: dreamina
+    category: video
+    can: [i2v, t2v, first_last_frame, camera_control, lip_sync]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Dịch vụ sinh video AI của Dreamina (hệ Seedance); theo dõi bảng gói credit theo vùng."
+
+  - id: dreamina-image
+    provider: dreamina
+    category: image
+    can: [t2i, instruction_edit, inpainting, upscale]
+    output_rights: commercial
+    notes: "Dịch vụ sinh và sửa ảnh AI của Dreamina (hệ Seedream); hỗ trợ tạo character sheet và sửa cục bộ."
+
+  - id: dreamina-lipsync
+    provider: dreamina
+    category: lip_sync
+    can: [lip_sync, avatar_speech]
+    vietnamese_native: false
+    output_rights: commercial
+    notes: "Tạo khẩu hình nhân vật nói từ file audio TTS trên Dreamina."

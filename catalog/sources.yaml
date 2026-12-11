@@ -33,9 +33,21 @@ providers:
     cadence: weekly
     parser: yaml-list
   - id: google
-    name: "Google (Veo)"
+    name: "Google (Veo / Nano Banana)"
     kind: page
     url: "https://ai.google.dev/pricing"
+    cadence: weekly
+    parser: yaml-list
+  - id: capcut
+    name: "CapCut AI (ByteDance)"
+    kind: page
+    url: "https://www.capcut.com/pricing"
+    cadence: weekly
+    parser: yaml-list
+  - id: dreamina
+    name: "Dreamina AI (ByteDance — Seedance / Seedream)"
+    kind: page
+    url: "https://dreamina.capcut.com/"
     cadence: weekly
     parser: yaml-list
 # Đơn vị snapshot = một lần quét của MỘT NHÀ (§7.2):

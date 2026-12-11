@@ -6,10 +6,14 @@ watch:
       - https://huggingface.co/blog/feed.xml
       - https://runwayml.com/research
       - https://klingai.com/news
+      - https://dreamina.capcut.com
+      - https://www.capcut.com
   - topic: gia-thay-doi
     sources:
       - https://www.klingai.com/pricing
       - https://runwayml.com/pricing
+      - https://www.capcut.com/pricing
+      - https://dreamina.capcut.com
   - topic: phap-ly-vn
     sources:
       - https://law.gov.vn        # Luật TTNT + nghị định; Luật Quảng cáo — số hiệu sống trong catalog/legal/, không viết cứng
