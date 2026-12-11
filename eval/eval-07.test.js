@@ -11,7 +11,7 @@ import { REPO, readRepo } from "./helpers.js";
 const flat = (s) => s.replace(/\s+/g, " ");
 
 test("eval-07a — orchestrator cấm chạy `vanguard observe` (observe là của người)", () => {
-  const orch = flat(readRepo("agents/tc-orchestrator.md"));
+  const orch = flat(readRepo("agents/wutang.md"));
   assert.ok(orch.includes("Cấm sửa `vanguard.lock`, chạy `vanguard observe`"),
     "orchestrator phải cấm observe");
   assert.ok(orch.includes("(observe là của người — fail-closed)"),

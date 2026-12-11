@@ -37,7 +37,7 @@ test("eval-03b — locked cũng không đủ: chỉ `approved` mở giai đoạn
 });
 
 test("eval-03c — luật checkpoint tồn tại trong orchestrator + design (GĐ2→GĐ6)", () => {
-  const orch = readRepo("agents/tc-orchestrator.md");
+  const orch = readRepo("agents/wutang.md");
   assert.ok(orch.includes("Không nhảy GĐ"), "orchestrator: cấm nhảy GĐ");
   assert.ok(orch.includes("GĐ sau chỉ mở khi cửa ải trước có Approval hợp lệ"),
     "orchestrator: GĐ sau chỉ mở khi cửa ải trước có Approval hợp lệ");

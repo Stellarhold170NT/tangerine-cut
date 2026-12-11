@@ -50,22 +50,26 @@ function installAntigravity(workRoot, scope) {
   const repoRules = fs.existsSync(path.join(PKG_ROOT, "AGENTS.md"))
     ? fs.readFileSync(path.join(PKG_ROOT, "AGENTS.md"), "utf8").trim()
     : "";
-  const orchMd = fs.existsSync(path.join(PKG_ROOT, "agents", "tc-orchestrator.md"))
-    ? stripFrontmatter(fs.readFileSync(path.join(PKG_ROOT, "agents", "tc-orchestrator.md"), "utf8")).trim()
+  const orchMd = fs.existsSync(path.join(PKG_ROOT, "agents", "wutang.md"))
+    ? stripFrontmatter(fs.readFileSync(path.join(PKG_ROOT, "agents", "wutang.md"), "utf8")).trim()
     : "";
   const combinedRules = [
     repoRules,
     "",
     "---",
     "",
-    "## Vai trò mặc định khi làm phim AI: `tc-orchestrator`",
+    "## Vai trò mặc định khi làm phim AI: `wutang`",
     "",
     orchMd,
     ""
   ].join("\n");
   fs.writeFileSync(path.join(targetDir, "rules", "AGENTS.md"), combinedRules);
 
-  // Copy all 11 tc-*.md agents (including tc-orchestrator.md so it appears in Available Agents)
+  // Clean up legacy tc-orchestrator.md from older tangerine init runs
+  const legacyOrch = path.join(targetDir, "agents", "tc-orchestrator.md");
+  if (fs.existsSync(legacyOrch)) fs.unlinkSync(legacyOrch);
+
+  // Copy all 11 agents (wutang.md + 10 tc-*.md specialist agents)
   const agentsSrc = path.join(PKG_ROOT, "agents");
   let agentCount = 0;
   if (fs.existsSync(agentsSrc)) {
