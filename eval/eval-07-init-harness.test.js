@@ -43,6 +43,12 @@ test("eval-07c — harness add sau init cài file; trước init bị chặn; le
   assert.ok(fs.existsSync(path.join(ws, ".opencode", "command", "tc-start.md")), ".opencode/command/tc-start.md phải được sinh");
   const agentMd = fs.readFileSync(path.join(ws, ".opencode", "agent", "wutang.md"), "utf8");
   assert.match(agentMd, /^mode: primary$/m, "wutang phải đăng ký mode: primary");
+  assert.ok(fs.existsSync(path.join(ws, "playbooks", "pb-04-sinh-lai-shot-hong.md")),
+    "playbooks/ phải được cài — agents tham chiếu theo đường tương đối");
+  assert.ok(fs.existsSync(path.join(ws, "knowledge", "watchlist.yaml")),
+    "knowledge/watchlist.yaml phải được cài");
+  assert.ok(fs.existsSync(path.join(ws, "knowledge", "inbox")),
+    "knowledge/inbox phải có bộ khung cho vòng tiến hoá");
   assert.ok(fs.existsSync(ledgerFile), "dữ liệu runtime ledger/ phải nguyên vẹn");
   assert.equal(REPO !== ws, true); // nhắc: chạy ngoài repo, không đụng package
 });

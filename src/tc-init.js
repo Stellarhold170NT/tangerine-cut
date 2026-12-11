@@ -341,6 +341,13 @@ export function runHarnessAdd(workRoot, opts = {}) {
 
 function installHarnessList(workRoot, harness, scope) {
   const scopeArg = scope === "local" ? "local" : "global";
+  // Thư mục tham chiếu chung cho mọi kênh — agents đọc theo đường tương đối
+  // (playbooks/pb-*.md, knowledge/*). Thiếu → tham chiếu treo trong workspace.
+  installWorkspaceFile(workRoot, "playbooks");
+  installWorkspaceFile(workRoot, "knowledge");
+  for (const rel of ["knowledge/feeds", "knowledge/inbox", "knowledge/proposals"]) {
+    fs.mkdirSync(path.join(workRoot, rel), { recursive: true });
+  }
   const list = harness === "all"
     ? ["antigravity", "claude", "codex", "opencode", "dsh"]
     : harness.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
