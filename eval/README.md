@@ -107,10 +107,10 @@ literal).
   bổ sung assertion `exit != 0`.
 - **eval-05 / M4**: repo chưa có collector thật — `tc price refresh` từ chối đúng
   ("chưa có collector"). Khi collector M4 ra đời, thêm eval bất đồng bộ không quét repo.
-- **bug cost guard (nhánh allow)**: `tc cost guard <model> <qty>` với snapshot tươi
-  trả `allow — ước tính NaN USD (undefined undefined × N)` — `src/tc-cost.js` đọc
-  `m.price.value` trong khi snapshot lưu `price` là số. eval-01c chỉ assert allow +
-  nguồn + tuổi giá; **chưa assert con số USD** cho đến khi fix (cost workstream M4).
+- ~~**bug cost guard (nhánh allow)**: ước tính `NaN USD` do đọc nhầm kiểu `price`
+  trong snapshot~~ — **đã sửa** (nhánh allow đọc được cả `price` dạng số lẫn
+  object `{value, unit}`); eval-01c nay **khoá assert con số USD**
+  (`0.004 usd_per_credit × 10 = 0.04 USD`, cấm chuỗi `NaN`).
 - **eval-02 / CI**: eval-02 tải gitleaks release nếu không có binary — runner kín
   mạng đặt `GITLEAKS_BIN` trỏ tới binary có sẵn.
 - **eval-02 / commit-msg**: hook `commit-msg` áp cho cả commit tạo trong test —
