@@ -2,6 +2,5 @@
 # pre-push — §12: không đẩy khi có lỗi
 set -uo pipefail
 command -v vanguard >/dev/null 2>&1 && vanguard check --run-bindings || echo "(vanguard chưa cài — bỏ qua, CI vẫn chạy)"
-# `tc` trần là traffic-control trên Linux — chạy qua node với bin/tc.js của repo
-node bin/tc.js ledger validate --full || { echo "✗ pre-push: tc ledger validate lỗi — sửa trước khi đẩy" >&2; exit 1; }
+node bin/tangerine.js ledger validate --full || { echo "✗ pre-push: tangerine ledger validate lỗi — sửa trước khi đẩy" >&2; exit 1; }
 exit 0

@@ -24,9 +24,13 @@ EOF
   exit 1
 fi
 
-# 3) validate sổ cái (staged nếu có; không thì fixtures)
+# 3) validate sổ cái — fail closed: có file ledger staged thì CHỈ validate staged, KHÔNG fallback sang fixtures
 if [ -f bin/tangerine.js ]; then
-  node bin/tangerine.js ledger validate --staged || node bin/tangerine.js ledger validate --fixtures || fail "tangerine ledger validate lỗi"
+  if git diff --cached --name-only | grep -qE '^ledger/.*\.(ya?ml|jsonl)$'; then
+    node bin/tangerine.js ledger validate --staged || fail "tangerine ledger validate --staged lỗi (fail closed)"
+  else
+    node bin/tangerine.js ledger validate --fixtures || fail "tangerine ledger validate --fixtures lỗi"
+  fi
 else
   fail "thiếu bin/tangerine.js — fail closed"
 fi

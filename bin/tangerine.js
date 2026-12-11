@@ -111,7 +111,7 @@ try {
       console.log("  tangerine cost stats                                   # thống kê yield và chi phí lãng phí theo model");
       console.log("  tangerine index rebuild                                # đồng bộ lại db.sqlite từ ledger/ và catalog/");
       console.log("  tangerine assets verify                                # đối chiếu media:// + sha256");
-      process.exitCode = cmd ? 2 : 0;
+      process.exitCode = (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") ? 0 : 2;
   }
 } catch (e) {
   fail(String(e && e.message ? e.message : e));

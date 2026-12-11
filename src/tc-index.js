@@ -19,6 +19,21 @@ function loadSqlite() {
   }
 }
 
+function withBusyRetry(fn, attempts = 6) {
+  let lastErr;
+  for (let i = 0; i < attempts; i++) {
+    try { return fn(); }
+    catch (err) {
+      const msg = String(err && err.message ? err.message : err);
+      if (!/database is locked|SQLITE_BUSY/i.test(msg) || i === attempts - 1) throw err;
+      lastErr = err;
+      const until = Date.now() + 80 * (i + 1);
+      while (Date.now() < until) { /* brief sync backoff */ }
+    }
+  }
+  throw lastErr;
+}
+
 export function syncMirror(root, opts = {}) {
   const DatabaseSync = loadSqlite();
   if (!DatabaseSync) {
@@ -26,8 +41,13 @@ export function syncMirror(root, opts = {}) {
     return { ok: false, records: 0, models: 0, snapshots: 0, rules: 0 };
   }
 
-  const db = new DatabaseSync(mirrorPath(root));
-  db.exec(`
+  return withBusyRetry(function () {
+    const db = new DatabaseSync(mirrorPath(root));
+    try {
+      db.exec("PRAGMA busy_timeout = 5000;");
+      db.exec("PRAGMA journal_mode = WAL;");
+      db.exec("BEGIN IMMEDIATE;");
+      db.exec(`
     DROP TABLE IF EXISTS record;
     DROP TABLE IF EXISTS models;
     DROP TABLE IF EXISTS price_snapshots;
@@ -173,11 +193,18 @@ export function syncMirror(root, opts = {}) {
   `);
 
   const nRec = db.prepare("SELECT COUNT(*) AS n FROM record").get().n;
-  db.close();
-  if (!opts.quiet) {
-    console.log("db.sqlite đồng bộ: " + nRec + " bản ghi sổ cái, " + modelCount + " model, " + snaps.length + " snapshot giá, " + ruleCount + " quy tắc tính giá");
-  }
-  return { ok: true, records: nRec, models: modelCount, snapshots: snaps.length, rules: ruleCount };
+      db.exec("COMMIT;");
+      if (!opts.quiet) {
+        console.log("db.sqlite đồng bộ: " + nRec + " bản ghi sổ cái, " + modelCount + " model, " + snaps.length + " snapshot giá, " + ruleCount + " quy tắc tính giá");
+      }
+      return { ok: true, records: nRec, models: modelCount, snapshots: snaps.length, rules: ruleCount };
+    } catch (err) {
+      try { db.exec("ROLLBACK;"); } catch { /* ignore */ }
+      throw err;
+    } finally {
+      db.close();
+    }
+  });
 }
 
 export function runIndex(root) {
@@ -193,10 +220,13 @@ export function querySql(root, sql) {
   const DatabaseSync = loadSqlite();
   if (!DatabaseSync) throw new Error("node:sqlite không khả dụng trên phiên bản Node này");
   if (!fs.existsSync(mirrorPath(root))) syncMirror(root, { quiet: true });
-  const db = new DatabaseSync(mirrorPath(root), { readOnly: true });
-  try {
-    return db.prepare(trimmed).all();
-  } finally {
-    db.close();
-  }
+  return withBusyRetry(function () {
+    const db = new DatabaseSync(mirrorPath(root), { readOnly: true });
+    try {
+      db.exec("PRAGMA busy_timeout = 5000;");
+      return db.prepare(trimmed).all();
+    } finally {
+      db.close();
+    }
+  });
 }
