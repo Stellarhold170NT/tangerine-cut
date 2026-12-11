@@ -1,11 +1,11 @@
 {
   "name": "tangerine-cut",
   "version": "0.1.0",
-  "description": "Sổ cái + danh mục giá + validate cho sản xuất phim AI — CLI `tc`",
+  "description": "Sổ cái + danh mục giá + validate cho sản xuất phim AI — CLI `tangerine`",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "tc": "bin/tc.js"
+    "tangerine": "bin/tangerine.js"
   },
   "engines": {
     "node": ">=20"
@@ -14,7 +14,7 @@
     "test": "node --test",
     "eval": "node --test \"eval/**/*.test.js\"",
     "gen": "node scripts/gen-schemas.js",
-    "validate": "node bin/tc.js ledger validate --fixtures"
+    "validate": "node bin/tangerine.js ledger validate --fixtures"
   },
   "dependencies": {
     "ajv": "^8.17.1",

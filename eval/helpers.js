@@ -54,7 +54,7 @@ const BASE_ENV = (() => {
 })();
 
 export function runTc(cwd, args) {
-  return spawnSync(process.execPath, [path.join(REPO, "bin", "tc.js"), ...args], {
+  return spawnSync(process.execPath, [path.join(REPO, "bin", "tangerine.js"), ...args], {
     cwd,
     encoding: "utf8",
     env: BASE_ENV,

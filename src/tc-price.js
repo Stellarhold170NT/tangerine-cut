@@ -42,7 +42,7 @@ function addSnapshot(root, file) {
 
 export function runPrice(root, sub, arg) {
   if (sub === "add") {
-    if (!arg) { console.error("dùng: tc price add <file.yaml> — excerpt + verified_by: human bắt buộc"); return 2; }
+    if (!arg) { console.error("dùng: tangerine price add <file.yaml> — excerpt + verified_by: human bắt buộc"); return 2; }
     return addSnapshot(root, path.resolve(root, arg));
   }
   const rebuilt = rebuildPrices(root);
@@ -59,14 +59,14 @@ export function runPrice(root, sub, arg) {
       lines.push("| " + flag + " | " + m.model + " | " + m.price + " | " + (m.unit || "?")
         + " | " + m.captured_dir + " | " + age + " ngày | " + (m.source_path || "") + " |");
     }
-    lines.push("", "🔴 = quá 14 ngày — chạy `tc price refresh` trước khi tư vấn (§7.4 stale_price)");
+    lines.push("", "🔴 = quá 14 ngày — chạy `tangerine price refresh` trước khi tư vấn (§7.4 stale_price)");
     fs.writeFileSync(path.join(viewDir, "prices.md"), lines.join("\n") + "\n");
     if (process.argv.includes("--json")) console.log(JSON.stringify(rebuilt, null, 2));
     else console.log("✓ prices.json + prices.md dựng lại từ " + rebuilt.models.length + " model → " + path.relative(root, viewDir));
     return 0;
   }
   if (sub === "history") {
-    if (!arg) { console.error("dùng: tc price history <provider-file-base>"); return 2; }
+    if (!arg) { console.error("dùng: tangerine price history <provider-file-base>"); return 2; }
     const snapRoot = snapshotsDir(root);
     if (!fs.existsSync(snapRoot)) { console.error("✗ không có thư mục snapshot (" + snapshotsRel() + ") — xem docs/gia-trich-nguyen-van.md"); return 4; }
     for (const d of fs.readdirSync(snapRoot).sort()) {
@@ -80,6 +80,6 @@ export function runPrice(root, sub, arg) {
     }
     return 0;
   }
-  console.error("refresh chưa có collector — nhập tay: tc price add <file.yaml> (excerpt + verified_by: human bắt buộc)");
+  console.error("refresh chưa có collector — nhập tay: tangerine price add <file.yaml> (excerpt + verified_by: human bắt buộc)");
   return 2;
 }

@@ -25,12 +25,10 @@ EOF
 fi
 
 # 3) validate sổ cái (staged nếu có; không thì fixtures)
-# Không gọi `tc` trần: trên nhiều hệ thống `tc` là traffic-control của Linux
-# (iproute2) — luôn chạy qua node với bin/tc.js của repo.
-if [ -f bin/tc.js ]; then
-  node bin/tc.js ledger validate --staged || node bin/tc.js ledger validate --fixtures || fail "tc ledger validate lỗi"
+if [ -f bin/tangerine.js ]; then
+  node bin/tangerine.js ledger validate --staged || node bin/tangerine.js ledger validate --fixtures || fail "tangerine ledger validate lỗi"
 else
-  fail "thiếu bin/tc.js — fail closed"
+  fail "thiếu bin/tangerine.js — fail closed"
 fi
 
 # 4) chặn file nặng / media / env / pem

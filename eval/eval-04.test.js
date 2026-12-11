@@ -44,7 +44,7 @@ test("eval-04a — giá snapshot >7 ngày: tc health bật bit 16 (stale_price),
   assert.equal(h.status, 1, "health không sạch phải exit != 0");
   assert.match(h.stdout, /(^|\n)health bits: 16 /, "bit 16 bật và CHỈ bit 16 — thực tế: " + h.stdout);
   assert.ok(/giá cũ nhất \d+ ngày/.test(h.stdout), "phải nêu tuổi giá — " + h.stdout);
-  assert.ok(h.stdout.includes("tc price refresh"), "phải kèm lệnh khắc phục — " + h.stdout);
+  assert.ok(h.stdout.includes("tangerine price refresh"), "phải kèm lệnh khắc phục — " + h.stdout);
 });
 
 test("eval-04b — snapshot tươi: bit 16 tắt (health bits: 0, exit 0)", (t) => {

@@ -21,7 +21,7 @@ export function runHealth(root) {
   }
   if (prices.models.length > 0 && maxAge > 7) {
     mask |= bits.stale_price;
-    parts.push("giá cũ nhất " + maxAge + " ngày — chạy `tc price refresh`");
+    parts.push("giá cũ nhất " + maxAge + " ngày — chạy `tangerine price refresh`");
   }
 
   // (2) vanguard stale — gọi được thì đọc, không thì bỏ qua (bit vẫn 0: vanguard chưa cài)
