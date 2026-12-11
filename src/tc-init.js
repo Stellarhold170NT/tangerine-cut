@@ -24,6 +24,42 @@ function stripFrontmatter(md) {
   return end === -1 ? norm : norm.slice(end + 5).trimStart();
 }
 
+function buildCommandSkillMd(cmdName, rawMd) {
+  const norm = rawMd.replace(/\r\n/g, "\n");
+  const fmMatch = norm.match(/^---\n([\s\S]*?)\n---\n/);
+  let desc = "";
+  if (fmMatch) {
+    const descMatch = fmMatch[1].match(/^description:\s*(.+)$/m);
+    if (descMatch) desc = descMatch[1].trim().replace(/^["']|["']$/g, "");
+  }
+  const body = stripFrontmatter(norm).trim();
+  if (!desc) {
+    const h = body.match(/^#\s+(.+)$/m);
+    if (h) {
+      desc = h[1].trim().replace(new RegExp("^/" + cmdName + "\\s*[—-]\\s*"), "");
+    } else {
+      desc = cmdName;
+    }
+  }
+  return "---\nname: " + cmdName + "\ndescription: " + JSON.stringify(desc) + "\n---\n\n" + body + "\n";
+}
+
+function installCommandSkills(targetSkillsDir) {
+  const srcDir = path.join(PKG_ROOT, "commands");
+  if (!fs.existsSync(srcDir)) return 0;
+  let count = 0;
+  for (const f of fs.readdirSync(srcDir)) {
+    if (!f.endsWith(".md") || f === "README.md") continue;
+    const cmdName = f.replace(/\.md$/, "");
+    const raw = fs.readFileSync(path.join(srcDir, f), "utf8");
+    const destDir = path.join(targetSkillsDir, cmdName);
+    fs.mkdirSync(destDir, { recursive: true });
+    fs.writeFileSync(path.join(destDir, "SKILL.md"), buildCommandSkillMd(cmdName, raw));
+    count++;
+  }
+  return count;
+}
+
 function installAntigravity(workRoot, scope) {
   const targetDir = scope === "local"
     ? path.join(workRoot, ".agents")
@@ -34,9 +70,16 @@ function installAntigravity(workRoot, scope) {
   fs.mkdirSync(path.join(targetDir, "skills"), { recursive: true });
 
   if (scope !== "local") {
+    const pkgPath = path.join(PKG_ROOT, "package.json");
+    const pkgJson = fs.existsSync(pkgPath)
+      ? JSON.parse(fs.readFileSync(pkgPath, "utf8"))
+      : {};
     const pluginJson = {
       name: "tangerine-cut",
+      displayName: "Tangerine Cut",
+      version: pkgJson.version || "0.1.0",
       description: "AI short-film production orchestrator: 9-stage pipeline, 17-table ledger, model pricing catalog, 11 playbooks, and specialist subagents.",
+      repository: "https://github.com/Stellarhold170NT/tangerine-cut",
       suggestedPrompts: [
         "Kiểm tra sức khỏe dự án bằng tangerine health và tangerine status",
         "Khởi tạo phim mới theo quy trình PB-01 và kiểm tra ngân sách",
@@ -80,7 +123,7 @@ function installAntigravity(workRoot, scope) {
     }
   }
 
-  // Copy skills/
+  // Copy skills/ and compile commands/tc-*.md into skills/tc-*/SKILL.md
   const skillsSrc = path.join(PKG_ROOT, "skills");
   let skillCount = 0;
   if (fs.existsSync(skillsSrc)) {
@@ -90,8 +133,69 @@ function installAntigravity(workRoot, scope) {
       skillCount++;
     }
   }
+  const cmdSkillCount = installCommandSkills(path.join(targetDir, "skills"));
 
-  console.log("  ✓ harness antigravity (" + scope + ") → " + targetDir + " (" + agentCount + " subagent, " + skillCount + " skill, rules/AGENTS.md)");
+  console.log("  ✓ harness antigravity (" + scope + ") → " + targetDir + " (" + agentCount + " agent, " + (skillCount + cmdSkillCount) + " skill/slash-command, rules/AGENTS.md)");
+}
+
+// Sinh .opencode/agent/*.md từ agents/*.md (nguồn sự thật duy nhất — design §11).
+// wutang (điều phối) → mode: primary để chọn được trong Select agent;
+// các vai chuyên môn còn lại → mode: subagent (gọi qua @mention).
+function installOpencodeAgents(workRoot) {
+  const srcDir = path.join(PKG_ROOT, "agents");
+  if (!fs.existsSync(srcDir)) return 0;
+  const destDir = path.join(workRoot, ".opencode", "agent");
+  fs.mkdirSync(destDir, { recursive: true });
+  let count = 0;
+  for (const f of fs.readdirSync(srcDir)) {
+    if (!f.endsWith(".md")) continue;
+    const raw = fs.readFileSync(path.join(srcDir, f), "utf8");
+    const body = stripFrontmatter(raw).trim();
+    const fmRaw = raw.startsWith("---\n") ? raw.slice(4, raw.indexOf("\n---\n", 4)) : "";
+    const descMatch = fmRaw.match(/^description:\s*(.+)$/m);
+    const desc = descMatch ? descMatch[1].trim() : f.replace(/\.md$/, "");
+    const mode = f === "wutang.md" ? "primary" : "subagent";
+    const fm = ["---", "description: " + JSON.stringify(desc), "mode: " + mode, "---", ""].join("\n");
+    fs.writeFileSync(path.join(destDir, f), fm + body + "\n");
+    count++;
+  }
+  return count;
+}
+
+// Sinh .opencode/command/*.md từ commands/*.md — frontmatter description (từ
+// heading đầu tiên) + agent: wutang (điều phối đọc và chạy quy trình).
+function installOpencodeCommands(workRoot) {
+  const srcDir = path.join(PKG_ROOT, "commands");
+  if (!fs.existsSync(srcDir)) return 0;
+  const destDir = path.join(workRoot, ".opencode", "command");
+  fs.mkdirSync(destDir, { recursive: true });
+  let count = 0;
+  for (const f of fs.readdirSync(srcDir)) {
+    if (!f.endsWith(".md") || f === "README.md") continue;
+    const raw = fs.readFileSync(path.join(srcDir, f), "utf8");
+    const body = stripFrontmatter(raw).trim();
+    const h = body.match(/^#\s+(.+)$/m);
+    const desc = h ? h[1].trim() : f.replace(/\.md$/, "");
+    const fm = ["---", "description: " + JSON.stringify(desc), "agent: wutang", "---", ""].join("\n");
+    fs.writeFileSync(path.join(destDir, f), fm + body + "\n");
+    count++;
+  }
+  return count;
+}
+
+// Chép skills/ → .opencode/skill/ (SKILL.md chuẩn Agent Skills — opencode nạp tự động).
+function installOpencodeSkills(workRoot) {
+  const srcDir = path.join(PKG_ROOT, "skills");
+  if (!fs.existsSync(srcDir)) return 0;
+  const destRoot = path.join(workRoot, ".opencode", "skill");
+  fs.mkdirSync(destRoot, { recursive: true });
+  let count = 0;
+  for (const e of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    copyTree(path.join(srcDir, e.name), path.join(destRoot, e.name));
+    count++;
+  }
+  return count;
 }
 
 function installWorkspaceFile(workRoot, relPath) {
@@ -179,11 +283,17 @@ function installHarness(workRoot, h, scope) {
     installWorkspaceFile(workRoot, ".codex-plugin");
     installWorkspaceFile(workRoot, "AGENTS.md");
     installWorkspaceFile(workRoot, "skills");
+    if (path.resolve(workRoot) !== PKG_ROOT) {
+      installCommandSkills(path.join(workRoot, "skills"));
+    }
     console.log("  ✓ harness codex → .codex-plugin/ + AGENTS.md");
   } else if (h === "opencode") {
     installWorkspaceFile(workRoot, ".opencode");
     installWorkspaceFile(workRoot, "AGENTS.md");
-    console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md");
+    const agentCount = installOpencodeAgents(workRoot);
+    const skillCount = installOpencodeSkills(workRoot);
+    const cmdCount = installOpencodeCommands(workRoot);
+    console.log("  ✓ harness opencode → .opencode/opencode.json + AGENTS.md + .opencode/agent/ (" + agentCount + " agent, " + skillCount + " skill, " + cmdCount + " command)");
   } else {
     console.error("✗ harness không hợp lệ: " + h + " (chọn: antigravity, claude, codex, opencode, all)");
     return 2;
