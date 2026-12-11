@@ -23,14 +23,16 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
       - name: tc ledger validate (fixtures + full)
+        env: { TC_SNAPSHOTS_DIR: catalog/fixtures }
         run: |
           node bin/tc.js ledger validate --fixtures
           node bin/tc.js ledger validate --full
-      - name: view hiện tại dựng lại tất định (nguyên tắc 13)
+      - name: view dựng lại tất định — chạy 2 lần so khớp (nguyên tắc 13)
+        env: { TC_SNAPSHOTS_DIR: catalog/fixtures }
         run: |
-          node bin/tc.js price current --json > /tmp/price.json
-          git diff --exit-code -- catalog/views/prices.json \
-            || (echo "✗ views/prices.json lệch lịch sử snapshot — chạy tc price current rồi commit" && exit 1)
+          node bin/tc.js price current --json | sha256sum | cut -d' ' -f1 > /tmp/pass1
+          node bin/tc.js price current --json | sha256sum | cut -d' ' -f1 > /tmp/pass2
+          diff /tmp/pass1 /tmp/pass2
       - name: test
         run: node --test
   vanguard:

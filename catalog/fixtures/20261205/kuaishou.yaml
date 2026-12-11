@@ -1,6 +1,8 @@
-# Snapshot giá mẫu — mỗi lần quét của một nhà = một thư mục ngày + một file nhà.
+# Fixture giá mẫu — dùng cho test rebuild và CI (TC_SNAPSHOTS_DIR=catalog/fixtures).
+# Dữ liệu giá thật là runtime data: KHÔNG vào repo chính — nằm trong repo dữ liệu
+# (catalog/snapshots/<YYYYMMDD>/<provider>.yaml), nhập bằng `tc price add`.
 # BẮT BUỘC: trích đoạn nguyên văn (excerpt) tìm thấy trong bản thô; không có → bị loại (§7.2).
-captured: "2026-12-05"
+captured: "20261205"
 provider: kuaishou
 source_url: "https://www.klingai.com/pricing"
 models:
@@ -8,4 +10,5 @@ models:
     price: 0.004
     unit: usd_per_credit
     excerpt: "\"Standard: 10 credits per 5s video\""
+    verified_by: human
     output_rights: commercial-with-attribution

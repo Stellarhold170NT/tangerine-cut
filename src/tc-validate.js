@@ -7,11 +7,29 @@ import { makeAjv, parseLedgerFile, tableOf, walk, MEDIA_RE } from "./util.js";
 
 const REQUIRED_ID = /^[a-z][a-z0-9-]{1,63}$/;
 
-// dựng lại giá hiện hành từ catalog/snapshots — deterministic (nguyên tắc 13)
+// Dữ liệu giá là runtime data — KHÔNG nằm trong repo chính (source of truth).
+// Repo chính chỉ giữ catalog/fixtures (mẫu test). Override bằng env:
+//   TC_SNAPSHOTS_DIR (mặc định catalog/snapshots) — repo dữ liệu
+//   TC_VIEWS_DIR     (mặc định catalog/views)     — view dựng lại
+export function snapshotsRel() {
+  return process.env.TC_SNAPSHOTS_DIR || "catalog/snapshots";
+}
+export function snapshotsDir(root) {
+  return path.resolve(root, snapshotsRel());
+}
+export function viewsRel() {
+  return process.env.TC_VIEWS_DIR || "catalog/views";
+}
+export function viewsDir(root) {
+  return path.resolve(root, viewsRel());
+}
+
+// dựng lại giá hiện hành từ thư mục snapshot — deterministic (nguyên tắc 13)
 export function rebuildPrices(root) {
-  const snapRoot = path.join(root, "catalog", "snapshots");
+  const snapRoot = snapshotsDir(root);
+  const rel = snapshotsRel();
   const best = new Map(); // model -> record gần nhất (thư mục YYYYMMDD sort tăng dần)
-  if (!fs.existsSync(snapRoot)) return { generated_from: "catalog/snapshots/**", models: [] };
+  if (!fs.existsSync(snapRoot)) return { generated_from: rel + "/**", models: [] };
   const dirs = fs.readdirSync(snapRoot).sort();
   for (const d of dirs) {
     const pdir = path.join(snapRoot, d);
@@ -21,12 +39,12 @@ export function rebuildPrices(root) {
       const doc = YAML.parse(raw.replace(/^#[^\n]*\n/gm, ""));
       if (!doc || !Array.isArray(doc.models)) continue;
       for (const m of doc.models) {
-        best.set(m.model, { ...m, captured_dir: d, source_path: "catalog/snapshots/" + d + "/" + f });
+        best.set(m.model, { ...m, captured_dir: d, source_path: rel + "/" + d + "/" + f });
       }
     }
   }
   const models = [...best.values()].sort(function (a, b) { return a.model.localeCompare(b.model); });
-  return { generated_from: "catalog/snapshots/**", models };
+  return { generated_from: rel + "/**", models };
 }
 
 export function runValidate(root, opts) {
@@ -129,8 +147,8 @@ export function runValidate(root, opts) {
   for (const { file, rec } of records) scanMedia(rec, file, tableOf(file));
 
   // ---- 4. view hiện tại khớp lịch sử (nguyên tắc 13) ----
-  const snapRoot = path.join(root, "catalog", "snapshots");
-  const viewPath = path.join(root, "catalog", "views", "prices.json");
+  const snapRoot = snapshotsDir(root);
+  const viewPath = path.join(viewsDir(root), "prices.json");
   if (fs.existsSync(snapRoot) && fs.readdirSync(snapRoot).length > 0) {
     const rebuilt = rebuildPrices(root);
     const current = fs.existsSync(viewPath) ? JSON.parse(fs.readFileSync(viewPath, "utf8")) : null;
