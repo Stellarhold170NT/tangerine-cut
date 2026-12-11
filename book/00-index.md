@@ -1,10 +1,11 @@
 # book/00-index.md — bản đồ chuẩn hoá (M1)
 
-> **Trạng thái M1: chưa chuẩn hoá.** `book/manuscript/` trống cho tới khi chạy đúng
-> quy trình §8.2 của `.vanguard/docs/design.md`: bản gốc ngoài git (`archive/`) →
-> tách đơn vị có ID → phân loại `classification.yaml` (anh duyệt) → rút bài học ẩn danh
-> → viết lại → quét denylist cục bộ → **agent kiểm tra độc lập đọc chéo** → anh duyệt + observe.
-> Làm sách trước khi có hook + vanguard là sai thứ tự M0/M1 — đã ghi rõ ở §13.
+`book/manuscript/` được điền theo đúng quy trình §8.2 của
+`.vanguard/docs/design.md`: bản gốc ngoài git (`archive/`) → tách đơn vị có ID →
+phân loại `classification.yaml` (anh duyệt) → rút bài học ẩn danh → viết lại →
+quét denylist cục bộ → agent kiểm tra độc lập đọc chéo → anh duyệt + observe.
+Khung repo (M0) phải sẵn trước khi chuẩn hoá sách — hook và vanguard cần có
+trước khi commit sách.
 
 ## Chương 24 chương (dự kiến)
 
