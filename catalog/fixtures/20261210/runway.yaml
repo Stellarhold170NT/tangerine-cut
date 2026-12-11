@@ -1,0 +1,19 @@
+# Fixture giá mẫu — dùng cho test rebuild và CI (TC_SNAPSHOTS_DIR=catalog/fixtures).
+# Giá THAM CHIẾU MẪU để khung chạy được: anh cập nhật giá thật bằng `tc price add`
+# (bắt buộc trích đoạn nguyên văn + verified_by: human) vào repo dữ liệu.
+captured: "20261210"
+provider: runway
+source_url: "https://runwayml.com/pricing"
+models:
+  - model: gen-4-turbo
+    price: 0.05
+    unit: usd_per_credit
+    excerpt: "\"Gen-4 Turbo — credits per second of generation\""
+    verified_by: human
+    output_rights: commercial-with-terms
+  - model: gen-4-alpha
+    price: 0.07
+    unit: usd_per_credit
+    excerpt: "\"Gen-4 Alpha — higher tier credits per second\""
+    verified_by: human
+    output_rights: commercial-with-terms

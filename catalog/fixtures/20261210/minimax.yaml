@@ -1,0 +1,12 @@
+# Fixture giá mẫu — dùng cho test rebuild và CI (TC_SNAPSHOTS_DIR=catalog/fixtures).
+# Giá THAM CHIẾU MẪU để khung chạy được: anh cập nhật giá thật bằng `tc price add`.
+captured: "20261210"
+provider: minimax
+source_url: "https://platform.minimaxi.com/pricing"
+models:
+  - model: hailuo-02
+    price: 0.28
+    unit: usd_per_video_6s
+    excerpt: "\"Hailuo 02 — 6s video, 1080p\""
+    verified_by: human
+    output_rights: commercial-with-terms

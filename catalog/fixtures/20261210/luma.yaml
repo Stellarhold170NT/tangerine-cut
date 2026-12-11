@@ -1,0 +1,12 @@
+# Fixture giá mẫu — dùng cho test rebuild và CI (TC_SNAPSHOTS_DIR=catalog/fixtures).
+# Giá THAM CHIẾU MẪU để khung chạy được: anh cập nhật giá thật bằng `tc price add`.
+captured: "20261210"
+provider: luma
+source_url: "https://lumalabs.ai/dream-machine/pricing"
+models:
+  - model: ray-3
+    price: 0.35
+    unit: usd_per_second
+    excerpt: "\"Ray 3 — per second of 1080p generation\""
+    verified_by: human
+    output_rights: commercial-with-terms

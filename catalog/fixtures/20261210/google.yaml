@@ -1,0 +1,12 @@
+# Fixture giá mẫu — dùng cho test rebuild và CI (TC_SNAPSHOTS_DIR=catalog/fixtures).
+# Giá THAM CHIẾU MẪU để khung chạy được: anh cập nhật giá thật bằng `tc price add`.
+captured: "20261210"
+provider: google
+source_url: "https://ai.google.dev/pricing"
+models:
+  - model: veo-3.1
+    price: 0.40
+    unit: usd_per_second
+    excerpt: "\"Veo 3.1 — price per second of video with audio\""
+    verified_by: human
+    output_rights: commercial-with-terms
