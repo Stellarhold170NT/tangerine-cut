@@ -1,27 +1,36 @@
 ---
 playbook: 09
-title: "Người để lại giữa dự án"
+title: "Bàn giao khi nhân sự rời dự án"
 review_after: 90d
 ---
 
-# PB-09 — Người để lại giữa dự án
+# PB-09 — Bàn giao khi nhân sự rời dự án
 
-## Dấu hiệu phát hiện
-AuditLog giao việc không có trạng thái kết thúc quá hạn; người phụ trách không phản hồi.
+## Dấu hiệu nhận biết
 
-## Hành động
-1. Liệt kê mọi việc `BLOCKED/NEEDS_CONTEXT` + tài sản đang `locked` của người cũ.
-2. Mở lock tài sản theo quy tắc duy nhất (chủ sở hữu mới + đạo diễn chấp thuận + lý do).
-3. Giao lại theo hợp đồng chuẩn 6 trường.
+Một nhân sự giữ vai trò chủ trì (Đạo diễn AI, Kỹ sư prompt và asset, Biên tập viên) hoặc người có thẩm quyền ký duyệt ngừng tham gia giữa chừng khi dự án đang ở các giai đoạn chưa hoàn tất.
+
+## Quy trình xử lý
+
+1. **Chốt trạng thái hiện tại qua sổ cái:** Chạy `tc health` và `tc status` để xuất danh sách toàn bộ tập phim, giai đoạn đang chạy, các `Artifact` đang ở trạng thái `draft` hoặc `locked`, cùng các `Defect` chưa đóng.
+2. **Kiểm kê và bàn giao theo quy tắc chuẩn:**
+   - Mọi sản phẩm dở dang phải được gắn mã ID và trạng thái rõ ràng trong sổ cái; không bàn giao qua file rời ngoài hệ thống hoặc mô tả miệng.
+   - Đảm bảo toàn bộ tài liệu prompt, seed, thông số model và đường dẫn `media://` đều đủ thông tin để người tiếp nhận tái tạo lại được kết quả.
+   - Kiểm tra các bản ghi `Approval` hoặc `LicenseRecord` đang chờ ký để chuyển thẩm quyền sang người thay thế.
+3. **Thu hồi và chuyển quyền truy cập:** Thu hồi quyền truy cập kho dữ liệu, tài khoản nền tảng sinh ảnh/video và khóa API cá nhân của người rời dự án; cấp quyền tương ứng cho người tiếp nhận.
+4. **Xác nhận tiếp nhận:** Người tiếp nhận rà soát toàn bộ danh mục bàn giao, kiểm tra lại khả năng mở và dựng lại các file gốc rồi ký xác nhận tiếp nhận.
 
 ## Phương án dự phòng
-Không ai nhận → producer re-plan: cắt phạm vi hoặc kéo mốc (PB trễ hạn của ch03).
 
-## Khi nào leo thang lên người
-Mở lock + đổi người phụ trách Project → đạo diễn quyết.
+- Nếu nhân sự rời đi đột ngột không kịp bàn giao trực tiếp, Orchestrator và Producer dựa vào sổ cái (`GenerationRun`, `PromptVersion`, `Artifact`) để tái dựng hiện trạng và phân công người thay thế kiểm tra lại tính toàn vẹn của các asset đang `draft`.
 
-## Ghi sổ cái
-AuditLog (mở lock, đổi gánh); Approval mới theo thẩm quyền.
+## Thẩm quyền và leo thang
 
-## Bài học cập nhật
-Việc nào hay treo khi đổi người → tách nhỏ hơn trong hợp đồng giao việc.
+- Nếu người rời dự án là người duy nhất giữ quyền ký Cổng 2 hoặc Cổng 3, chủ dự án phải chỉ định bằng văn bản (`DecisionLog`) người kế nhiệm thẩm quyền trước khi bất kỳ cổng duyệt mới nào được thông qua.
+- Mọi tranh chấp hoặc điểm chưa rõ về hiện trạng bàn giao phải được lập thành bản ghi `DecisionLog` trước khi tiếp tục sản xuất.
+
+## Bản ghi sổ cái bắt buộc
+
+- `Project`: cập nhật danh sách người phụ trách mới.
+- `DecisionLog`: ghi nhận chuyển giao thẩm quyền ký duyệt và xử lý các hạng mục tồn đọng nếu có.
+- `AuditLog`: xác nhận hoàn tất bàn giao giữa người giao và người nhận.
