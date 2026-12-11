@@ -6,7 +6,7 @@
 
 Hệ thống quản lý sản xuất phim AI gồm cẩm nang quy trình 9 giai đoạn, sổ cái dự án, danh mục giá model và công cụ dòng lệnh `tangerine`.
 
-[![Video giới thiệu tangerine-cut — quy trình 9 giai đoạn, sổ cái, danh mục giá, CLI tangerine](https://img.youtube.com/vi/sCWwONiIK4Q/sddefault.jpg)](https://www.youtube.com/watch?v=sCWwONiIK4Q)
+https://github.com/user-attachments/assets/7bc166b5-8c7a-4617-a407-fa68e5d3bda8
 
 ## Cấu trúc dự án
 
