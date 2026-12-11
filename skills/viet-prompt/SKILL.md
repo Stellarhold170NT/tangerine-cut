@@ -1,9 +1,10 @@
 ---
 name: viet-prompt
 description: Quy chuẩn viết, quản lý phiên bản và chuyển đổi cú pháp prompt theo từng giai đoạn sản xuất phim AI, biên dịch trực tiếp từ Chương 10, 11, 13 và 20.
-source_chapters: [ch10, ch11, ch13, ch20]
+source_chapters: [ch09, ch10, ch11, ch13, ch20]
 watches:
   paths:
+    - "book/manuscript/ch09-phan-tich-kich-ban.md"
     - "book/manuscript/ch10-sinh-anh.md"
     - "book/manuscript/ch11-khoa-nhat-quan.md"
     - "book/manuscript/ch13-sinh-shot.md"
