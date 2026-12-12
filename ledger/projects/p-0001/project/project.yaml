@@ -1,0 +1,35 @@
+{
+  "project_id": "p-0001",
+  "name": "phim-thu-nghiem",
+  "duration_range": "60-90s",
+  "rights_tier": "A",
+  "owner": "huynv94",
+  "charter": {
+    "premise": "Phim thử nghiệm pipeline sản xuất AI end-to-end (GĐ1→GĐ9) ở quy mô nhỏ nhất; kết quả dùng để đo chi phí/phút dùng được và hiệu chỉnh quy trình trước khi mở phim thương mại.",
+    "definition_of_done": "1 tập 60-90s hoàn chỉnh qua đủ 9 GĐ, QC 3 cổng không còn BLOCKER, có DistributionVersion ở trạng thái approved (không phát hành công khai - nhánh A).",
+    "exclusions": "Không phát hành công khai, không dùng làm asset thương mại (nhánh A - nghiên cứu nội bộ).",
+    "distribution_channel": "YouTube (kênh tham chiếu để dựng checklist pháp lý; chưa phát hành khi còn nhánh A).",
+    "hero_scene_criteria": "Cảnh chủ lực tập 1: hội tụ cận mặt thoại + tương tác nhân vật + chuyển động; tối đa 3 vòng thử, mỗi vòng tối đa 6 take/shot.",
+    "go_no_go": "PENDING_HUMAN_APPROVAL - người có thẩm quyền duyệt hiến chương + trần ngân sách + nhánh quyền trước khi mở GĐ1."
+  },
+  "budget": {
+    "total_usd": 50,
+    "per_phase": {
+      "gd3": 15,
+      "gd5": 5,
+      "gd6": 25,
+      "gd7": 5
+    },
+    "subscription_alloc_usd": 0
+  },
+  "current_phase": 1,
+  "checkpoints": [
+    {
+      "name": "go-no-go",
+      "status": "pending",
+      "approver_kind": "human",
+      "note": "Chờ người duyệt hiến chương, trần 50 USD, nhánh quyền A; chưa mở lệnh sinh media nào."
+    }
+  ],
+  "media_aliases": []
+}

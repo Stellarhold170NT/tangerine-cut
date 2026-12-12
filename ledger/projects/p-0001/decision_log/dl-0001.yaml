@@ -1,0 +1,33 @@
+decision_id: dl-0001
+project_id: p-0001
+kind: risk_accept
+decision: Chấp nhận rủi ro khởi tạo phim thử nghiệm p-0001 (phim-thu-nghiem,
+  60-90s/tập ngôn tình/tâm lý ngắn) trên lệnh /tc-start của chủ dự án huynv94
+  trong phiên non-interactive. Ba thông tin bắt buộc của lệnh — (1) thể loại +
+  thời lượng 60-90s/tập ngôn tình/tâm lý, (2) trần ngân sách tổng 50 USD
+  (per_phase gd3=15/gd5=5/gd6=25/gd7=5, subscription_alloc=0), (3) kênh phân
+  phối tham chiếu YouTube — hiện là GIẢ ĐỊNH chờ người duyệt, chưa được chủ dự
+  án xác nhận; hiến chương ghi go_no_go=PENDING_HUMAN_APPROVAL. Nhánh quyền A
+  (nghiên cứu nội bộ, không phát hành công khai, không dùng làm asset thương
+  mại) cũng là giả định chờ duyệt. Chưa chọn model nào và chưa có ModelSnapshot
+  (model_snapshot_id giữ chỗ no-model-selected-yet) vì GĐ3+ chưa mở; giá trị
+  expected_cost_usd=0 nghĩa là quyết định khởi tạo này chưa cam kết chi tiêu nào
+  — trần 50 USD chỉ hiệu lực sau khi người duyệt xác nhận. Không gọi API sinh
+  media cho đến khi go-no-go được người duyệt.
+rejected_options:
+  - cho-nguoi-cap-du-3-thong-tin-truoc-khi-dung-ban-ghi-project
+  - agent-tu-duyet-hien-chuong-va-tran-ngan-sach-thay-nguoi
+  - init-voi-rights-tier-B-or-C-de-lam-thu-thuong-mai
+model_snapshot_id: no-model-selected-yet
+expected_cost_usd: 0
+review_condition: "Người duyệt (huynv94 hoặc người có thẩm quyền) phải xác nhận
+  lại 3 điều kiện tại checkpoint go-no-go trước khi mở GĐ1: (1) xác nhận hiến
+  chương (premise, definition_of_done, exclusions, hero_scene_criteria, kênh
+  phân phối tham chiếu YouTube) đúng ý chủ dự án; (2) xác nhận trần ngân sách
+  tổng 50 USD với phân bổ per-phase gd3=15/gd5=5/gd6=25/gd7=5,
+  subscription_alloc=0; (3) xác nhận nhánh quyền A (nghiên cứu nội bộ, không
+  phát hành công khai, không dùng làm asset thương mại). Không duyệt hoặc duyệt
+  sai một trong 3 điều kiện → không mở GĐ1, không gọi API sinh media, đính chính
+  giả định bằng bản ghi decision_log mới theo append-only."
+decided_by: wutang (điều phối trên lệnh của chủ dự án huynv94, non-interactive)
+ts: 2026-12-11T18:48:09+07:00
