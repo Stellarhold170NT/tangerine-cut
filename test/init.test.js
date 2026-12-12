@@ -18,6 +18,11 @@ test("runInit cài đủ rules, 11 agent (wutang) và 7 skill/slash-command cho 
 
   const agentsDir = path.join(tmp, ".agents", "agents");
   assert.ok(fs.existsSync(path.join(agentsDir, "wutang.md")), "phải có agents/wutang.md");
+  const wutangMd = fs.readFileSync(path.join(agentsDir, "wutang.md"), "utf8");
+  assert.match(wutangMd, /^tools:\s*\[.*run_command.*invoke_subagent.*\]$/m, "wutang phải có tools run_command và invoke_subagent");
+  const qcMd = fs.readFileSync(path.join(agentsDir, "tc-kiem-tra.md"), "utf8");
+  assert.match(qcMd, /^tools:\s*\[.*run_command.*\]$/m, "tc-kiem-tra phải có run_command để chạy validate/assets verify");
+  assert.doesNotMatch(qcMd, /^tools:.*(write_file|edit_file)/m, "tc-kiem-tra giữ quyền chỉ đọc");
   const agentFiles = fs.readdirSync(agentsDir).filter((f) => f.endsWith(".md"));
   assert.equal(agentFiles.length, 11, "phải có đủ 11 agent");
 

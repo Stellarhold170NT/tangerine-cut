@@ -60,6 +60,37 @@ function installCommandSkills(targetSkillsDir) {
   return count;
 }
 
+const ANTIGRAVITY_READONLY_AGENTS = new Set(["tc-kiem-tra", "tc-hoi-dong"]);
+
+function buildAntigravityAgentMd(filename, rawMd) {
+  const norm = rawMd.replace(/\r\n/g, "\n");
+  const agentName = filename.replace(/\.md$/, "");
+  const fmMatch = norm.match(/^---\n([\s\S]*?)\n---\n/);
+  let desc = agentName;
+  if (fmMatch) {
+    const descMatch = fmMatch[1].match(/^description:\s*(.+)$/m);
+    if (descMatch) desc = descMatch[1].trim().replace(/^["']|["']$/g, "");
+  }
+  const body = stripFrontmatter(norm).trim();
+  const isOrch = agentName === "wutang";
+  const tools = isOrch
+    ? ["read_file", "edit_file", "write_file", "run_command", "manage_task", "search_web", "invoke_subagent", "send_message", "manage_subagents", "ask_question"]
+    : ANTIGRAVITY_READONLY_AGENTS.has(agentName)
+      ? ["read_file", "run_command", "manage_task"]
+      : ["read_file", "edit_file", "write_file", "run_command", "manage_task", "search_web"];
+  const fm = [
+    "---",
+    "name: " + agentName,
+    "description: " + JSON.stringify(desc),
+    "mainAgent: true",
+    "subagent: true",
+    "tools: [" + tools.join(", ") + "]",
+    "---",
+    ""
+  ].join("\n");
+  return fm + "\n" + body + "\n";
+}
+
 function installAntigravity(workRoot, scope) {
   const targetDir = scope === "local"
     ? path.join(workRoot, ".agents")
@@ -112,13 +143,14 @@ function installAntigravity(workRoot, scope) {
   const legacyOrch = path.join(targetDir, "agents", "tc-orchestrator.md");
   if (fs.existsSync(legacyOrch)) fs.unlinkSync(legacyOrch);
 
-  // Copy all 11 agents (wutang.md + 10 tc-*.md specialist agents)
+  // Copy all 11 agents (wutang.md + 10 tc-*.md specialist agents) with Antigravity tools frontmatter
   const agentsSrc = path.join(PKG_ROOT, "agents");
   let agentCount = 0;
   if (fs.existsSync(agentsSrc)) {
     for (const f of fs.readdirSync(agentsSrc)) {
       if (!f.endsWith(".md")) continue;
-      fs.copyFileSync(path.join(agentsSrc, f), path.join(targetDir, "agents", f));
+      const raw = fs.readFileSync(path.join(agentsSrc, f), "utf8");
+      fs.writeFileSync(path.join(targetDir, "agents", f), buildAntigravityAgentMd(f, raw));
       agentCount++;
     }
   }
