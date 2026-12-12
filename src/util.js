@@ -65,7 +65,9 @@ export function tableOf(file) {
   const base = path.basename(file);
   if (base.endsWith(".jsonl")) {
     const stem = base.replace(/\.jsonl$/, "");
-    return stem === "audit-log" ? "audit_log" : "generation_run";
+    // chấp nhận cả "audit-log.jsonl" (convention fixture) và "audit_log.jsonl"
+    // (tên file mà `ledger add audit_log` ghi ra)
+    return stem === "audit-log" || stem === "audit_log" ? "audit_log" : "generation_run";
   }
   const stem = base.replace(/\.ya?ml$/, "").replace(/-/g, "_");
   if (KNOWN_TABLES.has(stem)) return stem;

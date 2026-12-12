@@ -116,6 +116,10 @@ export function runValidate(root, opts) {
   }
 
   // ---- 2. toàn vẹn tham chiếu ----
+  // Giữ chỗ reserved (design.md §5.4): quyết định trước khi chọn model (pre-GĐ3)
+  // dùng đúng giá trị này cho decision_log.model_snapshot_id — mọi giá trị khác
+  // vẫn phải trỏ tới bản ghi model_snapshot thật.
+  const NO_MODEL_MARKER = "no-model-selected-yet";
   const REF = {
     episode: { project_id: "project" },
     scene: { episode_id: "episode" },
@@ -133,7 +137,8 @@ export function runValidate(root, opts) {
   for (const { table, file, rec } of records) {
     for (const [field, target] of Object.entries(REF[table] || {})) {
       const v = rec[field];
-      if (v && !index.has(target + ":" + v)) {
+      const reserved = table === "decision_log" && field === "model_snapshot_id" && v === NO_MODEL_MARKER;
+      if (v && !reserved && !index.has(target + ":" + v)) {
         add(file + ": ref hỏng — " + field + "=" + v + " không tồn tại (" + target + ")");
       }
     }
