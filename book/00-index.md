@@ -35,6 +35,14 @@ Thư mục [`manuscript/`](manuscript/) lưu toàn bộ 24 chương của cẩm 
 | [ch22](manuscript/ch22-ket-luan.md) | Kết luận | Tổng kết quy trình và hướng dẫn tự cập nhật khi công cụ thay đổi |
 | [ch23](manuscript/ch23-bang-thu-ngu.md) | Bảng thuật ngữ | Giải nghĩa thống nhất các thuật ngữ điện ảnh, AI và vận hành trong sách |
 
+## Tài liệu mở rộng
+
+Tài liệu chuyên sâu sinh từ hội đồng LLM (3 ghế biên soạn độc lập, hội đồng 8 ghế rà soát) nằm trong [`extensions/`](extensions/) — không sửa chương gốc, phần vượt bản gốc gắn nhãn `[mở rộng]`.
+
+| File | Chủ đề | Căn cứ chính |
+|---|---|---|
+| [ext-01](extensions/ext-01-cu-canh-goc-may-nhip-cat.md) | Cỡ cảnh, góc máy, nhịp cắt, J/L-cut, sinh lẻ hay sinh dài | ch13.1–13.4, ch14.1, ch02, ch12.1–12.2 |
+
 ## Nguồn trích dẫn
 
 Mỗi chương lưu danh sách nguồn tham chiếu `[S#]` ở cuối chương kèm ngày kiểm chứng. Các số liệu về giá và năng lực model dễ biến động được tách sang thư mục `catalog/` để cập nhật định kỳ.
