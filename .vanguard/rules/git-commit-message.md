@@ -26,7 +26,7 @@ refs:       # tuỳ chọn
   - Harness: `claude`, `codex`, `opencode`, `gemini`.
   - Component: `agent`, `skill`, `command`, `playbook`, `rule`, `spec`,
     `ledger`, `catalog`, `cost`, `book`, `eval`, `cli`, `test`, `infra`,
-    `docs`, `readme`, `engine`.
+    `docs`, `readme`, `engine`, `website`.
   - Thay đổi span 2+ harness → **không scope**, liệt kê harness trong `change:`.
 
 ## type
