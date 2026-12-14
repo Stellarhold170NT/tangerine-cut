@@ -15,8 +15,14 @@ Hỗ trợ kiểm tra chất lượng (Chương 15 & 21) với quyền **chỉ �
 |---|---|---|
 | **factcheck** | Đối chiếu dữ kiện trong kịch bản/beat sheet với nguồn có sẵn trong repo | Không truy cập mạng |
 | **style-guard** | Kiểm tra văn phong, thuật ngữ, chuẩn câu chữ sạch và quy ước repo | `book/`, `skills/`, `playbooks/` |
-| **schema-guard** | Chạy `tangerine ledger validate` kiểm tra 17 schema, tham chiếu và view giá | `ledger/`, `catalog/` |
-| **QC nhất quán** | Sàng lọc 4 nhóm lỗi A/B/C/D (Chương 15) trên frame trích và bản xuất mã hóa cuối theo `skills/viet-prompt/references/04-qc-ten-phim-quang-cao.md` | Frame trích / bản xuất do người cung cấp |
+| **schema-guard** | Chạy `tangerine ledger validate` kiểm tra 19 schema (gồm `AssetState`, `SceneHandoff`, `ReferenceConflict`), tham chiếu và view giá | `ledger/`, `catalog/` |
+| **QC nhất quán** | Sàng lọc 4 nhóm lỗi A/B/C/D (Chương 15) trên contact sheet từ `tangerine qc sample` (GĐ3/GĐ6) và bản xuất mã hóa cuối (GĐ8) theo `skills/viet-prompt/references/04-qc-ten-phim-quang-cao.md` | Contact sheet + `checklist.md` / bản xuất do người cung cấp |
+
+## Quy trình QC sớm tại GĐ3 & GĐ6 (ngữ cảnh sạch)
+
+1. Chạy `tangerine qc sample <media> --shot <shot_id> [--master <master_img>]` để tự động kiểm tra kỹ thuật (`9:16`, độ phân giải, thời lượng `>= 2.0s`) và xuất **1 tấm contact sheet / ảnh so sánh** kèm `checklist.md` rút từ `AssetState` & `SceneHandoff`.
+2. Đọc duy nhất tấm sample + `checklist.md` trong ngữ cảnh sạch (không mang lịch sử chat dài), chấm `PASS / FAIL` từng dòng thuộc tính (`vehicle_facing`, `subject_order`, `prop_scale`, `wardrobe`...).
+3. Xuất `Defect` nháp kèm gợi ý sửa khoanh vùng (bỏ ref góc rộng, chaining từ `Master Shot`, sửa prompt hay cắt đoạn lỗi); không tự sửa sổ cái hoặc tự gọi API sinh lại.
 
 ## Quy tắc Cổng 1 (60 điểm)
 
