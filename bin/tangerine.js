@@ -13,6 +13,7 @@ import { runAssets } from "../src/tc-assets.js";
 import { runStatus } from "../src/tc-status.js";
 import { runContextPack } from "../src/tc-context.js";
 import { runQcSample } from "../src/tc-qc.js";
+import { runImpact } from "../src/tc-impact.js";
 import { fail, resolveWorkRoot } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
@@ -117,6 +118,12 @@ try {
         fixtures: has("fixtures"),
       });
       break;
+    case "impact":
+      process.exitCode = runImpact(root, sub && !sub.startsWith("--") ? sub : pos[0], {
+        json: has("json") || allArgs.includes("--json"),
+        fixtures: has("fixtures") || allArgs.includes("--fixtures"),
+      });
+      break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
       console.log("  tangerine init [--harness antigravity|claude|codex|opencode|dsh|all] [--scope global|local]");
@@ -137,6 +144,7 @@ try {
       console.log("  tangerine assets verify                                # đối chiếu media:// + sha256");
       console.log("  tangerine context pack <shot_id> [--json] [--fixtures] # chiếu gói ngữ cảnh sạch cho tc-ky-su");
       console.log("  tangerine qc sample <media> [--shot <id>] [--master <imgPath>]  # cắt contact sheet + checklist QC sớm");
+      console.log("  tangerine impact <id> [--json] [--fixtures]            # truy vết phụ thuộc & đánh dấu shot stale");
       process.exitCode = (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") ? 0 : 2;
   }
 } catch (e) {
