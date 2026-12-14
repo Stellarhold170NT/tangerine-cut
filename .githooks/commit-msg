@@ -18,7 +18,7 @@ case "$subject" in
 esac
 
 types='spec|feat|fix|test|refactor|perf|build|ci|docs|style|chore|revert'
-scopes='claude|codex|opencode|gemini|agent|skill|command|playbook|rule|spec|ledger|catalog|cost|book|eval|cli|test|infra|docs|readme|engine'
+scopes='claude|codex|opencode|gemini|agent|skill|command|playbook|rule|spec|ledger|catalog|cost|book|eval|cli|test|infra|docs|readme|engine|website'
 
 fail() {
   echo "commit message rejected by .vanguard/rules/git-commit-message.md:" >&2

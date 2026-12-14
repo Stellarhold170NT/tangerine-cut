@@ -24,7 +24,7 @@ TYPES = frozenset(
 SCOPES = frozenset(
     "claude codex opencode gemini "
     "agent skill command playbook rule spec ledger catalog cost book eval "
-    "cli test infra docs readme engine".split()
+    "cli test infra docs readme engine website".split()
 )
 SUBJECT_RE = re.compile(r"^([a-z]+)(?:\(([a-z0-9-]+)\))?: ([a-z0-9].*)$")
 MAX_SUBJECT = 72
