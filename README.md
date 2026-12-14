@@ -3,6 +3,9 @@
 [![ci](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/ci.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/ci.yml)
 [![commit-lint](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/commit-lint.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/commit-lint.yml)
 [![release](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/release.yml/badge.svg)](https://github.com/Stellarhold170NT/tangerine-cut/actions/workflows/release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/Stellarhold170NT/tangerine-cut?logo=github&label=release)](https://github.com/Stellarhold170NT/tangerine-cut/releases/latest)
+[![node](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=nodedotjs&logoColor=white)](https://github.com/Stellarhold170NT/tangerine-cut/blob/main/.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Hệ thống quản lý sản xuất phim AI. Agent cố vấn và ghi sổ. Con người quyết định, chi tiền và ký duyệt.
 
