@@ -108,7 +108,8 @@ export function syncMirror(root, opts = {}) {
   const records = collectRecords(root, null);
   const idFields = ["id", "run_id", "log_id", "artifact_id", "snapshot_id", "decision_id",
     "approval_id", "take_id", "version_id", "defect_id", "review_id", "prompt_id",
-    "shot_id", "scene_id", "episode_id", "character_id", "license_id", "project_id"];
+    "shot_id", "scene_id", "episode_id", "character_id", "license_id", "project_id",
+    "state_id", "handoff_id"];
   for (const { table, file, rec } of records) {
     let id = "";
     for (const f of idFields) { if (rec[f]) { id = rec[f]; break; } }

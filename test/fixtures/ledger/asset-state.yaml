@@ -1,0 +1,25 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "state_id": "st-ch0001-dry",
+  "project_id": "p-0001",
+  "asset_kind": "character",
+  "asset_ref": "ch-0001",
+  "label": "trang-phuc-ban-dau",
+  "description": "ao khoac kho rao, tui do an 25cm cam tay phai",
+  "parent_state_id": null,
+  "starts_at_scene": "sc-0001",
+  "ends_at_scene": null,
+  "excluded_scenes": [],
+  "attributes": {
+    "wardrobe": "dry jacket",
+    "prop_scale": "compact 25cm pouch",
+    "orientation": "facing-right"
+  },
+  "reference_artifact_ref": "ar-0001",
+  "reference_framing": "medium",
+  "evidence": {
+    "source_ref": "ar-0001",
+    "quote": "nhan vat chinh buoc vao bai xe"
+  },
+  "status": "approved"
+}

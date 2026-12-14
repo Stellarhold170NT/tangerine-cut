@@ -12,6 +12,7 @@ const ID_FIELD = {
   license_record: "license_id", approval: "approval_id", audio_take: "take_id",
   model_snapshot: "snapshot_id", distribution_version: "version_id",
   decision_log: "decision_id", audit_log: "log_id", artifact: "artifact_id",
+  asset_state: "state_id", scene_handoff: "handoff_id",
 };
 
 const APPEND_ONLY_JSONL = new Set(["generation_run", "audit_log"]);

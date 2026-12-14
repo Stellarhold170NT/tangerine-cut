@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "scene_handoff.schema.json",
+  "title": "scene_handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "from_scene_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "to_scene_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "master_shot_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "active_state_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      },
+      "uniqueItems": true
+    },
+    "spatial_locks": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "end_frame_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^media://[a-z0-9][a-z0-9-]*/[\\w./-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "locked",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "handoff_id",
+    "episode_id",
+    "to_scene_id",
+    "active_state_ids",
+    "spatial_locks",
+    "status"
+  ]
+}

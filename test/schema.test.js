@@ -24,11 +24,12 @@ const TABLE_BY_FILE = {
   "audio-take.yaml": "audio_take", "model-snapshot.yaml": "model_snapshot",
   "distribution-version.yaml": "distribution_version",
   "decision-log.yaml": "decision_log", "audit-log.jsonl": "audit_log",
-  "artifact.yaml": "artifact",
+  "artifact.yaml": "artifact", "asset-state.yaml": "asset_state",
+  "scene-handoff.yaml": "scene_handoff",
 };
 
-test("đúng 17 schema (14 bảng ch08 + 3 bổ sung)", () => {
-  assert.equal(schemaFiles.length, 17);
+test("đúng 19 schema (14 bảng ch08 + 5 bổ sung)", () => {
+  assert.equal(schemaFiles.length, 19);
 });
 
 function stripComments(raw) { return raw.replace(/^#[^\n]*\n/gm, ""); }

@@ -1,0 +1,18 @@
+# fixture — bản ghi mẫu hợp lệ (CI validate vào đây)
+{
+  "handoff_id": "ho-ep0001-open",
+  "episode_id": "ep-0001",
+  "from_scene_id": null,
+  "to_scene_id": "sc-0001",
+  "master_shot_ref": "ar-0001",
+  "active_state_ids": [
+    "st-ch0001-dry"
+  ],
+  "spatial_locks": {
+    "lighting_direction": "late-afternoon from left",
+    "vehicle_facing": "left",
+    "subject_order": "female-left, male-right"
+  },
+  "end_frame_ref": "media://nas-a/p0001/sc0001-open.png",
+  "status": "approved"
+}

@@ -34,6 +34,33 @@
     "final_take": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "framing": {
+      "type": "string",
+      "enum": [
+        "wide",
+        "medium",
+        "cowboy",
+        "closeup",
+        "extreme_closeup",
+        "insert"
+      ]
+    },
+    "active_state_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      },
+      "uniqueItems": true
+    },
+    "reference_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      },
+      "uniqueItems": true
     }
   },
   "required": [

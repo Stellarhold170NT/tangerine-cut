@@ -70,9 +70,11 @@ export function runValidate(root, opts) {
   const schemaDir = resolveAsset(root, "ledger", "schema");
   if (!fs.existsSync(schemaDir)) add("thiếu ledger/schema/ — fail closed (nguyên tắc 9)");
 
-  // ---- chọn tập file: fixtures | staged | full ----
+  // ---- chọn tập file: fixtures | staged | dir | full ----
   let files = [];
-  if (opts.mode === "fixtures") {
+  if (opts.onlyDir) {
+    files = walk(opts.onlyDir).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); });
+  } else if (opts.mode === "fixtures") {
     files = walk(path.join(root, "test", "fixtures", "ledger")).filter(function (f) { return /\.(ya?ml|jsonl)$/.test(f); });
   } else if (opts.mode === "staged") {
     const out = execFileSync("git", ["diff", "--cached", "--name-only", "-z"], { cwd: root, encoding: "utf8" });
@@ -97,13 +99,14 @@ export function runValidate(root, opts) {
     license_record: "license_id", approval: "approval_id", audio_take: "take_id",
     model_snapshot: "snapshot_id", distribution_version: "version_id",
     decision_log: "decision_id", audit_log: "log_id", artifact: "artifact_id",
+    asset_state: "state_id", scene_handoff: "handoff_id",
   };
 
   // ---- 1. JSON Schema + id pattern ----
   for (const file of files) {
     const table = tableOf(file);
     const validate = ajv.getSchema(table + ".schema.json");
-    if (!validate) { add(file + ": không thuộc 17 bảng"); continue; }
+    if (!validate) { add(file + ": không thuộc 19 bảng"); continue; }
     let recs;
     try { recs = parseLedgerFile(file); }
     catch (e) { add(file + ": parse lỗi — " + e.message); continue; }
@@ -116,6 +119,10 @@ export function runValidate(root, opts) {
   }
 
   // ---- 2. toàn vẹn tham chiếu ----
+  // Giữ chỗ reserved (design.md §5.4): quyết định trước khi chọn model (pre-GĐ3)
+  // dùng đúng giá trị này cho decision_log.model_snapshot_id — mọi giá trị khác
+  // vẫn phải trỏ tới bản ghi model_snapshot thật.
+  const NO_MODEL_MARKER = "no-model-selected-yet";
   const REF = {
     episode: { project_id: "project" },
     scene: { episode_id: "episode" },
@@ -128,12 +135,15 @@ export function runValidate(root, opts) {
     decision_log: { project_id: "project", model_snapshot_id: "model_snapshot" },
     defect: { run_ref: "generation_run", episode_id: "episode" },
     license_record: { model_snapshot_id: "model_snapshot" },
+    asset_state: { project_id: "project", starts_at_scene: "scene", ends_at_scene: "scene", parent_state_id: "asset_state", reference_artifact_ref: "artifact" },
+    scene_handoff: { episode_id: "episode", from_scene_id: "scene", to_scene_id: "scene" },
     review: {}, approval: {}, model_snapshot: {},
   };
   for (const { table, file, rec } of records) {
     for (const [field, target] of Object.entries(REF[table] || {})) {
       const v = rec[field];
-      if (v && !index.has(target + ":" + v)) {
+      const reserved = table === "decision_log" && field === "model_snapshot_id" && v === NO_MODEL_MARKER;
+      if (v && !reserved && !index.has(target + ":" + v)) {
         add(file + ": ref hỏng — " + field + "=" + v + " không tồn tại (" + target + ")");
       }
     }
@@ -148,6 +158,105 @@ export function runValidate(root, opts) {
       const art = records.find(function (r) { return r.table === "artifact" && r.rec.artifact_id === rec.canonical_sheet_ref; });
       if (!art) add(file + ": canonical_sheet_ref không tồn tại: " + rec.canonical_sheet_ref);
       else if (art.rec.status !== "approved") add(file + ": canonical_sheet_ref chưa approved: " + rec.canonical_sheet_ref);
+    }
+  }
+
+  // ---- 2b. Nhất quán trạng thái & ReferenceConflict (§5.7) ----
+  const stateById = new Map();
+  const artifactById = new Map();
+  for (const { table, rec } of records) {
+    if (table === "asset_state" && rec.state_id) stateById.set(rec.state_id, rec);
+    if (table === "artifact" && rec.artifact_id) artifactById.set(rec.artifact_id, rec);
+  }
+  const TIGHT_FRAMINGS = new Set(["closeup", "extreme_closeup", "cowboy", "insert"]);
+
+  for (const { table, file, rec } of records) {
+    if (table === "asset_state") {
+      // kiểm tra excluded_scenes tồn tại
+      for (const scId of (Array.isArray(rec.excluded_scenes) ? rec.excluded_scenes : [])) {
+        if (!index.has("scene:" + scId)) {
+          add(file + ": excluded_scenes chứa scene không tồn tại: " + scId);
+        }
+      }
+      // kiểm tra reference_artifact_ref phải approved khi asset_state approved
+      if (rec.status === "approved" && rec.reference_artifact_ref) {
+        const art = artifactById.get(rec.reference_artifact_ref);
+        if (art && art.status !== "approved") {
+          add(file + ": asset_state approved nhưng reference_artifact_ref chưa approved: " + rec.reference_artifact_ref);
+        }
+      }
+      // kiểm tra phả hệ: cùng asset_ref & không vòng lặp
+      if (rec.parent_state_id) {
+        const parent = stateById.get(rec.parent_state_id);
+        if (parent && parent.asset_ref !== rec.asset_ref) {
+          add(file + ": parent_state_id (" + rec.parent_state_id + ") khác asset_ref với " + rec.state_id);
+        }
+        const seen = new Set([rec.state_id]);
+        let cur = parent;
+        while (cur) {
+          if (seen.has(cur.state_id)) {
+            add(file + ": vòng lặp phả hệ asset_state tại " + rec.state_id + " -> " + cur.state_id);
+            break;
+          }
+          seen.add(cur.state_id);
+          cur = cur.parent_state_id ? stateById.get(cur.parent_state_id) : null;
+        }
+      }
+    }
+
+    if (table === "scene_handoff") {
+      if (rec.from_scene_id && rec.from_scene_id === rec.to_scene_id) {
+        add(file + ": scene_handoff có from_scene_id trùng to_scene_id: " + rec.to_scene_id);
+      }
+      if (rec.master_shot_ref && !index.has("artifact:" + rec.master_shot_ref) && !index.has("shot:" + rec.master_shot_ref)) {
+        add(file + ": master_shot_ref không tồn tại trong artifact/shot: " + rec.master_shot_ref);
+      }
+      for (const stId of (Array.isArray(rec.active_state_ids) ? rec.active_state_ids : [])) {
+        const st = stateById.get(stId);
+        if (!st) add(file + ": scene_handoff active_state_ids không tồn tại: " + stId);
+        else if (Array.isArray(st.excluded_scenes) && st.excluded_scenes.includes(rec.to_scene_id)) {
+          add(file + ": scene_handoff gắn trạng thái " + stId + " nhưng trạng thái này loại trừ " + rec.to_scene_id);
+        }
+      }
+    }
+
+    if (table === "shot") {
+      for (const artId of (Array.isArray(rec.reference_artifact_ids) ? rec.reference_artifact_ids : [])) {
+        if (!index.has("artifact:" + artId)) {
+          add(file + ": reference_artifact_ids không tồn tại: " + artId);
+        }
+      }
+      const boundStates = [];
+      for (const stId of (Array.isArray(rec.active_state_ids) ? rec.active_state_ids : [])) {
+        const st = stateById.get(stId);
+        if (!st) {
+          add(file + ": shot.active_state_ids không tồn tại: " + stId);
+          continue;
+        }
+        if (Array.isArray(st.excluded_scenes) && st.excluded_scenes.includes(rec.scene_id)) {
+          add(file + ": ReferenceConflict — shot " + rec.shot_id + " dùng trạng thái " + stId + " đang loại trừ scene " + rec.scene_id);
+        }
+        if (rec.framing && TIGHT_FRAMINGS.has(rec.framing) && st.asset_kind === "location" && st.reference_framing === "wide") {
+          add(file + ": ReferenceConflict — shot cận cảnh (" + rec.framing + ") không được gắn location góc rộng (" + stId + ")");
+        }
+        boundStates.push(st);
+      }
+      // kiểm tra xung đột hướng (orientation / vehicle_facing) trên cùng asset_ref
+      const byAsset = new Map();
+      for (const st of boundStates) {
+        const prev = byAsset.get(st.asset_ref);
+        if (!prev) {
+          byAsset.set(st.asset_ref, st);
+          continue;
+        }
+        const a1 = prev.attributes || {};
+        const a2 = st.attributes || {};
+        for (const key of ["orientation", "vehicle_facing"]) {
+          if (a1[key] && a2[key] && String(a1[key]) !== String(a2[key])) {
+            add(file + ": ReferenceConflict — xung đột " + key + " trên " + st.asset_ref + " giữa " + prev.state_id + " (" + a1[key] + ") và " + st.state_id + " (" + a2[key] + ")");
+          }
+        }
+      }
     }
   }
 
