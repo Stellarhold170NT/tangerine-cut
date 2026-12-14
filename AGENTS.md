@@ -5,7 +5,7 @@
 
 ## Repo này là gì
 
-**Kho năng lực sản xuất phim AI**: sách chuẩn hoá + sổ cái 17 bảng + danh mục giá +
+**Kho năng lực sản xuất phim AI**: sách chuẩn hoá + sổ cái 19 bảng + danh mục giá +
 điều phối 9 giai đoạn + vòng tiến hoá. Thiết kế đầy đủ (hợp đồng thiết kế — sửa
 tài liệu trước, code sau): **`.vanguard/docs/design.md`**.
 
@@ -42,6 +42,9 @@ tangerine ledger validate --fixtures    # kiểm định sổ cái (CI chạy tr
 tangerine health                        # bitmask tổng trạng thái
 tangerine price current                 # dựng catalog/views/prices.md + đồng bộ db.sqlite
 tangerine cost guard kling-2.1 10       # cổng ngân sách TRƯỚC khi đề nghị chi tiền
+tangerine context pack <shot_id>        # chiếu gói ngữ cảnh sạch (AssetState + SceneHandoff) cho tc-ky-su
+tangerine qc sample <media> --shot <id> # cắt contact sheet + checklist QC sớm cho tc-kiem-tra
+tangerine impact <id>                   # truy vết phụ thuộc & đánh dấu shot stale theo creative_hash
 ```
 
 ## Hook + an toàn
