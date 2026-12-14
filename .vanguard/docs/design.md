@@ -147,11 +147,11 @@ tangerine-cut/                      # repo chính = source of truth (code + hợ
 └── .gitleaks.toml
 ```
 
-## 5. Mô hình dữ liệu (Chương 8 → 17 schema)
+## 5. Mô hình dữ liệu (Chương 8 → 19 schema)
 
 ### 5.1 14 bảng của sách
 
-14 bảng theo Bảng 8.1 của ch08, mỗi bảng một JSON Schema; bổ sung 3 bảng ngoài với lý do ghi rõ ở §5.4 — không sửa mô hình sách, chỉ thêm.
+14 bảng theo Bảng 8.1 của ch08, mỗi bảng một JSON Schema; bổ sung 5 bảng ngoài với lý do ghi rõ ở §5.4 — không sửa mô hình sách, chỉ thêm.
 
 ### 5.2 Bảng nội dung (9)
 
@@ -178,7 +178,7 @@ tangerine-cut/                      # repo chính = source of truth (code + hợ
 | **ModelSnapshot** | `snapshot_id`; tên model + phiên bản; giá ghi nhận **kèm ngày + URL nguồn**; quyền thương mại output; `source_path` (trỏ file trong `catalog/snapshots/<ngày>/<nhà>.yaml`) | → GenerationRun | Kỹ sư, khi đổi model **và định kỳ hàng tuần** |
 | **DistributionVersion** | `version_id`; tập; kênh; ngày phát hành; băm gói; trạng thái (`draft/approved/published/revoked`) | → Episode | Cổng 1 + playbook #11 (thu hồi) |
 
-### 5.4 Hai bổ sung ngoài sách (ghi rõ vì sao)
+### 5.4 Các bảng bổ sung ngoài sách (ghi rõ vì sao)
 
 | Bổ sung | Vì sao cần |
 |---|---|
@@ -187,8 +187,10 @@ tangerine-cut/                      # repo chính = source of truth (code + hợ
 **Giữ chỗ có kiểm soát cho DecisionLog:** với quyết định xảy ra trước khi chọn model (ví dụ quyết định khởi tạo phim, pre-GĐ3), `model_snapshot_id` dùng đúng giá trị reserved `no-model-selected-yet` và phần `decision` phải nêu rõ chưa chọn model nào; validator chấp nhận đúng giá trị này (mọi giá trị khác vẫn phải trỏ tới bản ghi `model_snapshot` thật). Cấm dùng giữ chỗ để né việc đăng ký ModelSnapshot khi đã sinh media.
 | **AuditLog** (`log_id`; loại sự kiện (giao việc, DONE/BLOCKED + bộ đếm retry, mở lock, sửa lùi phát hiện); actor; tham chiếu bản ghi; chi tiết) | §6.4 luật 4 đòi ghi trạng thái nhiệm vụ và bộ đếm BLOCKED vào sổ cái; §5.5 và §6.2 quy tắc 5 đòi audit trail khi mở lock — 14 bảng không có chỗ cho các sự kiện này |
 | **Artifact** (`artifact_id`; loại (`beat_sheet\|script\|continuity_bible\|animatic\|location_plate\|palette\|edit\|subtitle_pack`); `episode_id`; GĐ; path + sha256; trạng thái draft/locked/approved) | §6.2 quy tắc 1 đòi "bàn giao bằng artifact có ID + trạng thái"; các đầu ra GĐ1–GĐ7 (beat sheet, kịch bản, bible, animatic, bản dựng…) là tài sản có 3 trạng thái nhưng không thuộc bảng nào của ch08 |
+| **AssetState** (`state_id`; `asset_kind` (`character\|prop\|vehicle\|location`); `asset_ref`; `parent_state_id`; `starts_at_scene`/`ends_at_scene`/`excluded_scenes`; `attributes`; `reference_artifact_ref`; `reference_framing`; `evidence`; `status`) | Khóa **nhất quán động** theo diễn biến truyện (quần áo, đạo cụ, hướng xe, ánh sáng, vị trí không gian) thay vì chỉ khóa ảnh tĩnh GĐ3a; cho phép phát hiện `ReferenceConflict` và chiếu ngữ cảnh sạch qua `tangerine context pack` |
+| **SceneHandoff** (`handoff_id`; `episode_id`; `from_scene_id` → `to_scene_id`; `master_shot_ref`; `active_state_ids[]`; `spatial_locks`; `end_frame_ref`; `status`) | Chốt hợp đồng bàn giao trạng thái kết thúc cảnh trước sang cảnh sau (hướng xe, trục camera, vị trí trái–phải, Master Shot) để triệt tiêu trôi nhất quán khi chuyển cảnh |
 
-Ngoài ba bổ sung trên **không thêm bảng nào**. Media (mp4/png/wav) không vào repo: mọi bảng chỉ giữ `media://<alias>/…` + `sha256` (D2, §5.6).
+Ngoài năm bổ sung trên **không thêm bảng nào**. Media (mp4/png/wav) không vào repo: mọi bảng chỉ giữ `media://<alias>/…` + `sha256` (D2, §5.6).
 
 ### 5.5 Quy tắc vận hành sổ cái
 
@@ -213,6 +215,14 @@ Ngoài ba bổ sung trên **không thêm bảng nào**. Media (mp4/png/wav) khô
 - Chi phí của mỗi GenerationRun có `ModelSnapshot` hợp lệ (kèm ngày, nguồn) hoặc cờ `manual_price` kèm trích đoạn nguồn + `verified_by`.
 - Append-only: sửa lùi PromptVersion/GenerationRun/snapshot so với HEAD **và so với merge-base khi mở PR** — rebase/squash sửa lùi lịch sử cũng bị bắt.
 - View hiện tại khớp lịch sử: `prices.json` + `prices.md` dựng lại tất định từ thư mục snapshot và so khớp (dữ liệu giá nằm ở repo dữ liệu; CI chạy trên `catalog/fixtures/` qua `TC_SNAPSHOTS_DIR`); `Shot.status` / trạng thái Defect / cửa ải hiện tại phải khớp với view gộp từ sự kiện append-only (Review, Approval, AuditLog) — trường trạng thái chỉ được ghi khi có sự kiện tương ứng đằng sau, không được sửa đứng một mình.
+- Nhất quán trạng thái & xung đột tham chiếu (`AssetState` / `SceneHandoff`):
+  - Phả hệ `asset_state.parent_state_id` phải thuộc cùng `asset_ref` và không tạo vòng lặp.
+  - `shot.active_state_ids` không được tham chiếu trạng thái đang loại trừ `shot.scene_id` (`excluded_scenes`).
+  - `ReferenceConflict`: cấm hai `AssetState` cùng `asset_ref` trên cùng một shot có `attributes.orientation` / `attributes.vehicle_facing` mâu thuẫn; cấm gắn `AssetState` loại `location` có `reference_framing: wide` vào shot cận cảnh (`closeup`/`extreme_closeup`/`cowboy`/`insert`).
+- Ba lệnh hỗ trợ vòng lặp nhất quán & QC sớm (không gọi API mất tiền):
+  - `tangerine context pack <shot_id> [--json]`: chiếu gói ngữ cảnh sạch tối thiểu (active `AssetState`, `SceneHandoff` đến, `Master Shot`, `creative_hash`) cho `tc-ky-su`.
+  - `tangerine qc sample <media> [--shot <id>] [--master <imgPath>] [--ratio 9:16] [--out <dir>] [--json]`: kiểm tra kỹ thuật bằng `ffprobe`/`ffmpeg` + cắt contact sheet kèm checklist `AssetState` cho `tc-kiem-tra` soi ngay ở GĐ3/GĐ6.
+  - `tangerine impact <id> [--json]`: truy vết đồ thị phụ thuộc xuôi/ngược khi sửa `AssetState`, `SceneHandoff`, `Artifact`, `Character` hay `Scene` và đánh dấu các shot bị cũ (`stale`) theo `creative_hash`.
 
 ---
 
