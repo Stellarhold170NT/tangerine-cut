@@ -12,6 +12,7 @@ import { runHealth } from "../src/tc-health.js";
 import { runAssets } from "../src/tc-assets.js";
 import { runStatus } from "../src/tc-status.js";
 import { runContextPack } from "../src/tc-context.js";
+import { runQcSample } from "../src/tc-qc.js";
 import { fail, resolveWorkRoot } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
@@ -105,6 +106,17 @@ try {
       if (sub !== "pack") fail("dùng: tangerine context pack <shot_id> [--json] [--fixtures]");
       process.exitCode = runContextPack(root, pos[0], { json: has("json"), fixtures: has("fixtures") });
       break;
+    case "qc":
+      if (sub !== "sample") fail("dùng: tangerine qc sample <media> [--shot <id>] [--master <imgPath>] [--ratio 9:16] [--out <dir>] [--json] [--fixtures]");
+      process.exitCode = runQcSample(root, pos[0], {
+        shot: optVal(rest, "--shot"),
+        master: optVal(rest, "--master"),
+        ratio: optVal(rest, "--ratio") || "9:16",
+        out: optVal(rest, "--out"),
+        json: has("json"),
+        fixtures: has("fixtures"),
+      });
+      break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
       console.log("  tangerine init [--harness antigravity|claude|codex|opencode|dsh|all] [--scope global|local]");
@@ -124,6 +136,7 @@ try {
       console.log("  tangerine index rebuild                                # đồng bộ lại db.sqlite từ ledger/ và catalog/");
       console.log("  tangerine assets verify                                # đối chiếu media:// + sha256");
       console.log("  tangerine context pack <shot_id> [--json] [--fixtures] # chiếu gói ngữ cảnh sạch cho tc-ky-su");
+      console.log("  tangerine qc sample <media> [--shot <id>] [--master <imgPath>]  # cắt contact sheet + checklist QC sớm");
       process.exitCode = (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") ? 0 : 2;
   }
 } catch (e) {
