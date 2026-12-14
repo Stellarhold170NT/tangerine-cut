@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tangerine/cut — Quản lý sản xuất phim AI</title>
+<meta name="description" content="Quản lý sản xuất phim AI: ghi lại mọi lần sinh video, chi phí và các lần duyệt, từ kịch bản đến phát hành.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFD60A'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141418;--text:#F4F4F6;--muted:#9C9CA6;--tan:#FFD60A;--ink:#141418;
+--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tan);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.98}
+h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;line-height:1.1}
+.muted{color:var(--muted)}
+.intro{margin-top:18px;max-width:38em;color:var(--muted);font-size:17px;line-height:1.65}
+.intro b{color:var(--text);font-weight:500}
+
+html{scroll-padding-top:72px}
+nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s,box-shadow .3s}
+nav.s{background:rgba(20,20,24,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-weight:700;font-size:24px;letter-spacing:-.04em;text-decoration:none}
+.mark i{font-style:normal;color:var(--tan);display:inline-block;transform:skewX(-14deg);font-weight:300;margin:0 1px}
+.mark b{color:var(--tan)}
+nav a.gh{color:var(--muted);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:8px}nav a.gh:hover{color:var(--text)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;width:1100px;height:1100px;right:-260px;top:50%;translate:0 -50%;background:radial-gradient(closest-side,rgba(255,214,10,.22),rgba(255,214,10,.06) 55%,transparent);pointer-events:none;animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.6}to{opacity:1}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1.1;max-width:15ch;position:relative;z-index:2}
+.hero p{margin-top:18px;font-size:17px;max-width:30em;color:var(--muted);position:relative;z-index:2}
+.cta{margin-top:28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;z-index:2}
+.btn{background:var(--tan);color:var(--ink);font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:15px;transition:transform .2s;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{transform:translateY(-2px)}
+.cta a.l{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:10px}.cta a.l:hover{color:var(--text)}
+.float{position:absolute;right:3%;top:50%;translate:0 -50%;width:min(50vw,720px);aspect-ratio:1.262;animation:float 8s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+.hero.off .float,.hero.off::before{animation-play-state:paused}
+.reel{position:absolute;inset:0;overflow:hidden;
+ -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.reel img{position:absolute;top:-2%;left:-41%;width:357%;height:104%;display:block;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.f{fill:currentColor;stroke:none}
+section{padding:clamp(64px,8vw,112px) 0}
+
+/* cost */
+.cost .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);margin-top:48px}
+.cost .m small{display:block;color:var(--muted);font:400 15px var(--mono);margin-bottom:10px}
+.cost .num{font-size:clamp(44px,5.5vw,76px);font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--muted);transition:color .4s}
+.cost .m.win .num{color:var(--tan)}
+.cost .unit{display:block;font:400 15px var(--mono);color:var(--muted);margin-top:8px}
+.bar{height:14px;margin-top:28px;background:rgba(255,255,255,.07);border-radius:7px;overflow:hidden}
+.bar i{display:block;width:100%;height:100%;background:var(--muted);border-radius:7px;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1),background .4s}
+.m.win .bar i{background:var(--tan)}
+.tog{margin-top:48px;display:flex;gap:8px;flex-wrap:wrap}
+.tog button{font:500 14px var(--sans);color:var(--muted);background:rgba(255,255,255,.07);border:0;padding:8px 14px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s}
+.tog button:hover{color:var(--text)}
+.tog button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.fine{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* stages */
+.flow{font-size:clamp(22px,2.4vw,32px);font-weight:300;letter-spacing:-.035em;line-height:1.22;margin-top:40px;color:var(--muted)}
+.flow span{white-space:nowrap}
+.flow sup{font:400 .26em var(--mono);letter-spacing:0;margin-right:.5em;vertical-align:top;position:relative;top:.45em}
+.flow .g{color:var(--tan);font-weight:700}
+html.js .flow span{opacity:.15;transition:opacity .5s}
+html.js .flow span.on{opacity:1}
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv{opacity:0;transform:translateY(18px)}
+html.js .rv.in{opacity:1;transform:none}
+.key{margin-top:32px;font-size:15px;color:var(--muted)}
+.key b{color:var(--tan);font-weight:500}
+
+/* layers */
+.fxs{margin-top:44px;display:grid;gap:26px;max-width:820px}
+.fx{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+.fx b{display:block;font-weight:500}
+.fx small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:2px}
+.fx .bar{margin:0;height:12px}
+.fx .bar i{background:var(--tan)}
+.fx.in .bar i{transform:scaleX(var(--w))}
+.layers{margin-top:0;display:grid;gap:clamp(28px,4vw,52px)}
+.layers div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:baseline}
+.layers h3{font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1;display:flex;align-items:center;gap:16px}
+.layers h3 svg{width:.9em;height:.9em;color:var(--tan);flex:none}
+.layers p{color:var(--muted);max-width:32em}
+
+/* human */
+.human h2{max-width:16ch}
+.human p{margin-top:20px;font-size:17px;max-width:32em;color:var(--muted);line-height:1.4}
+.human p b{color:var(--text);font-weight:500}
+
+/* install */
+.get{background:radial-gradient(closest-side at 50% 70%,rgba(255,214,10,.10),transparent)}
+.get h2{max-width:16ch}
+.get pre{margin-top:28px;background:#1D1D23;color:var(--tan);padding:22px 26px;border-radius:12px;font:400 14px/1.7 var(--mono);overflow-x:auto;max-width:max-content}
+.get pre span{color:#8a8a94}
+.get p{margin-top:20px;font-size:14px;max-width:42em;color:var(--muted)}
+.get code{font:500 .92em var(--mono)}
+footer{color:var(--muted);padding:0 0 40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .mark{color:var(--text)}
+
+@media (max-width:820px){
+ .fx{grid-template-columns:1fr;gap:10px}
+ .hero{align-items:flex-end;padding-top:0}
+ .float{width:130vw;right:-40vw;top:30%}
+ .hero::before{width:700px;height:700px;right:-300px;top:30%}
+ .cost .row{grid-template-columns:1fr;gap:48px}
+ .layers div{grid-template-columns:1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv,html.js .flow span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V21h16"/></symbol>
+<symbol id="tbl" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+<symbol id="cyc" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+</defs></svg>
+<div id="top0" style="position:absolute;top:0;height:8px;width:1px"></div>
+<nav><div class="wrap"><a class="mark" href="#top" aria-label="tangerine/cut">tangerine<i>/</i><b>cut</b></a><a class="gh" href="https://github.com/Stellarhold170NT/tangerine-cut"><svg class="i f" aria-hidden="true"><use href="#gh"/></svg>GitHub</a></div></nav>
+
+<main id="top">
+<header class="hero"><div class="float"><div class="reel"><img decoding="async" src="assets/reel.svg" alt="Đĩa quýt isometric tangerine-cut"></div></div>
+<div class="wrap">
+  <h1>Quản lý sản xuất phim AI.</h1>
+  <p>tangerine-cut ghi lại mọi lần sinh video: dùng prompt nào, model nào, tốn bao nhiêu tiền và ai đã duyệt. Nhờ đó bạn luôn biết phim đang ở bước nào, đã chi bao nhiêu và nên chọn model nào để đỡ tốn nhất.</p>
+  <div class="cta"><a class="btn" href="#cai-dat"><svg class="i" aria-hidden="true"><use href="#term"/></svg>Cài vào Claude Code</a><a class="l" href="https://github.com/Stellarhold170NT/tangerine-cut"><svg class="i f" aria-hidden="true"><use href="#gh"/></svg>Xem mã nguồn</a></div>
+</div></header>
+
+<section class="cost"><div class="wrap">
+  <h2 class="rv">Model rẻ chưa chắc rẻ thật.</h2>
+  <p class="intro rv" style="--d:.08s">Lần sinh bỏ đi vẫn mất tiền. Ta tính cả chúng để ra <b>giá thật của mỗi phút phim dùng được</b>.</p>
+  <div class="row rv" style="--d:.14s" aria-live="polite">
+    <div class="m" id="mA"><small>Model A: 0,40 USD/lần, dùng được 4/10</small><div class="num" id="vA"></div><span class="unit">USD cho mỗi phút phim dùng được</span><div class="bar"><i id="fA"></i></div></div>
+    <div class="m" id="mB"><small>Model B: 0,60 USD/lần, dùng được 8/10</small><div class="num" id="vB"></div><span class="unit">USD cho mỗi phút phim dùng được</span><div class="bar"><i id="fB"></i></div></div>
+  </div>
+  <div class="tog" role="group" aria-label="Cách tính giá"><button id="b-list" aria-pressed="false">Chỉ tính lần dùng được</button><button id="b-all" aria-pressed="true">Tính cả lần bỏ đi</button></div>
+  <p class="fine">Ví dụ minh họa, mỗi lần sinh 5 giây video.</p>
+</div></section>
+
+<section id="vi-sao"><div class="wrap">
+  <h2 class="rv">Sai ở đầu thì trả giá ở cuối.</h2>
+  <p class="intro rv" style="--d:.08s">Phát hiện lỗi càng muộn càng phải sinh lại nhiều, mà mỗi lần sinh lại đều tốn token. Quy trình chặn lỗi từ sớm, trước khi tiền được chi.</p>
+  <div class="fxs">
+    <div class="fx rv" style="--w:.06"><div><b>Lỗi ở kịch bản</b><small>Sửa vài dòng chữ</small></div><div class="bar"><i></i></div></div>
+    <div class="fx rv" style="--w:.3;--d:.08s"><div><b>Lỗi ở ảnh mốc</b><small>Sinh lại ảnh và mọi shot dùng ảnh đó</small></div><div class="bar"><i></i></div></div>
+    <div class="fx rv" style="--w:.62;--d:.16s"><div><b>Lỗi ở lúc sinh shot</b><small>Sinh lại cả cảnh</small></div><div class="bar"><i></i></div></div>
+    <div class="fx rv" style="--w:1;--d:.24s"><div><b>Lỗi ở lúc dựng</b><small>Sinh lại shot rồi dựng lại</small></div><div class="bar"><i></i></div></div>
+  </div>
+  <p class="fine">Minh họa mức tốn kém tương đối.</p>
+</div></section>
+
+<section id="quy-trinh"><div class="wrap">
+  <h2 class="rv">Chín bước từ kịch bản đến phát hành.</h2>
+  <p class="intro rv" style="--d:.08s">Bước trước được duyệt, bước sau mới mở. Ba bước màu vàng cần người ký.</p>
+  <p class="flow"><span><sup>1</sup>Phân tích</span> <span class="g"><sup>2</sup>Kịch bản</span> <span><sup>3</sup>Ảnh mốc</span> <span class="g"><sup>4</sup>Animatic</span> <span><sup>5</sup>Giọng</span> <span><sup>6</sup>Sinh shot</span> <span><sup>7</sup>Dựng</span> <span class="g"><sup>8</sup>QC</span> <span><sup>9</sup>Phát hành</span></p>
+  
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Bên trong có gì?</h2>
+  <div class="layers" style="margin-top:48px">
+    <div class="rv" style="--d:0.00s"><h3><svg class="i" aria-hidden="true"><use href="#book"/></svg>Sách</h3><p>Kiến thức làm phim AI, tự nhắc khi đã cũ.</p></div>
+    <div class="rv" style="--d:0.08s"><h3><svg class="i" aria-hidden="true"><use href="#tbl"/></svg>Sổ cái</h3><p>Ghi mọi cảnh, prompt, lần sinh và chi phí. Không xoá được.</p></div>
+    <div class="rv" style="--d:0.16s"><h3><svg class="i" aria-hidden="true"><use href="#tag"/></svg>Bảng giá</h3><p>Giá model cập nhật mỗi tuần, có ngày và nguồn.</p></div>
+    <div class="rv" style="--d:0.24s"><h3><svg class="i" aria-hidden="true"><use href="#cyc"/></svg>Tiến hoá</h3><p>Có kỹ thuật mới thì đề xuất, bạn duyệt mới áp dụng.</p></div>
+  </div>
+</div></section>
+
+<section class="human"><div class="wrap">
+  <h2 class="rv">AI ghi chép và tư vấn, bạn quyết định.</h2>
+  <p><b>Chi tiền</b>, <b>duyệt chất lượng</b> và <b>ký giấy phép</b> đều do bạn. AI ghi sổ và cảnh báo.</p>
+</div></section>
+
+<section class="get" id="cai-dat"><div class="wrap">
+  <h2 class="rv">Cài vào Claude Code chỉ với hai dòng lệnh.</h2>
+<pre><span>/plugin</span> marketplace add Stellarhold170NT/tangerine-cut
+<span>/plugin</span> install tangerine-cut</pre>
+  <p>Codex, Cursor, Gemini, opencode: <code>npx skills add Stellarhold170NT/tangerine-cut -a codex</code>. Bản đầu chưa tự sinh video. Xem README để có lệnh mới nhất.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span class="mark">tangerine<i>/</i><b>cut</b></span><span>Quản lý sản xuất phim AI</span></div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+ document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+ var nav=document.querySelector("nav");
+ new IntersectionObserver(function(e){nav.classList.toggle("s",!e[0].isIntersecting)}).observe(document.getElementById("top0"));
+ var hero=document.querySelector(".hero");
+ new IntersectionObserver(function(e){hero.classList.toggle("off",!e[0].isIntersecting)}).observe(hero);
+ var sp=document.querySelectorAll(".flow span");
+ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){sp.forEach(function(x,i){setTimeout(function(){x.classList.add("on")},i*110)});o.disconnect()}},{threshold:.4}).observe(document.querySelector(".flow"));
+})();
+(function(){
+ var M={A:{p:.40,n:10,k:4},B:{p:.60,n:10,k:8}},all=true;
+ function v(m){return (all?m.n:m.k)*m.p/(m.k*5/60)}
+ var red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function tween(el,to){var from=parseFloat(el.dataset.v||0),t0=null;el.dataset.v=to;
+  function fmt(v){el.textContent=v.toFixed(2).replace(".",",")}
+  if(red){fmt(to);return}
+  (function f(t){if(t0===null)t0=t;var k=Math.min((t-t0)/700,1);k=1-Math.pow(1-k,3);fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(performance.now())}
+ function render(){
+  var a=v(M.A),b=v(M.B),mx=Math.max(a,b)*1.08;
+  [["A",a],["B",b]].forEach(function(x){
+   tween(document.getElementById("v"+x[0]),x[1]);
+   document.getElementById("f"+x[0]).style.transform="scaleX("+(x[1]/mx)+")";
+  });
+  document.getElementById("mA").classList.toggle("win",a<b);
+  document.getElementById("mB").classList.toggle("win",b<a);
+  document.getElementById("b-all").setAttribute("aria-pressed",all);
+  document.getElementById("b-list").setAttribute("aria-pressed",!all);
+ }
+ document.getElementById("b-all").onclick=function(){all=true;render()};
+ document.getElementById("b-list").onclick=function(){all=false;render()};
+ render();
+})();
+</script>
+</body>
+</html>
