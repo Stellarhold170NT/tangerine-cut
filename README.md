@@ -6,7 +6,7 @@
 
 Hệ thống quản lý sản xuất phim AI: cẩm nang 9 giai đoạn, sổ cái 19 bảng, bảng giá có nguồn và CLI `tangerine`.
 
-https://github.com/user-attachments/assets/52e67209-f115-407c-8cde-5ae1ce1488a5
+<img width="2171" height="482" alt="image" src="https://github.com/user-attachments/assets/feb814ab-be85-4c40-b9aa-f28f0c466e29" />
 
 - **File là nguồn sự thật:** 19 schema YAML/JSONL đồng bộ sang `db.sqlite`; media lưu ngoài qua `media://alias/…` + `sha256`.
 - **Khóa nhất quán & QC sớm:** `AssetState`, `SceneHandoff`, chặn `ReferenceConflict`, chiếu ngữ cảnh sạch (`context pack`), cắt contact sheet (`qc sample`) và truy vết shot cũ (`impact`).
@@ -67,16 +67,6 @@ Chi tiết cấu hình hook và harness xem [docs/install.md](docs/install.md).
 | `tangerine cost stats` | Thống kê tỷ lệ `keep` và chi phí lãng phí theo model |
 
 Kiểm thử: `npm test`
-
-## 5 AI Harness
-
-| Harness | Vị trí cài | Tích hợp |
-|---|---|---|
-| `antigravity` | `~/.gemini/config/plugins/tangerine-cut/` (hoặc `.agents/`) | `rules/AGENTS.md` (`wutang`), 11 agent, 7 skill |
-| `claude` | `.claude/` & `.claude-plugin/` | Subagent `.claude/agents/` + manifest |
-| `codex` | `.codex-plugin/` & `AGENTS.md` | Plugin Codex + chỉ dẫn root |
-| `opencode` | `.opencode/` & `AGENTS.md` | `wutang`, subagent `tc-*`, skill & lệnh `/tc-*` |
-| `dsh` | `$DSH_HOME/skills/` (hoặc `.dsh/skills/`) + `.dsh-plugin/` | Bundle Cordis ([chi tiết](.dsh-plugin/README.md)) |
 
 ## Cấu trúc & Tài liệu
 
