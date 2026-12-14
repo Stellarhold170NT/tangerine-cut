@@ -38,6 +38,14 @@ Mọi prompt chuẩn đưa vào sử dụng phải có đủ 6 mục:
   - **Tiếng Việt:** Khâu suy luận (GĐ1 phân tích tập gốc, GĐ2 kịch bản, GĐ5 chọn fallback khẩu hình, GĐ8 sàng lọc QC, đặt tên phim, kịch bản quảng cáo).
   - **Tiếng Anh:** Khâu sinh ảnh và sinh video (GĐ3a, GĐ6).
 
+### 2b. Quy trình `Master Shot → Crop / Shot Chaining` (khóa nhất quán GĐ3b)
+
+Để khóa cứng **ánh sáng, hướng phương tiện, kích thước đạo cụ và bố cục không gian** giữa các shot trong cùng một bối cảnh mà không phải sửa prompt nhiều lượt:
+
+1. **Chốt 1 Master Shot 2K (`1440×2560`) cho mỗi bối cảnh chính:** Khóa sẵn hướng xe/vật thể (`front hood facing LEFT`), hướng nắng cố định (copy-paste nguyên văn 1 cụm ánh sáng cho toàn cảnh) và tỷ lệ nhân vật–đạo cụ.
+2. **Tầng 1 — Crop trực tiếp từ Master 2K ra Trung cảnh (`0 lượt bấm`):** Khi xuất video `720p` (`720×1280`), ảnh Master 2K dư gấp 4 lần điểm ảnh — được phép crop còn 50–60% khung gốc để lấy trung cảnh nhân vật/khung đôi với độ nhất quán ánh sáng & hướng vật thể tuyệt đối 100% (không crop quá sâu dưới 25% khung gốc).
+3. **Tầng 2 — Shot Chaining cho Cận mặt / góc đổi:** Nạp **chính Master Shot (hoặc shot liền trước đã chốt) + `CHAR` anchor** làm ref; **tháo bỏ `LOC` toàn cảnh rộng** khỏi shot cận mặt và **không nhắc bộ phận nằm ngoài khung** (`boots`, `legs`, `ground`) để tránh model tự kéo lùi camera ra xa. Xem chi tiết tại [02-tang-anh.md](references/02-tang-anh.md).
+
 ## 3. Công thức prompt video 7 thành phần và 7 quy tắc vàng (Chương 13 §13.1)
 
 Cấu trúc chuẩn cho mọi prompt sinh shot (GĐ6):
@@ -56,6 +64,19 @@ Bảy quy tắc bắt buộc khi viết prompt video:
 6. **Nhắc lại tông màu và `[KEY LIGHT]`** ngay cả khi đã nạp ảnh mốc đầu vào.
 7. **Viết đúng beat 3–5 giây của animatic**, kết thúc ở trạng thái hình ảnh rõ ràng để làm điểm nối cho shot sau.
 
+### 3b. Multi-shot Timestamp Prompt (Seedance 2.0 / 2.5 — chế độ `m2v`)
+
+Khi làm phim ngắn dọc nhịp nhanh (1,5–2,5 giây/góc) trên model hỗ trợ cắt đa cú máy như **Seedance 2.0 / 2.5**, được phép gom **tối đa 2–3 góc cắt trong 1 clip 5–6 giây** thay vì tách rời từng clip để giữ nhịp dựng và tiết kiệm credit:
+
+```text
+0-2s: [SHOT SIZE 1], [ANGLE 1] from {{node:REF_1}} — [ONE ACTION].
+2-4s: Hard cut to [SHOT SIZE 2], [ANGLE 2] from {{node:REF_2}} — [ONE ACTION / REACTION].
+4-6s: Hard cut to [INSERT / SHOT SIZE 3] from {{node:REF_3}} — [ONE PEAK DETAIL].
+[KEY LIGHT]. Photorealistic, sharp, vertical 9:16, no text, no background music.
+```
+
+- **Quy tắc bắt buộc:** Tối đa **2–3 góc trong 5–6 giây** (nhồi >3 góc dễ gây chớp loạn); mỗi góc chính ghim 1 ảnh mốc (`approved`) đúng cỡ cảnh và **tháo bỏ ảnh ref có góc máy xung đột**; mọi file audio gắn lip-sync (`m2v`) phải dài **tối thiểu `2.0s`** (câu ngắn hơn phải đệm khoảng lặng cuối file lên `~2.3s`, không kéo giãn tốc độ giọng). Xem mẫu chi tiết tại [03-sinh-shot-i2v.md](references/03-sinh-shot-i2v.md).
+
 ## 4. Chuyển đổi cú pháp theo từng công cụ (Chương 20 §20.10)
 
 | Công cụ | Khác biệt cú pháp chính | Điều chỉnh khi chuyển từ bản chuẩn |
@@ -68,7 +89,7 @@ Bảy quy tắc bắt buộc khi viết prompt video:
 | **Kling 3.0 / 4.0** (video) | Khai báo vai trò tài sản (`@Image1 giữ bố cục, @Image2 giữ gương mặt`); tối đa 15 tài sản, 10 keyframe; native audio không có tiếng Việt | Thêm dòng vai trò khi nạp đa ảnh; gắn giọng vào element |
 | **Runway** (video) | Câu tự nhiên theo cấu trúc "máy quay làm gì khi chủ thể làm gì"; phủ định xử lý ngược | Bỏ nhồi từ khóa; viết `static camera`, một động tác mỗi clip |
 | **Veo 3.1** (video) | Ingredients 3 ảnh tham chiếu; hỗ trợ first/last frame và thoại native | Viết thoại nguyên văn khi dùng native audio |
-| **Seedance 2.0** (video) | Native audio bật mặc định (tắt được); đa tham chiếu tới 9 ảnh, 3 video, 3 audio | Nạp ảnh tham chiếu trước; tắt native audio khi đi đường TTS |
+| **Seedance 2.0 / 2.5** (video) | Native audio bật mặc định (tắt ở GĐ7 khi dùng master TTS); đa tham chiếu `m2v` tới 9 ảnh, 3 video, 3 audio; hỗ trợ **Multi-shot Timestamp (`0-2s / 2-4s / 4-6s` + `Hard cut to`)** | Nạp ảnh ref đúng góc máy; audio lip-sync tối thiểu `≥ 2.0s` (đệm đuôi nếu ngắn); tối đa 2–3 góc cắt trong clip 5–6s |
 | **Luma** (video) | Chu trình 5–10–1: nhiều biến thể rẻ để khám phá, cấu hình đắt cho bản cuối | Thử ở bản Fast, take chốt mới lên 1080p |
 
 > Lưu ý: Khâu lip-sync không nhận prompt chữ; chất lượng phụ thuộc vào bản ghi TTS đầu vào (tiếng Việt dùng ElevenLabs v3, v4, v4 Turbo, Flash v2.5 hoặc Turbo v2.5; không dùng Multilingual v2).

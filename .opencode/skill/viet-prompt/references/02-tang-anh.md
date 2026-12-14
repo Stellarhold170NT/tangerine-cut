@@ -94,3 +94,16 @@ Kỹ sư tự kiểm để chuyển `draft` → `locked`; Đạo diễn AI duy�
 3. **Ánh sáng và bảng màu:** Hướng nắng và `[KEY LIGHT]` khớp plate; màu nằm trong 3–5 màu của `[PALETTE]`.
 4. **Kỹ thuật file:** Đúng khung dọc 9:16; cạnh ngắn ≥ 1.024 px (khuyến nghị 2K); không chữ, không watermark hiển thị, không artifact.
 5. **Phong cách và pháp lý:** Đồng nhất chất phim toàn tập; gương mặt hoàn toàn tổng hợp (không giống người thật nhận diện được); giữ nguyên SynthID / C2PA (tuyệt đối không tẩy dấu nước ẩn) và đủ `LicenseRecord`.
+
+---
+
+## 5. Quy trình `Master Shot → Crop / Shot Chaining` (khóa nhất quán khi sinh First Frame)
+
+Khi sinh chuỗi ảnh khung đầu (First Frame) trong cùng một bối cảnh, tránh sinh từng shot độc lập từ ảnh nền xám rời (`CHAR` + `PROP` + `LOC`) vì model sẽ tự đoán lại kích thước đạo cụ, hướng phương tiện và hướng nắng ở mỗi lượt. Áp dụng quy trình 2 tầng sau:
+
+1. **Bước 0 — Khóa 1 tấm Master Shot 2K (`1440×2560`) cho mỗi cảnh:** Chốt duy nhất 1 tấm có đủ bối cảnh, hướng phương tiện tường minh (`front hood facing LEFT`), tỷ lệ đạo cụ chính và **một cụm ánh sáng cố định duy nhất** (dán nguyên văn qua mọi shot cùng cảnh).
+2. **Tầng 1 — Crop từ Master 2K ra Trung cảnh (`0 credit`, nhất quán 100%):** Do video đầu ra `720p` (`720×1280`), ảnh Master 2K cho phép crop gọn 40–50% rìa/bầu trời trống để tách trung cảnh từng nhân vật hoặc khung đôi mà không giảm độ nét và giữ khớp 100% ánh sáng + hướng xe. Không crop sâu dưới 25% diện tích khung gốc kẻo bệt chi tiết mặt.
+3. **Tầng 2 — Shot Chaining cho Cận mặt / Góc nối liền:**
+   - **Đạo cụ & trang phục:** Nối thẳng shot đã chốt đúng tỷ lệ đạo cụ (thay vì `PROP` chụp rời) làm ref cho các shot tiếp theo.
+   - **Cận mặt / Cú tilt-up nối cảnh:** Nạp `[SHOT LIỀN TRƯỚC]` (hoặc `[MASTER SHOT]`) + `[CHAR]` làm ref; **bắt buộc tháo bỏ ref `LOC` toàn cảnh rộng** (vì ảnh ref toàn cảnh kéo lùi góc máy và áp đặt bố cục đối xứng giữa đường).
+   - **Khóa biên cắt khung hình:** Trong shot cận mặt (`Tight medium close-up`, `Cowboy shot`), **cấm nhắc các bộ phận nằm ngoài khung** (`boots`, `lower legs`, `shoes`, `street ground`) và thêm `85mm telephoto shallow depth of field` để model không tự zoom out.
