@@ -23,7 +23,7 @@ npm install -g .
 tangerine init --harness antigravity   # antigravity | claude | codex | opencode | dsh | all
 ```
 
-Chi tiết cấu hình hook và harness xem [docs/install.md](docs/install.md).
+Hỗ trợ 5 AI harness: **Antigravity (Gemini)**, **Claude Code**, **Codex**, **OpenCode**, **DeepSeek Harness (DSH)** — xem chi tiết cấu hình tại [docs/install.md](docs/install.md).
 
 ## CLI `tangerine`
 
