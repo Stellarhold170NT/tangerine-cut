@@ -47,8 +47,8 @@ nav a.gh{color:var(--muted);text-decoration:none;font-size:15px;display:inline-f
 @keyframes float{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
 .hero.off .float,.hero.off::before{animation-play-state:paused}
 .reel{position:absolute;inset:0;overflow:hidden;
- -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.reel img{position:absolute;top:-2%;left:-41%;width:357%;height:104%;display:block;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+ -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 
 svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -137,7 +137,7 @@ footer .mark{color:var(--text)}
 <nav><div class="wrap"><a class="mark" href="#top" aria-label="tangerine/cut">tangerine<i>/</i><b>cut</b></a><a class="gh" href="https://github.com/Stellarhold170NT/tangerine-cut"><svg class="i f" aria-hidden="true"><use href="#gh"/></svg>GitHub</a></div></nav>
 
 <main id="top">
-<header class="hero"><div class="float"><div class="reel"><img decoding="async" src="assets/reel.svg" alt="Đĩa quýt isometric tangerine-cut"></div></div>
+<header class="hero"><div class="float"><div class="reel"><img decoding="async" src="assets/hero-mark.svg" alt="Đĩa quýt isometric tangerine-cut"></div></div>
 <div class="wrap">
   <h1>Quản lý sản xuất phim AI.</h1>
   <p>tangerine-cut ghi lại mọi lần sinh video: dùng prompt nào, model nào, tốn bao nhiêu tiền và ai đã duyệt. Nhờ đó bạn luôn biết phim đang ở bước nào, đã chi bao nhiêu và nên chọn model nào để đỡ tốn nhất.</p>
