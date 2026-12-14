@@ -118,5 +118,31 @@ pupils dilate, lips part, eyes fixed on phone screen; one bead of sweat rolls at
 Final frame stops right at the peak of the expression before any reaction. [KEY LIGHT] darkening
 at frame edges. Photorealistic, sharp, vertical 9:16, no text, no background music.
 ```
+
+---
+
+## Mẫu 11 — Multi-shot Timestamp Prompt (Seedance 2.0 / 2.5, chế độ `m2v`, 5–6 giây)
+
+- **MỤC ĐÍCH:** Sinh 2–3 góc máy cắt dứt khoát (`Hard cut`) trong cùng 1 clip 5–6 giây để đạt nhịp dựng phim ngắn dọc (`1,5–2,5s`/cú máy), tăng tương phản cỡ cảnh (Toàn cảnh → Cận mặt → Insert) và tiết kiệm 40–50% credit so với sinh từng shot rời.
+- **ĐẦU VÀO:** 2–3 ảnh khung mốc `approved` (mỗi góc chính 1 ảnh, **tháo bỏ ref lệch góc máy**); file thoại `.wav` lip-sync dài **tối thiểu `2.0s`** (nếu ngắn hơn phải đệm khoảng lặng đuôi lên `~2.3s`, giữ nguyên tốc độ `1.00×`).
+- **PROMPT ĐẦY ĐỦ:**
+
+```text
+0-2s: Wide side-profile shot from {{node:REF_1}}, [CHARACTER 50-80 WORDS] walks left to right,
+eyes locked directly toward [TARGET on frame right].
+2-4s: Hard cut to tight eye-level close-up from {{node:REF_2}}, [CHARACTER] freezes in shock,
+lips parting with accurate lip-sync matching {{res:AUDIO_ID}} (if spoken).
+4-6s: Hard cut to ground-level insert shot from {{node:REF_3}}, [KEY PROP] drops onto the cracked
+earth between boots, dust kicking up cleanly.
+[KEY LIGHT]. Desaturated 35mm cinematic film grain, sharp, vertical 9:16, no text, no background music.
+```
+
+- **ĐẦU RA MONG ĐỢI:** Clip 5–6 giây `720p` (`9:16`) có đúng 2–3 cú cắt sạch tại các mốc giây, không kéo chậm kiểu slow-motion, mặt/trang phục/đạo cụ nhất quán xuyên suốt các góc cắt.
+- **LỖI THƯỜNG GẶP:**
+  1. Nhồi >3 góc trong 5–6 giây → hình chớp loạn, không đủ thời gian nhận diện.
+  2. Viết `transitioning smoothly` thay vì `Hard cut to` → model tự morph/biến dạng vật thể thay vì cắt góc.
+  3. Gắn audio ngắn `< 2.0s` → Dreamina báo lỗi `Audio duration must be at least 2s`.
+  4. Dùng từ nhạy cảm (NSFW/gore) trong cảnh hôn/máu → bị bộ lọc kiểm duyệt chặn; phải dùng mô tả điện ảnh PG-13 hoặc ẩn bằng silhouette/insert.
+- **TIÊU CHÍ CHẤM:** Dừng khung tại `1.0s`, `3.0s`, `5.0s` — đủ đúng 3 cỡ cảnh/góc máy khác nhau khớp ảnh ref, không morph nhòe giữa cú cắt, không trôi mặt/đạo cụ, không lệch trục nhìn (`eyeline`).
 - **Lưu ý Chương 13:** Ghim khung cuối bám ảnh biểu cảm sốc đã khóa trong thư viện biểu cảm để model có điểm dừng chính xác.
 - **Tiêu chí chấm:** Khung cuối dừng đúng đỉnh biểu cảm; thoại và phụ đề cắt trước khi câu hỏi được trả lời.
