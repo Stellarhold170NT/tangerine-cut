@@ -90,6 +90,7 @@ Hỗ trợ 5 harness: **Antigravity (Gemini)**, **Claude Code**, **Codex**, **Op
 | `tangerine context pack <shot_id> [--json]` | Gom ngữ cảnh sạch cho một shot: `AssetState`, `SceneHandoff`, `creative_hash` |
 | `tangerine qc sample <media> [--shot <id>] [--master <img>]` | Kiểm tra kỹ thuật (`9:16`, `>= 2s`), cắt contact sheet và tạo `checklist.md` |
 | `tangerine impact <id> [--json]` | Truy vết phụ thuộc và đánh dấu shot `STALE` |
+| `tangerine edit init\|open\|commit <ep>` | Cầu nối opt-in Diffusion Studio (`edits/<ep>/` + `.media-root/`) |
 
 ### Giá và ngân sách
 

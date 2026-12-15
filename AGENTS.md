@@ -45,6 +45,7 @@ tangerine cost guard kling-2.1 10       # cổng ngân sách TRƯỚC khi đề 
 tangerine context pack <shot_id>        # chiếu gói ngữ cảnh sạch (AssetState + SceneHandoff) cho tc-ky-su
 tangerine qc sample <media> --shot <id> # cắt contact sheet + checklist QC sớm cho tc-kiem-tra
 tangerine impact <id>                   # truy vết phụ thuộc & đánh dấu shot stale theo creative_hash
+tangerine edit init|open|commit <ep>    # cầu nối opt-in Diffusion Studio (chỉ dùng khi người dùng chỉ định)
 ```
 
 ## Hook + an toàn
