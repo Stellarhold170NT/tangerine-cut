@@ -28,6 +28,9 @@ catalog/views/*
 
 # --- media không vào git (D2) ---
 .media-root/
+.diffusionstudio/
+edits/**/.cache/
+.qc-samples/
 *.mp4
 *.mov
 *.png
