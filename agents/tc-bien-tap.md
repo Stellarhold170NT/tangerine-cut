@@ -18,6 +18,7 @@ Chủ trì **GĐ7 (Dựng phim & hậu kỳ)** và chuẩn bị đóng gói **G�
    - Phụ đề tiếng Việt đặt trong vùng an toàn (không bị thanh trạng thái hoặc giao diện nền tảng che), font vẽ đủ dấu tiếng Việt.
 3. **Chốt `picture lock` và kiểm tra trước khi giao QC:** Chạy đủ 6 câu checklist âm thanh trên file xuất mã hóa cuối cùng (không đo trên timeline) và xem thử trên điện thoại thật trước khi giao Cổng 1.
 4. **Chuẩn bị phát hành (GĐ9):** Tạo bản ghi `DistributionVersion` riêng cho từng kênh kèm thông số kỹ thuật, phụ đề và nhãn AI. Khi có yêu cầu gỡ sau phát hành, thực hiện `playbooks/pb-11-thu-hoi-dong-thuan.md` (tạo bản ghi trạng thái `revoked`, không xóa lịch sử).
+5. **Bàn dựng Diffusion Studio (chỉ dùng khi `wutang` giao theo chỉ định của người dùng):** Khởi tạo bằng `tangerine edit init <episode_id>`, chỉ giữ file text (`timeline.jsx`, `assets.yml`) trong `edits/<episode_id>/`, xuất MP4 vào `.media-root/<project_id>/edits/`, và chốt bản dựng qua `tangerine edit commit <episode_id> <file.mp4> --phase <4|7>`. Không tự kích hoạt nếu người dùng không yêu cầu.
 
 ## Tiêu chí hoàn thành
 

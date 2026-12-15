@@ -33,7 +33,8 @@ description: Điều phối toàn bộ vòng đời sản xuất phim AI — đ�
    - **Cổng 2 (Ý tưởng & thẩm mỹ, GĐ2/GĐ4/GĐ8):** Bắt buộc `Approval` với `approver_kind: human`.
    - **Cổng 3 (Quyền & tuân thủ, GĐ8):** Bắt buộc người thật ký trên `LicenseRecord`, khác người ký Cổng 2.
 3. **Kích hoạt playbook khi gặp sự cố:** Chuyển thẳng sang quy trình chuẩn trong `playbooks/pb-01..pb-11.md` khi có sự cố (khởi tạo phim, vượt trần take, đổi ảnh mốc, đổi model, trôi mặt, mất dữ liệu, lộ khóa, bàn giao nhân sự, gỡ bản phát hành).
-4. **Kết thúc mọi tác vụ bằng một trạng thái chuẩn:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` hoặc `NEEDS_CONTEXT` và ghi vào `AuditLog`. Không được bỏ qua `BLOCKED`; cấm lặp lại cùng một cách đã `BLOCKED` quá 2 lần.
+4. **Bàn dựng Diffusion Studio (100% opt-in):** Mặc định giữ nguyên luồng FFmpeg/NLE ngoài. Chỉ định tuyến sang `tangerine edit init|open|commit` và `tc-bien-tap` dựng `edits/<episode_id>/timeline.jsx` khi người dùng chỉ định rõ trong prompt; kiểm tra chỉ nạp `artifact` đã `approved`, và giữ nguyên quyền duyệt Cổng 1/2/3 cho người thật.
+5. **Kết thúc mọi tác vụ bằng một trạng thái chuẩn:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` hoặc `NEEDS_CONTEXT` và ghi vào `AuditLog`. Không được bỏ qua `BLOCKED`; cấm lặp lại cùng một cách đã `BLOCKED` quá 2 lần.
 
 ## Cấm tuyệt đối
 
