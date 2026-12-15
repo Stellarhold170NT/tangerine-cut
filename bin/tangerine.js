@@ -14,6 +14,7 @@ import { runStatus } from "../src/tc-status.js";
 import { runContextPack } from "../src/tc-context.js";
 import { runQcSample } from "../src/tc-qc.js";
 import { runImpact } from "../src/tc-impact.js";
+import { runEditInit, runEditOpen, runEditCommit } from "../src/tc-edit.js";
 import { fail, resolveWorkRoot } from "../src/util.js";
 
 const [, , cmd, sub, ...rest] = process.argv;
@@ -124,6 +125,20 @@ try {
         fixtures: has("fixtures") || allArgs.includes("--fixtures"),
       });
       break;
+    case "edit":
+      if (sub === "init") {
+        process.exitCode = runEditInit(root, pos[0], { force: has("force"), fixtures: has("fixtures") });
+      } else if (sub === "open") {
+        process.exitCode = runEditOpen(root, pos[0]);
+      } else if (sub === "commit") {
+        process.exitCode = runEditCommit(root, pos[0], pos[1], {
+          phase: optVal(rest, "--phase"),
+          id: optVal(rest, "--id"),
+        });
+      } else {
+        fail("dùng: tangerine edit init <episode_id> [--force] | open <episode_id> | commit <episode_id> <file.mp4> [--phase 4|7]");
+      }
+      break;
     default:
       console.log("tangerine — sổ cái tangerine-cut v0.1.0");
       console.log("  tangerine init [--harness antigravity|claude|codex|opencode|dsh|all] [--scope global|local]");
@@ -145,6 +160,7 @@ try {
       console.log("  tangerine context pack <shot_id> [--json] [--fixtures] # chiếu gói ngữ cảnh sạch cho tc-ky-su");
       console.log("  tangerine qc sample <media> [--shot <id>] [--master <imgPath>]  # cắt contact sheet + checklist QC sớm");
       console.log("  tangerine impact <id> [--json] [--fixtures]            # truy vết phụ thuộc & đánh dấu shot stale");
+      console.log("  tangerine edit init|open|commit <episode_id>           # cầu nối opt-in Diffusion Studio (chỉ dùng khi cần)");
       process.exitCode = (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") ? 0 : 2;
   }
 } catch (e) {
